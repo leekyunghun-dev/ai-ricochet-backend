@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--
+    이메일 인증 토큰 MyBatis 매퍼 XML
+    - 매직 링크 토큰 CRUD
+-->
+<mapper namespace="com.bts.marketing.repository.EmailVerificationRepository">
+
+    <!-- 인증 토큰 저장 -->
+    <insert id="insertToken" parameterType="EmailVerification" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO email_verifications (email, token, expires_at, used)
+        VALUES (#{email}, #{token}, #{expiresAt}, false)
+    </insert>
+
+    <!-- 토큰으로 인증 정보 조회 -->
+    <select id="findByToken" resultType="EmailVerification">
+        SELECT id, email, token, expires_at, used, created_at
+        FROM email_verifications
+        WHERE token = #{token}
+    </select>
+
+    <!-- 토큰을 사용됨으로 표시 -->
+    <update id="markUsed">
+        UPDATE email_verifications
+        SET used = true
+        WHERE id = #{id}
+    </update>
+
+    <!-- 특정 이메일의 미사용 토큰 모두 만료 처리 (재발송 시 기존 링크 무효화) -->
+    <update id="invalidateByEmail">
+        UPDATE email_verifications
+        SET used = true
+        WHERE email = #{email}
+          AND used = false
+    </update>
+
+</mapper>

@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="#{register.page.title}">회원가입 - CakeCafe</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css(v=4)}">
+
+    <style>
+        body {
+            background-color: var(--bg-surface);
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        /* ─── Step Bar ─── */
+        .step-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+
+        .step-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            background: var(--bg-surface);
+            color: var(--text-hint);
+            border: 1px solid var(--border-light);
+            transition: all 0.3s;
+        }
+
+        .step-label {
+            font-size: 0.8rem;
+            color: var(--text-hint);
+            transition: 0.3s;
+        }
+
+        .step-line {
+            width: 80px;
+            height: 1px;
+            background: var(--border-light);
+            margin: 0 1rem 1.5rem;
+        }
+
+        .step-item:has(.active) .step-circle {
+            background: var(--text-primary);
+            color: var(--bg-base);
+            border-color: var(--text-primary);
+        }
+
+        .step-item:has(.active) .step-label {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* ─── Card ─── */
+        .register-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem 5rem;
+        }
+
+        .register-card {
+            background: var(--bg-base);
+            border: 1px solid var(--border-light);
+            padding: 4rem 3.5rem;
+            width: 100%;
+            max-width: 700px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.02);
+        }
+
+        .card-header-inner {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .card-title {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* ─── Field ─── */
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .field-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .register-card {
+                padding: 2.5rem 1.5rem;
+            }
+        }
+
+        .field-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .field-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-hint);
+            font-size: 1.1rem;
+            pointer-events: none;
+        }
+
+        .form-control,
+        .form-select {
+            padding-left: 2rem !important;
+            border-radius: 0 !important;
+        }
+
+        .form-control.is-valid,
+        .form-control.is-invalid {
+            background-image: none !important;
+        }
+
+        /* ─── Validate Icon ─── */
+        .validate-icon {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0;
+            transition: 0.2s;
+            pointer-events: none;
+        }
+
+        .validate-icon.show {
+            opacity: 1;
+        }
+
+        .validate-icon.ok {
+            color: #2e7d32;
+        }
+
+        .validate-icon.err {
+            color: var(--accent-color, #c62828);
+        }
+
+        /* ─── Field Hint / Error ─── */
+        .field-hint {
+            font-size: 0.78rem;
+            margin-top: 0.35rem;
+            min-height: 1.2em;
+            transition: 0.2s;
+        }
+
+        .field-hint.ok {
+            color: #2e7d32;
+        }
+
+        .field-hint.err {
+            color: #c62828;
+        }
+
+        .field-hint.info {
+            color: var(--text-hint);
+        }
+
+        /* ─── Password Strength Bar ─── */
+        .pw-strength-wrap {
+            margin-top: 0.5rem;
+        }
+
+        .pw-strength-bar {
+            height: 3px;
+            background: var(--border-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pw-strength-fill {
+            height: 100%;
+            width: 0;
+            transition: width 0.4s, background 0.4s;
+        }
+
+        .pw-strength-text {
+            font-size: 0.75rem;
+            margin-top: 0.3rem;
+            color: var(--text-hint);
+        }
+
+        /* ─── Email Check Button ─── */
+        .btn-check-custom {
+            background: transparent;
+            color: var(--text-primary);
+            border: none;
+            border-bottom: 1px solid var(--text-primary);
+            font-size: 0.85rem;
+            padding: 0 0.5rem;
+            border-radius: 0;
+            cursor: pointer;
+            margin-left: 1rem;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .btn-check-custom:hover {
+            opacity: 0.6;
+        }
+
+        .btn-check-custom:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* ─── Section Sep ─── */
+        .section-sep {
+            display: flex;
+            align-items: center;
+            margin: 3rem 0 1.5rem;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            font-family: var(--font-serif);
+        }
+
+        .section-sep::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-light);
+            margin-left: 1.5rem;
+        }
+
+        /* ─── Agreement ─── */
+        .agreement-block {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .badge-req {
+            font-size: 0.7rem;
+            padding: 0.2em 0.5em;
+            background: var(--text-primary);
+            color: #fff;
+            margin-right: 0.5rem;
+        }
+
+        .badge-opt {
+            font-size: 0.7rem;
+            padding: 0.2em 0.5em;
+            background: var(--border-light);
+            color: var(--text-secondary);
+            margin-right: 0.5rem;
+        }
+
+        /* ─── Magic Link Info ─── */
+        .magic-info {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-left: 3px solid var(--text-primary);
+            padding: 1rem 1.25rem;
+            margin-bottom: 2rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ─── Confirm Modal ─── */
+        .confirm-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(255, 255, 255, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .confirm-overlay.show {
+            display: flex;
+        }
+
+        .confirm-box {
+            background: var(--bg-base);
+            border: 1px solid var(--border-dark);
+            padding: 3rem 2.5rem;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .confirm-title {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .confirm-desc {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .confirm-summary {
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+            padding: 1.5rem 0;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .confirm-summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.4rem 0;
+            font-size: 0.9rem;
+        }
+
+        .confirm-summary-row .k {
+            color: var(--text-hint);
+        }
+
+        .confirm-summary-row .v {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .confirm-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .confirm-actions button {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-confirm-cancel {
+            background: var(--border-light);
+            color: var(--text-secondary);
+        }
+
+        .btn-confirm-cancel:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-confirm-ok {
+            background: var(--text-primary);
+            color: #fff;
+        }
+
+        .btn-confirm-ok:hover {
+            background: #000;
+        }
+
+        .email-notify-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            padding: 0.25rem 0.75rem;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Confirm Modal -->
+    <div class="confirm-overlay" id="confirmOverlay">
+        <div class="confirm-box">
+            <div class="stamp" style="margin: 0 auto 1rem;">確</div>
+            <h3 class="confirm-title kr-serif" th:text="#{register.confirm.title}">입력 내용 확인</h3>
+            <p class="confirm-desc" th:utext="#{register.confirm.desc_html}">아래 내용으로 회원가입하시겠습니까?<br>가입 후 이메일로 인증 링크가
+                발송됩니다.</p>
+            <div class="confirm-summary" id="confirmSummary">
+                <div class="confirm-summary-row"><span class="k" th:text="#{register.name}">이름</span><span class="v"
+                        id="cs-name">—</span></div>
+                <div class="confirm-summary-row"><span class="k" th:text="#{register.email}">이메일</span><span class="v"
+                        id="cs-email">—</span></div>
+                <div class="confirm-summary-row"><span class="k" th:text="#{register.phone}">전화번호</span><span class="v"
+                        id="cs-phone">—</span></div>
+                <div class="confirm-summary-row"><span class="k" th:text="#{register.nationality}">국적</span><span
+                        class="v" id="cs-nation">—</span></div>
+            </div>
+            <div class="email-notify-badge">
+                <i class="bi bi-envelope"></i>
+                <span th:text="#{register.confirm.notify}">가입 후 인증 링크가 이메일로 발송됩니다</span>
+            </div>
+            <div class="confirm-actions">
+                <button class="btn-confirm-cancel" id="confirmCancel" th:text="#{register.confirm.cancel}">취소</button>
+                <button class="btn-confirm-ok" id="confirmOk" th:text="#{register.confirm.ok}">가입 완료</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Navigation -->
+    <nav class="navbar-main">
+        <div class="container navbar-inner">
+            <a class="navbar-brand-wrap" th:href="@{/}">
+                <span class="brand-text">CAKECAFE</span>
+                <span class="brand-sub">KOREA</span>
+            </a>
+            <button class="navbar-toggle" id="navToggle" aria-label="Menu">
+                <i class="bi bi-list"></i>
+            </button>
+            <ul class="navbar-nav-list" id="navList">
+                <li><a th:href="@{/}" th:text="#{nav.home}">홈</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">
+                        <span th:text="#{nav.lang}">언어</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" th:href="@{/register(lang='ko')}">한국어</a></li>
+                        <li><a class="dropdown-item" th:href="@{/register(lang='en')}">English</a></li>
+                        <li><a class="dropdown-item" th:href="@{/register(lang='ja')}">日本語</a></li>
+                        <li><a class="dropdown-item" th:href="@{/register(lang='zh')}">中文</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="register-container">
+        <!-- Step Indicator -->
+        <div class="step-bar fade-up">
+            <div class="step-item">
+                <div class="step-circle active">1</div>
+                <span class="step-label active" th:text="#{register.step.info}">정보입력</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item">
+                <div class="step-circle">2</div>
+                <span class="step-label" th:text="#{register.step.email}">이메일 인증</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item">
+                <div class="step-circle">3</div>
+                <span class="step-label" th:text="#{register.step.complete}">가입완료</span>
+            </div>
+        </div>
+
+        <div class="register-card fade-up delay-1">
+            <div class="card-header-inner">
+                <h2 class="card-title kr-serif" th:text="#{register.title}">회원가입</h2>
+                <p class="card-subtitle" th:text="#{register.subtitle}">우아한 여정에 함께하시길 바랍니다</p>
+            </div>
+
+            <form th:action="@{/register}" th:object="${memberRegisterRequest}" method="post" id="registerForm"
+                novalidate>
+
+                <!-- 서버 검증 오류 메시지 (form 내부로 이동됨) -->
+                <div th:if="${#fields.hasErrors('*')}" class="alert"
+                    style="background:#fff5f5; border:1px solid #ffcccc; border-radius:0; font-size:0.85rem; margin-bottom:1.5rem;">
+                    입력하신 정보를 다시 확인해주세요.
+                </div>
+
+                <!-- 이름 -->
+                <div class="field-group">
+                    <label class="field-label" for="name" th:text="#{register.name}">이름</label>
+                    <div class="input-wrap">
+                        <i class="bi bi-person input-icon"></i>
+                        <input type="text" class="form-control" id="name" th:field="*{name}"
+                            th:placeholder="#{register.name.placeholder}" required
+                            th:classappend="${#fields.hasErrors('name')} ? 'is-invalid' : ''">
+                        <span class="validate-icon" id="vi-name"></span>
+                    </div>
+                    <div class="field-hint err" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                    <div class="field-hint info" id="hint-name"></div>
+                </div>
+
+                <!-- 이메일 -->
+                <div class="field-group">
+                    <label class="field-label" for="email" th:text="#{register.email}">이메일</label>
+                    <div class="d-flex align-items-end">
+                        <div class="input-wrap flex-grow-1">
+                            <i class="bi bi-envelope input-icon"></i>
+                            <input type="email" class="form-control" id="email" th:field="*{email}"
+                                th:placeholder="#{register.email.placeholder}" required
+                                th:classappend="${#fields.hasErrors('email')} ? 'is-invalid' : ''">
+                        </div>
+                        <button type="button" class="btn-check-custom" id="checkEmailBtn"
+                            th:text="#{register.email.check}">중복확인</button>
+                    </div>
+                    <div class="field-hint" id="emailCheckResult">
+                        <span th:if="${#fields.hasErrors('email')}" class="err" th:errors="*{email}"></span>
+                    </div>
+                </div>
+
+                <!-- 비밀번호 / 확인 -->
+                <div class="field-row">
+                    <div class="field-group">
+                        <label class="field-label" for="password" th:text="#{register.password}">비밀번호</label>
+                        <div class="input-wrap">
+                            <i class="bi bi-lock input-icon"></i>
+                            <input type="password" class="form-control" id="password" th:field="*{password}"
+                                th:placeholder="#{register.password.placeholder}" required
+                                th:classappend="${#fields.hasErrors('password')} ? 'is-invalid' : ''">
+                            <span class="validate-icon" id="vi-pw"></span>
+                        </div>
+                        <!-- 비밀번호 강도 표시 -->
+                        <div class="pw-strength-wrap" id="pwStrengthWrap" style="display:none;">
+                            <div class="pw-strength-bar">
+                                <div class="pw-strength-fill" id="pwStrengthFill"></div>
+                            </div>
+                            <div class="pw-strength-text" id="pwStrengthText"></div>
+                        </div>
+                        <div class="field-hint err" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="passwordConfirm" th:text="#{register.password.confirm}">비밀번호
+                            확인</label>
+                        <div class="input-wrap">
+                            <i class="bi bi-lock-fill input-icon"></i>
+                            <input type="password" class="form-control" id="passwordConfirm"
+                                th:field="*{passwordConfirm}" th:placeholder="#{register.password.confirm.placeholder}"
+                                required th:classappend="${#fields.hasErrors('passwordConfirm')} ? 'is-invalid' : ''">
+                            <span class="validate-icon" id="vi-pwc"></span>
+                        </div>
+                        <div class="field-hint" id="hint-pwc">
+                            <span th:if="${#fields.hasErrors('passwordConfirm')}" class="err"
+                                th:errors="*{passwordConfirm}"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 전화 / 국적 -->
+                <div class="field-row">
+                    <div class="field-group">
+                        <label class="field-label" for="phone" th:text="#{register.phone}">전화번호</label>
+                        <div class="input-wrap">
+                            <i class="bi bi-telephone input-icon"></i>
+                            <input type="tel" class="form-control" id="phone" th:field="*{phone}"
+                                th:placeholder="#{register.phone.placeholder}">
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="nationality" th:text="#{register.nationality}">국적</label>
+                        <div class="input-wrap">
+                            <i class="bi bi-globe input-icon"></i>
+                            <select class="form-select" id="nationality" th:field="*{nationality}">
+                                <option value="" th:text="#{register.nationality.select}">-- 국적 선택 --</option>
+                                <option value="KR" th:text="#{register.nationality.kr}">한국</option>
+                                <option value="US" th:text="#{register.nationality.us}">미국</option>
+                                <option value="JP" th:text="#{register.nationality.jp}">일본</option>
+                                <option value="CN">중국</option>
+                                <option value="OTHER" th:text="#{register.nationality.other}">기타</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UTM Hidden -->
+                <input type="hidden" th:field="*{utmSource}">
+                <input type="hidden" th:field="*{utmMedium}">
+                <input type="hidden" th:field="*{utmCampaign}">
+                <input type="hidden" th:field="*{utmContent}">
+
+                <!-- 약관 -->
+                <div class="section-sep kr-serif" th:text="#{register.terms.title}">약관 동의</div>
+                <div class="agreement-block">
+                    <div class="form-check mb-3 d-flex align-items-center">
+                        <input type="checkbox" class="form-check-input me-2" id="agreedTerms" th:field="*{agreedTerms}"
+                            style="border-radius:0; border-color:var(--border-dark);">
+                        <label class="form-check-label d-flex align-items-center" for="agreedTerms"
+                            style="color:var(--text-primary); font-size:0.9rem;">
+                            <span class="badge-req" th:text="#{register.required}">필수</span>
+                            <span th:text="#{register.terms.agree}">개인정보 수집 이용 동의</span>
+                        </label>
+                    </div>
+                    <div class="form-check d-flex align-items-center">
+                        <input type="checkbox" class="form-check-input me-2" id="agreedMarketing"
+                            th:field="*{agreedMarketing}" style="border-radius:0; border-color:var(--border-dark);">
+                        <label class="form-check-label d-flex align-items-center" for="agreedMarketing"
+                            style="color:var(--text-secondary); font-size:0.9rem;">
+                            <span class="badge-opt" th:text="#{register.optional}">선택</span>
+                            <span th:text="#{register.marketing.agree}">마케팅 정보 수신 동의</span>
+                        </label>
+                    </div>
+                    <div class="field-hint err" id="hint-terms" style="margin-top:0.5rem;"></div>
+                </div>
+
+                <!-- 매직 링크 안내 -->
+                <div class="magic-info mb-4">
+                    <i class="bi bi-envelope-check me-2"></i>
+                    <span th:utext="#{register.magic.info_html}">
+                        가입 완료 후 입력하신 이메일로 <strong>인증 링크</strong>가 발송됩니다.<br>
+                        링크를 클릭하시면 회원가입이 최종 완료됩니다.
+                    </span>
+                </div>
+
+                <button type="button" class="btn-minimal btn-accent w-100 mt-2" id="submitTrigger"
+                    th:text="#{register.submit}">
+                    회원가입 완료
+                </button>
+
+                <!-- <div class="text-center mt-4">
+                    <span style="color:var(--text-hint);font-size:0.9rem;" th:text="#{register.already.member}">이미
+                        회원이신가요?</span>
+                    <a th:href="@{/login}"
+                        style="color:var(--text-primary); margin-left:0.5rem; font-weight:500; text-decoration:none;"
+                        th:text="#{register.login.link}">로그인</a>
+                </div> -->
+            </form>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:inline="javascript">
+        /*<![CDATA[*/
+        const msg = {
+            nameLen: /*[[#{register.js.name.len}]]*/ '이름은 1~100자 사이로 입력해주세요.',
+            emailInvalid: /*[[#{register.js.email.invalid}]]*/ '올바른 이메일 형식이 아닙니다.',
+            emailPrompt: /*[[#{register.js.email.prompt}]]*/ '중복확인 버튼을 눌러 이메일을 확인해주세요.',
+            emailEmpty: /*[[#{register.js.email.empty}]]*/ '이메일을 입력해주세요.',
+            emailDup: /*[[#{register.js.email.dup}]]*/ '이미 사용 중인 이메일입니다. 다른 이메일을 사용해주세요.',
+            emailOk: /*[[#{register.js.email.ok}]]*/ '✓ 사용 가능한 이메일입니다.',
+            emailErr: /*[[#{register.js.email.err}]]*/ '이메일 확인 중 오류가 발생했습니다.',
+            btnCheck: /*[[#{register.js.btn.check}]]*/ '중복확인',
+            btnChecking: /*[[#{register.js.btn.checking}]]*/ '확인 중...',
+            btnChecked: /*[[#{register.js.btn.checked}]]*/ '확인완료',
+            pwWeak: /*[[#{register.js.pw.weak}]]*/ '약함 — 8자 이상, 영문/숫자/특수문자 혼합을 권장합니다.',
+            pwNormal: /*[[#{register.js.pw.normal}]]*/ '보통',
+            pwStrong: /*[[#{register.js.pw.strong}]]*/ '강함',
+            pwcMismatch: /*[[#{register.js.pwc.mismatch}]]*/ '비밀번호가 일치하지 않습니다.',
+            termsReq: /*[[#{register.js.terms.req}]]*/ '개인정보 수집 이용에 동의해주세요.',
+            emailReqCheck: /*[[#{register.js.email.reqcheck}]]*/ '이메일 중복확인을 완료해주세요.',
+            pwMinLen: /*[[#{register.js.pw.minlen}]]*/ '비밀번호는 최소 8자 이상이어야 합니다.',
+            btnProcessing: /*[[#{register.js.btn.processing}]]*/ '처리 중...'
+        };
+        /*]]>*/
+
+        $(document).ready(function () {
+            setTimeout(() => $('.fade-up').addClass('visible'), 100);
+
+            /* ── Hamburger ── */
+            const $navToggle = $('#navToggle'), $navList = $('#navList');
+            $navToggle.on('click', function () {
+                $navList.toggleClass('open');
+                $(this).html($navList.hasClass('open') ? '<i class="bi bi-x-lg"></i>' : '<i class="bi bi-list"></i>');
+            });
+            $navList.find('a:not(.dropdown-toggle)').on('click', function () {
+                $navList.removeClass('open');
+                $navToggle.html('<i class="bi bi-list"></i>');
+            });
+
+            /* ══════════════════════════════════════════
+               유효성 검증 헬퍼
+            ══════════════════════════════════════════ */
+
+            // 아이콘 표시
+            function setIcon(id, ok, show) {
+                const $el = $('#' + id);
+                if (!$el.length) return;
+                $el.removeClass('show ok err');
+                if (show) {
+                    $el.addClass('show ' + (ok ? 'ok' : 'err'));
+                    $el.html(ok
+                        ? '<i class="bi bi-check" style="font-size:1.2rem;"></i>'
+                        : '<i class="bi bi-x"     style="font-size:1.2rem;"></i>');
+                }
+            }
+
+            // 힌트 메시지
+            function setHint(id, msg, type) {
+                const $el = $('#' + id);
+                $el.removeClass('ok err info').addClass(type).text(msg);
+            }
+
+            /* ── 이름 검증 ── */
+            $('#name').on('blur input', function () {
+                const val = $.trim($(this).val());
+                const ok = val.length >= 1 && val.length <= 100;
+                if (val.length > 0) {
+                    setIcon('vi-name', ok, true);
+                    setHint('hint-name', ok ? '' : msg.nameLen, ok ? 'ok' : 'err');
+                }
+            });
+
+            /* ── 이메일 실시간 형식 검증 ── */
+            const emailReg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            let emailChecked = false;
+
+            $('#email').on('input', function () {
+                emailChecked = false;
+                $('#checkEmailBtn').prop('disabled', false).text(msg.btnCheck);
+                const val = $.trim($(this).val());
+                if (val.length === 0) {
+                    $('#emailCheckResult').html('');
+                    return;
+                }
+                if (!emailReg.test(val)) {
+                    setHint('emailCheckResult', msg.emailInvalid, 'err');
+                } else {
+                    setHint('emailCheckResult', msg.emailPrompt, 'info');
+                }
+            });
+
+            /* ── 이메일 중복확인 (실제 API 연동) ── */
+            $('#checkEmailBtn').on('click', function () {
+                const email = $.trim($('#email').val());
+                if (!email) { alert(msg.emailEmpty); return; }
+                if (!emailReg.test(email)) { alert(msg.emailInvalid); return; }
+
+                const $btn = $(this);
+                $btn.prop('disabled', true).text(msg.btnChecking);
+
+                $.ajax({
+                    url: '/api/check-email',
+                    method: 'GET',
+                    data: { email: email },
+                    success: function (res) {
+                        if (res.exists) {
+                            emailChecked = false;
+                            setHint('emailCheckResult', msg.emailDup, 'err');
+                            $btn.prop('disabled', false).text(msg.btnCheck);
+                        } else {
+                            emailChecked = true;
+                            setHint('emailCheckResult', msg.emailOk, 'ok');
+                            $btn.prop('disabled', true).text(msg.btnChecked);
+                        }
+                    },
+                    error: function () {
+                        alert(msg.emailErr);
+                        $btn.prop('disabled', false).text(msg.btnCheck);
+                    }
+                });
+            });
+
+            /* ── 비밀번호 강도 계산 ── */
+            function calcStrength(pw) {
+                let score = 0;
+                if (pw.length >= 8) score++;
+                if (pw.length >= 12) score++;
+                if (/[A-Z]/.test(pw)) score++;
+                if (/[0-9]/.test(pw)) score++;
+                if (/[^A-Za-z0-9]/.test(pw)) score++;
+                return score; // 0~5
+            }
+
+            $('#password').on('input', function () {
+                const pw = $(this).val();
+                checkPwMatch();
+                setIcon('vi-pw', pw.length >= 8, pw.length > 0);
+
+                if (pw.length === 0) {
+                    $('#pwStrengthWrap').hide();
+                    return;
+                }
+
+                $('#pwStrengthWrap').show();
+                const score = calcStrength(pw);
+                let width, color, label;
+
+                if (score <= 1) {
+                    width = '25%'; color = '#e53935'; label = msg.pwWeak;
+                } else if (score <= 3) {
+                    width = '55%'; color = '#f57c00'; label = msg.pwNormal;
+                } else {
+                    width = '100%'; color = '#2e7d32'; label = msg.pwStrong;
+                }
+
+                $('#pwStrengthFill').css({ width: width, background: color });
+                $('#pwStrengthText').text(label).css('color', color);
+            });
+
+            /* ── 비밀번호 확인 일치 ── */
+            function checkPwMatch() {
+                const pw = $('#password').val();
+                const pwc = $('#passwordConfirm').val();
+                if (pwc.length === 0) { setIcon('vi-pwc', false, false); setHint('hint-pwc', '', ''); return; }
+                const ok = pw === pwc;
+                setIcon('vi-pwc', ok, true);
+                setHint('hint-pwc', ok ? '' : msg.pwcMismatch, ok ? 'ok' : 'err');
+            }
+
+            $('#passwordConfirm').on('input', checkPwMatch);
+
+            /* ── 제출 트리거 (확인 모달 → 폼 제출) ── */
+            const $form = $('#registerForm');
+
+            $('#submitTrigger').on('click', function () {
+                // 1. 약관 동의 확인
+                if (!$('#agreedTerms').is(':checked')) {
+                    setHint('hint-terms', msg.termsReq, 'err');
+                    $('#agreedTerms').focus();
+                    return;
+                }
+                setHint('hint-terms', '', '');
+
+                // 2. 이메일 중복확인 여부
+                if (!emailChecked) {
+                    alert(msg.emailReqCheck);
+                    $('#email').focus();
+                    return;
+                }
+
+                // 3. 비밀번호 확인 일치
+                if ($('#password').val() !== $('#passwordConfirm').val()) {
+                    alert(msg.pwcMismatch);
+                    $('#passwordConfirm').focus();
+                    return;
+                }
+
+                // 4. 비밀번호 최소 길이
+                if ($('#password').val().length < 8) {
+                    alert(msg.pwMinLen);
+                    $('#password').focus();
+                    return;
+                }
+
+                // 5. 필수 필드 HTML5 기본 검증
+                if (!$form[0].checkValidity()) {
+                    $form[0].reportValidity();
+                    return;
+                }
+
+                // 확인 모달 열기
+                $('#cs-name').text($.trim($('#name').val()) || '—');
+                $('#cs-email').text($.trim($('#email').val()) || '—');
+                $('#cs-phone').text($.trim($('#phone').val()) || '—');
+                $('#cs-nation').text($('#nationality option:selected').text());
+                $('#confirmOverlay').addClass('show');
+            });
+
+            $('#confirmCancel').on('click', () => $('#confirmOverlay').removeClass('show'));
+
+            $('#confirmOk').on('click', function () {
+                $(this).prop('disabled', true).text(msg.btnProcessing);
+                $form.submit();
+            });
+        });
+    </script>
+</body>
+
+</html>

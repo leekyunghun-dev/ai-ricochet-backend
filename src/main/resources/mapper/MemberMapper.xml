@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--
+    회원(Member) MyBatis 매퍼 XML
+    - MemberRepository 인터페이스와 매핑
+    - application.yml의 map-underscore-to-camel-case 설정으로 자동 매핑 활용
+-->
+<mapper namespace="com.bts.marketing.repository.MemberRepository">
+
+    <!--
+        회원 등록
+        - BCrypt 암호화된 비밀번호 저장
+        - UTM 파라미터 함께 저장
+        - email_verified: 기본값 false (미인증 상태)
+    -->
+    <insert id="insertMember" parameterType="Member" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO members (
+            name, email, password, phone, nationality,
+            agreed_terms, agreed_marketing, email_verified,
+            utm_source, utm_medium, utm_campaign, utm_content
+        ) VALUES (
+            #{name}, #{email}, #{password}, #{phone}, #{nationality},
+            #{agreedTerms}, #{agreedMarketing}, false,
+            #{utmSource}, #{utmMedium}, #{utmCampaign}, #{utmContent}
+        )
+    </insert>
+
+    <!--
+        이메일로 회원 조회
+        - 로그인 인증 시 사용
+        - snake_case → camelCase 자동 변환 (application.yml 설정)
+    -->
+    <select id="findByEmail" parameterType="String" resultType="Member">
+        SELECT
+            id, name, email, password, phone, nationality,
+            agreed_terms, agreed_marketing, email_verified,
+            utm_source, utm_medium, utm_campaign, utm_content,
+            created_at
+        FROM members
+        WHERE email = #{email}
+    </select>
+
+    <!--
+        이메일 중복 확인
+        - 회원가입 시 이메일 중복 체크에 사용
+    -->
+    <select id="existsByEmail" parameterType="String" resultType="boolean">
+        SELECT COUNT(*) > 0
+        FROM members
+        WHERE email = #{email}
+    </select>
+
+    <!--
+        이메일 인증 완료 처리
+        - 매직 링크 클릭 후 email_verified = true 로 업데이트
+    -->
+    <update id="updateEmailVerified">
+        UPDATE members
+        SET email_verified = true
+        WHERE email = #{email}
+    </update>
+
+</mapper>

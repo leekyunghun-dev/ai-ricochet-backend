@@ -1,0 +1,28 @@
+# Gradle
+.gradle
+build/
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# Eclipse
+.settings/
+.classpath
+.project
+bin/
+
+# OS
+.DS_Store
+thumbs.db
+
+# Log
+*.log
+
+# Temp
+temp_gradle_out.txt
+*.html_page_source.html
+*.html_page_source_utf8.html

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>이메일 인증 - CakeCafe</title>
+</head>
+
+<body
+    style="margin: 0; padding: 0; background-color: #fafafa; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', dotum, sans-serif;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#fafafa">
+        <tr>
+            <td align="center" style="padding: 50px 15px;">
+                <table width="100%"
+                    style="max-width: 520px; background-color: #ffffff; border: 1px solid #e5e5e5; box-shadow: 0 10px 40px rgba(0,0,0,0.02);"
+                    cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                        <td align="center" style="padding: 50px 40px;">
+
+                            <!-- Icon -->
+                            <table cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 25px;">
+                                <tr>
+                                    <td align="center" valign="middle" width="60" height="60"
+                                        style="border-radius: 50%; background-color: #ffffff; border: 1px solid #dcdcdc; font-size: 26px; color: #111111;">
+                                        &#9993;
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Title -->
+                            <h1 style="margin: 0 0 15px; font-family: Georgia, 'Times New Roman', serif; font-size: 24px; color: #111111; font-weight: bold; letter-spacing: -0.5px;"
+                                th:text="#{email.verify.title}">
+                                이메일을 확인해주세요</h1>
+
+                            <!-- Description -->
+                            <p style="margin: 0 0 35px; color: #666666; font-size: 15px; line-height: 1.6; word-break: keep-all;"
+                                th:utext="#{email.verify.desc_html}">
+                                CakeCafe 가입을 위한 인증 메일입니다.<br>
+                                아래 <strong>인증 버튼</strong>을 클릭하면 가입이 완료됩니다.
+                            </p>
+
+                            <!-- Email Box -->
+                            <table width="100%" style="max-width: 300px; margin-bottom: 35px;" cellpadding="0"
+                                cellspacing="0" border="0">
+                                <tr>
+                                    <td align="center"
+                                        style="background-color: #ffffff; border: 1px solid #e0e0e0; padding: 12px 20px; font-size: 14px; font-weight: bold; color: #111111; word-break: break-all;"
+                                        th:text="${toEmail}">
+                                        example@email.com
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Info Box -->
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0"
+                                style="background-color: #fafafa; border-left: 3px solid #111111; margin-bottom: 40px;">
+                                <tr>
+                                    <td
+                                        style="padding: 15px 20px; font-size: 13px; color: #777777; line-height: 1.6; text-align: left;">
+                                        <span
+                                            style="display:inline-block; font-weight:bold; color:#111111; margin-right:4px;">&#9432;</span>
+                                        <span th:utext="#{email.verify.info_html(${expiryMinutes})}">
+                                            링크는 발송 후 <strong style="color:#111111;"
+                                                th:text="${expiryMinutes}">30</strong>분
+                                            동안 유효합니다.<br>
+                                            가입을 요청하지 않으셨다면 이 메일을 무시해주세요.
+                                        </span>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Action Button -->
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                <tr>
+                                    <td align="center">
+                                        <a th:href="${magicLink}" target="_blank"
+                                            style="display: block; width: 100%; box-sizing: border-box; background-color: #ffffff; border: 1px solid #111111; color: #111111; padding: 16px 0; font-size: 15px; text-decoration: none; font-weight: normal; cursor: pointer;"
+                                            th:text="#{email.verify.btn}">
+                                            이메일 인증 완료하기
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Fallback URL -->
+                            <div style="margin-top: 30px; text-align: center; color: #999999; font-size: 11px;">
+                                <p style="margin:0 0 5px;" th:text="#{email.verify.fallback.desc}">버튼이 작동하지 않는 경우 아래 링크를
+                                    주소창에 복사해주세요:</p>
+                                <p style="color: #999999; word-break: break-all; margin: 0;"><a th:href="${magicLink}"
+                                        style="color: #999999; text-decoration: underline;"
+                                        th:text="${magicLink}">https://cakecafe.com/register/verify?token=...</a></p>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <div style="margin-top: 30px; text-align: center; color: #999999; font-size: 11px;">
+                    <p style="margin: 0;" th:text="#{email.verify.footer.noreply}">본 메일은 발신 전용 메일입니다.</p>
+                    <p style="margin: 5px 0 0 0;">&copy; 2026 CakeCafe Korea. All rights reserved.</p>
+                </div>
+
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>

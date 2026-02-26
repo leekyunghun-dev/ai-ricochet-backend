@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="#{login.page.title}">로그인 - CakeCafe</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css(v=4)}">
+
+    <style>
+        body {
+            background-color: var(--bg-surface);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ─── Minimal Layout ─── */
+        .login-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 1.5rem 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .deco-circle {
+            position: absolute;
+            width: 50vw;
+            height: 50vw;
+            border-radius: 50%;
+            background-color: var(--bg-base);
+            z-index: 0;
+            top: 50%;
+            left: -10vw;
+            transform: translateY(-50%);
+            border: 1px solid var(--border-light);
+        }
+
+        .login-box {
+            background: var(--bg-base);
+            padding: 4rem 3rem;
+            width: 100%;
+            max-width: 450px;
+            position: relative;
+            z-index: 2;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.02);
+        }
+
+        .form-header {
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .form-title {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-subtitle {
+            font-family: var(--font-sans);
+            color: var(--text-hint);
+            font-size: 0.9rem;
+        }
+
+        .btn-link-custom {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+
+        .btn-link-custom:hover {
+            color: var(--text-primary);
+            text-decoration: underline;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 2.5rem 0;
+            color: var(--text-hint);
+            font-size: 0.8rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-light);
+            margin: 0 1rem;
+        }
+
+        .oauth-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--border-light);
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .oauth-btn:hover {
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            border-color: var(--text-primary);
+        }
+
+        .alert-custom {
+            border-radius: 0;
+            border: 1px solid var(--border-light);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Top Navigation -->
+    <nav class="navbar-main">
+        <div class="container navbar-inner">
+            <a class="navbar-brand-wrap" th:href="@{/}">
+                <span class="brand-text">CAKECAFE</span>
+                <span class="brand-sub">KOREA</span>
+            </a>
+
+            <button class="navbar-toggle" id="navToggle" aria-label="Menu">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <ul class="navbar-nav-list" id="navList">
+                <li><a th:href="@{/}" th:text="#{nav.home}">홈</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown"
+                        style="color:var(--text-secondary);text-decoration:none;font-size:0.85rem;">
+                        <span th:text="#{nav.lang}">언어</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" th:href="@{/login(lang='ko')}">한국어</a></li>
+                        <li><a class="dropdown-item" th:href="@{/login(lang='en')}">English</a></li>
+                        <li><a class="dropdown-item" th:href="@{/login(lang='ja')}">日本語</a></li>
+                        <li><a class="dropdown-item" th:href="@{/login(lang='zh')}">中文</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="login-wrapper">
+        <div class="deco-circle"></div>
+        <div class="login-box fade-up">
+
+            <div sec:authorize="isAuthenticated()" class="alert alert-custom text-center mb-4">
+                <p class="mb-2" th:text="#{login.already.logged.in}">이미 로그인되어 있습니다.</p>
+                <a th:href="@{/}" class="btn-minimal btn-accent" style="padding: 0.5rem 1rem;"
+                    th:text="#{nav.home}">메인으로</a>
+            </div>
+
+            <div sec:authorize="!isAuthenticated()">
+                <div class="form-header">
+                    <div class="stamp" style="margin: 0 auto 1.5rem;" th:text="#{stamp.enter}">入</div>
+                    <h2 class="form-title kr-serif" th:text="#{login.form.title}">로그인</h2>
+                    <p class="form-subtitle" th:text="#{login.form.subtitle}">시스템 접속을 위해 인증해주세요</p>
+                </div>
+
+                <div th:if="${param.error != null and param.error[0] == 'email_not_verified'}" class="alert"
+                    style="border-radius:0; font-size:0.85rem; background:#fff8e1; border:1px solid #ffe082; color:#795548; margin-bottom:1rem;">
+                    <i class="bi bi-envelope-exclamation me-2"></i>
+                    <strong th:text="#{login.error.email.unverified}">이메일 인증이 필요합니다.</strong><br>
+                    <span
+                        th:utext="${#messages.msg('login.error.email.unverified.desc_html', '<a href=''/register/pending'' style=''color:#795548; font-weight:600;''>' + #messages.msg('login.error.email.unverified.here') + '</a>')}">
+                        가입 시 발송된 인증 링크를 클릭해주세요. 링크가 만료된 경우 <a href="/register/pending"
+                            style="color:#795548; font-weight:600;">여기</a>에서 재발송 받을 수 있습니다.
+                    </span>
+                </div>
+                <div th:if="${param.error != null and param.error[0] == 'true'}" class="alert alert-danger"
+                    style="border-radius:0; font-size:0.85rem;">
+                    <span th:text="#{login.error.msg}">이메일 또는 비밀번호가 잘못되었습니다.</span>
+                </div>
+                <!-- fallback: 파라미터 없이 error=true 로 오는 경우 -->
+                <div th:if="${param.error != null and !(param.error[0] == 'email_not_verified') and !(param.error[0] == 'true')}"
+                    class="alert alert-danger" style="border-radius:0; font-size:0.85rem;">
+                    <span th:text="#{login.error.msg}">이메일 또는 비밀번호가 잘못되었습니다.</span>
+                </div>
+                <div th:if="${param.logout}" class="alert alert-success"
+                    style="border-radius:0; font-size:0.85rem; background-color:#f8fff8; color:#1a5d1a; border-color:#d0ecd0;">
+                    <span th:text="#{login.logout.msg}">안전하게 로그아웃 되었습니다.</span>
+                </div>
+
+                <form th:action="@{/login}" method="post">
+                    <div class="mb-4">
+                        <label for="username" class="form-label" th:text="#{user.email}">이메일 주소</label>
+                        <input type="email" class="form-control" id="username" name="username"
+                            th:placeholder="#{login.placeholder.email}" required autofocus>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label for="password" class="form-label mb-0" th:text="#{user.password}">비밀번호</label>
+                            <a href="#" class="btn-link-custom" th:text="#{login.forgot.password}">비밀번호 찾기</a>
+                        </div>
+                        <input type="password" class="form-control" id="password" name="password"
+                            th:placeholder="#{login.placeholder.password}" required>
+                    </div>
+
+                    <div class="mb-5 d-flex align-items-center gap-2">
+                        <input type="checkbox" id="rememberMe" name="remember-me"
+                            style="accent-color: var(--text-primary);">
+                        <label for="rememberMe" style="font-size:0.85rem; color:var(--text-secondary);"
+                            th:text="#{login.remember}">상태 유지</label>
+                    </div>
+
+                    <button type="submit" class="btn-minimal btn-accent w-100 mb-4" th:text="#{nav.login}">로그인</button>
+
+                    <div class="text-center">
+                        <span style="color:var(--text-hint);font-size:0.9rem;" th:text="#{login.no.account}">계정이
+                            없으신가요?</span>
+                        <a th:href="@{/register}" class="btn-link-custom ms-2" style="font-weight:500;"
+                            th:text="#{nav.register}">회원가입</a>
+                    </div>
+                </form>
+
+                <div class="divider" th:text="#{login.social.or}">OAUTH</div>
+
+                <div>
+                    <a href="#" class="oauth-btn">
+                        <i class="bi bi-google"></i>
+                        <span th:text="#{login.social.google}">Google 계속하기</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            setTimeout(() => { $('.fade-up').addClass('visible'); }, 100);
+
+            /* ── Hamburger Toggle (jQuery) ── */
+            const $navToggle = $('#navToggle');
+            const $navList = $('#navList');
+            if ($navToggle.length && $navList.length) {
+                $navToggle.on('click', function () {
+                    $navList.toggleClass('open');
+                    $(this).html($navList.hasClass('open') ? '<i class="bi bi-x-lg"></i>' : '<i class="bi bi-list"></i>');
+                });
+
+                // Close menu when a link inside is clicked (except dropdown toggles)
+                $navList.find('a:not(.dropdown-toggle)').on('click', function () {
+                    $navList.removeClass('open');
+                    $navToggle.html('<i class="bi bi-list"></i>');
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

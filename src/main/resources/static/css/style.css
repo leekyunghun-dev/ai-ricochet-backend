@@ -1,0 +1,515 @@
+/* ============================================================
+   CakeCafe 2025 — Korean Minimalist (White & Black)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&display=swap');
+
+/* ─── Design Tokens ─── */
+:root {
+    /* Color Palette — White / Ink Black / Subtle Grays */
+    --bg-base: #FFFFFF;
+    --bg-surface: #FCFCFC;
+    --bg-panel: rgba(255, 255, 255, 0.9);
+
+    --text-primary: #1A1A1A;
+    /* 먹색 (Ink Black) */
+    --text-secondary: #555555;
+    /* 진회색 */
+    --text-hint: #999999;
+    /* 옅은 회색 */
+
+    --border-light: #EEEEEE;
+    --border-dark: #333333;
+
+    --accent-color: #8B0000;
+    /* 한국 전통의 적색(인주 느낌) - 아주 작은 포인트용 */
+
+    /* Typography */
+    --font-sans: 'Noto Sans KR', sans-serif;
+    --font-serif: 'Noto Serif KR', serif;
+
+    /* Spacing & Rhythm */
+    --section-pad: 8rem 0;
+    --container-max: 1200px;
+
+    /* Transitions */
+    --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+    --dur-mid: 0.6s;
+}
+
+/* ─── Reset & Base ─── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+/* ─── Typography ─── */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+}
+
+.kr-serif {
+    font-family: var(--font-serif);
+}
+
+.heading-display {
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 300;
+    letter-spacing: -0.05em;
+}
+
+.heading-section {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    margin-bottom: 3rem;
+    position: relative;
+    display: inline-block;
+}
+
+.heading-section::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 1px;
+    background-color: var(--text-primary);
+}
+
+p {
+    color: var(--text-secondary);
+}
+
+/* ─── Layout ─── */
+.container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* ─── Navbar (Minimalist + Responsive) ─── */
+.navbar-main {
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid transparent;
+    padding: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1050;
+    transition: all 0.4s ease;
+}
+
+.navbar-main.scrolled {
+    border-bottom: 1px solid var(--border-light);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+    padding: 0 2rem;
+}
+
+.navbar-brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: var(--text-primary) !important;
+}
+
+.brand-text {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 0.05em;
+}
+
+.brand-sub {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    color: var(--text-hint);
+    letter-spacing: 0.1em;
+    margin-left: 0.5rem;
+    font-weight: 300;
+}
+
+.navbar-nav-list {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex-wrap: nowrap;
+}
+
+.navbar-nav-list li a {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary) !important;
+    text-decoration: none;
+    transition: color 0.3s;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    position: relative;
+    padding: 0.25rem 0;
+}
+
+.navbar-nav-list li a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0%;
+    height: 1px;
+    background-color: var(--text-primary);
+    transition: width 0.3s ease;
+}
+
+.navbar-nav-list li a:hover,
+.navbar-nav-list li a.active {
+    color: var(--text-primary) !important;
+}
+
+.navbar-nav-list li a:hover::after,
+.navbar-nav-list li a.active::after {
+    width: 100%;
+}
+
+/* Hamburger button (visible on mobile) */
+.navbar-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--border-light);
+    padding: 0.4rem 0.6rem;
+    cursor: pointer;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    border-radius: 2px;
+}
+
+/* ─── Buttons (Minimal Line) ─── */
+.btn-minimal {
+    background: transparent;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--text-primary);
+    border-radius: 0;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    padding: 1rem 3rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s ease;
+    background-size: 200% 100%;
+    background-image: linear-gradient(to right, transparent 50%, var(--text-primary) 50%);
+    background-position: 0% 0;
+}
+
+.btn-minimal:hover {
+    color: #fff !important;
+    background-position: -100% 0;
+}
+
+.btn-accent {
+    border-color: var(--accent-color);
+    color: var(--accent-color) !important;
+    background-image: linear-gradient(to right, transparent 50%, var(--accent-color) 50%);
+}
+
+.btn-accent:hover {
+    color: #fff !important;
+}
+
+/* ─── Dropdown ─── */
+.dropdown-menu {
+    border: 1px solid var(--border-light) !important;
+    border-radius: 0 !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important;
+    padding: 1rem !important;
+    z-index: 1060 !important;
+}
+
+.dropdown-item {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    color: var(--text-secondary) !important;
+    padding: 0.5rem 1rem;
+    transition: all 0.2s;
+}
+
+.dropdown-item:hover {
+    background: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+}
+
+/* ─── Form Controls ─── */
+.form-control,
+.form-select {
+    border: none !important;
+    border-bottom: 1px solid var(--border-light) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    padding: 0.8rem 0 !important;
+    font-family: var(--font-sans);
+    box-shadow: none !important;
+    color: var(--text-primary) !important;
+    transition: border-color 0.3s ease !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-bottom-color: var(--text-primary) !important;
+}
+
+.form-label {
+    font-size: 0.8rem;
+    color: var(--text-hint);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.2rem;
+}
+
+/* ─── Aesthetic Components ─── */
+.stamp {
+    width: 24px;
+    height: 24px;
+    background-color: var(--accent-color);
+    color: white;
+    font-family: var(--font-serif);
+    font-size: 0.7rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.8;
+}
+
+.vertical-text {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-family: var(--font-serif);
+    letter-spacing: 0.3em;
+}
+
+/* ─── Features Grid ─── */
+.grid-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 4rem;
+    margin-top: 5rem;
+}
+
+.modern-card {
+    background: transparent;
+    padding: 2rem 0;
+    border-top: 1px solid var(--border-light);
+    transition: border-color 0.4s;
+    position: relative;
+}
+
+.modern-card:hover {
+    border-top-color: var(--text-primary);
+}
+
+.modern-card-num {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    color: var(--text-hint);
+    position: absolute;
+    top: -25px;
+    background: var(--bg-base);
+    padding-right: 15px;
+}
+
+.modern-card-title {
+    font-size: 1.4rem;
+    margin: 1.5rem 0 1rem;
+    font-weight: 500;
+}
+
+/* ─── Footer ─── */
+.footer-minimal {
+    border-top: 1px solid var(--border-light);
+    padding: 5rem 0 3rem;
+    background: var(--bg-base);
+    color: var(--text-secondary);
+}
+
+.footer-link {
+    color: var(--text-secondary) !important;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.3s;
+}
+
+.footer-link:hover {
+    color: var(--text-primary) !important;
+}
+
+/* ─── Animations ─── */
+.fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s var(--ease-out), transform 1s var(--ease-out);
+}
+
+.fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-1 {
+    transition-delay: 0.1s;
+}
+
+.delay-2 {
+    transition-delay: 0.2s;
+}
+
+.delay-3 {
+    transition-delay: 0.3s;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+    .navbar-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        background: transparent;
+        font-size: 1.5rem;
+        padding: 0.5rem;
+        z-index: 10000;
+        position: relative;
+    }
+
+    .navbar-inner {
+        height: 60px;
+        padding: 0 1.5rem;
+    }
+
+    .navbar-nav-list {
+        display: flex;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(15, 15, 15, 0.98);
+        backdrop-filter: blur(15px);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        z-index: 9999;
+    }
+
+    .navbar-nav-list.open {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .navbar-nav-list li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .navbar-nav-list li a {
+        display: inline-block;
+        font-size: 1.8rem;
+        padding: 0.5rem 1rem;
+        border-bottom: none;
+        color: rgba(255, 255, 255, 0.8) !important;
+        font-family: var(--font-serif);
+    }
+
+    .navbar-nav-list li a:hover,
+    .navbar-nav-list li a.active {
+        color: #ffffff !important;
+    }
+
+    .navbar-nav-list li a::after {
+        display: none;
+    }
+
+    /* Mobile Dropdown Styling */
+    .navbar-nav-list .dropdown-menu {
+        position: static !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        text-align: center;
+        padding: 0 !important;
+        margin-top: 0.5rem !important;
+        transform: none !important;
+    }
+
+    .navbar-nav-list .dropdown-menu li {
+        margin: 0;
+        line-height: 1;
+    }
+
+    .navbar-nav-list .dropdown-item {
+        color: rgba(255, 255, 255, 0.6) !important;
+        font-size: 1.1rem;
+        padding: 1rem;
+        display: inline-block;
+    }
+
+    .navbar-nav-list .dropdown-item:hover {
+        color: #ffffff !important;
+        background: transparent !important;
+    }
+
+    .btn-minimal {
+        padding: 1rem 3rem;
+        font-size: 1.2rem;
+        width: auto;
+    }
+
+    .vertical-ko {
+        display: none;
+    }
+
+    .heading-display {
+        font-size: clamp(2.5rem, 10vw, 4rem);
+    }
+}

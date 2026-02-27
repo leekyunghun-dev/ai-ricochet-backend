@@ -40,13 +40,24 @@ body {
     font-size: 0.8rem;
     color: var(--text-hint);
     transition: 0.3s;
+    white-space: nowrap;
 }
 
 .step-line {
-    width: 80px;
+    width: 60px;
     height: 1px;
     background: var(--border-light);
-    margin: 0 1rem 1.5rem;
+    margin: 0 0.75rem 1.5rem;
+}
+
+@media (max-width: 480px) {
+    .step-line {
+        width: 30px;
+        margin: 0 0.5rem 1.5rem;
+    }
+    .step-label {
+        font-size: 0.75rem;
+    }
 }
 
 .step-item:has(.active) .step-circle {

@@ -1,5 +1,7 @@
 package com.cakecafe.controller;
 
+import com.cakecafe.domain.EmailVerification;
+import com.cakecafe.domain.Member;
 import com.cakecafe.dto.MemberRegisterRequest;
 import com.cakecafe.service.EmailService;
 import com.cakecafe.service.MemberService;
@@ -146,10 +148,23 @@ public class MemberController {
             RedirectAttributes redirectAttributes,
             Model model) {
 
+        // 1. 토큰으로 인증 정보 조회
+        EmailVerification verification = emailService.getVerificationByToken(token);
+        
+        if (verification != null) {
+            // 2. 이미 인증된 회원인지 체크
+            com.cakecafe.domain.Member member = memberService.findByEmail(verification.getEmail());
+            if (member != null && Boolean.TRUE.equals(member.getEmailVerified())) {
+                model.addAttribute("alreadyVerified", true);
+                return "register-pending"; // 이미 인증됨 안내
+            }
+        }
+
+        // 3. 토큰 검증 및 인증 처리
         String verifiedEmail = emailService.verifyToken(token);
 
         if (verifiedEmail == null) {
-            // 토큰 무효 (만료, 사용됨, 존재하지 않음)
+            // 토큰 무효 (만료, 존재하지 않음)
             model.addAttribute("verifyError", true);
             return "register-pending"; // 오류 안내 + 재발송 옵션
         }

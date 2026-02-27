@@ -147,6 +147,17 @@
 <body>
     <div class="pending-box fade-up">
 
+        <!-- 이미 인증된 계정 케이스 -->
+        <div th:if="${alreadyVerified}">
+            <div class="pending-icon" style="background: #f1f8e9; border-color: #c8e6c9; color: #2e7d32; animation: none;">
+                <i class="bi bi-check-circle"></i>
+            </div>
+            <h1 class="pending-title kr-serif" th:text="#{pending.already.title}">이미 인증된 계정입니다</h1>
+            <p class="pending-desc" th:text="#{pending.already.desc}" style="margin-bottom: 0;">
+                이미 이메일 인증이 완료된 계정입니다.
+            </p>
+        </div>
+
         <!-- 오류 케이스 (토큰 만료/사용됨) -->
         <div th:if="${verifyError}" class="error-box">
             <i class="bi bi-exclamation-triangle me-2"></i>
@@ -155,7 +166,7 @@
         </div>
 
         <!-- 정상 대기 케이스 -->
-        <div th:unless="${verifyError}">
+        <div th:if="${!verifyError and !alreadyVerified}">
             <div class="pending-icon">
                 <i class="bi bi-envelope-paper"></i>
             </div>
@@ -178,21 +189,23 @@
             </div>
         </div>
 
-        <!-- 재발송 버튼 -->
-        <div th:if="${verifyError}" style="margin-bottom:1rem;">
-            <input type="hidden" id="resendEmailInput" value="">
-            <small class="text-muted" style="font-size:0.8rem; display:block; margin-bottom:0.5rem;"
-                th:text="#{pending.resend.label}">
-                재발송할 이메일 주소를 입력해주세요:
-            </small>
-            <input type="email" id="resendEmailField" class="form-control mb-2"
-                th:placeholder="#{pending.resend.placeholder}" style="border-radius:0; font-size:0.9rem;">
-        </div>
+        <!-- 재발송 버튼 영역 (이미 인증된 경우는 숨김) -->
+        <div th:if="${!alreadyVerified}">
+            <div th:if="${verifyError}" style="margin-bottom:1rem;">
+                <input type="hidden" id="resendEmailInput" value="">
+                <small class="text-muted" style="font-size:0.8rem; display:block; margin-bottom:0.5rem;"
+                    th:text="#{pending.resend.label}">
+                    재발송할 이메일 주소를 입력해주세요:
+                </small>
+                <input type="email" id="resendEmailField" class="form-control mb-2"
+                    th:placeholder="#{pending.resend.placeholder}" style="border-radius:0; font-size:0.9rem;">
+            </div>
 
-        <button class="resend-btn" id="resendBtn" disabled>
-            <i class="bi bi-arrow-clockwise me-2"></i><span th:text="#{pending.btn.resend}">인증 링크 재발송</span>
-        </button>
-        <div class="timer-text" id="timerText">60초 후에 재발송 가능합니다</div>
+            <button class="resend-btn" id="resendBtn" disabled>
+                <i class="bi bi-arrow-clockwise me-2"></i><span th:text="#{pending.btn.resend}">인증 링크 재발송</span>
+            </button>
+            <div class="timer-text" id="timerText">60초 후에 재발송 가능합니다</div>
+        </div>
 
         <a href="/register" class="back-link">
             <i class="bi bi-arrow-left me-1"></i><span th:text="#{pending.btn.back}">가입 페이지로 돌아가기</span>

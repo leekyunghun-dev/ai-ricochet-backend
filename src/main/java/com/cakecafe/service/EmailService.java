@@ -104,6 +104,14 @@ public class EmailService {
     }
 
     /**
+     * 토큰 정보 단순 조회
+     */
+    public EmailVerification getVerificationByToken(String token) {
+        if (token == null || token.isBlank()) return null;
+        return emailVerificationRepository.findByToken(token);
+    }
+
+    /**
      * 매직 링크 토큰 검증 및 계정 활성화
      *
      * @param token URL에서 전달받은 토큰

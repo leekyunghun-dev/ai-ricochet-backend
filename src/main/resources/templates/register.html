@@ -188,7 +188,8 @@
                                 <option value="custom" th:text="#{register.nationality.other}">기타</option>
                             </select>
                             <!-- 기타 국가코드 입력 (숨김) -->
-                            <input type="text" class="form-control" id="customCountryCode" style="display:none; width:80px; padding-left:0.5rem !important;" placeholder="+00">
+                            <input type="text" class="form-control" id="customCountryCode" style="display:none; width:80px; padding-left:0.5rem !important;" 
+                                   th:placeholder="#{register.placeholder.custom.dialcode}">
                             
                             <input type="hidden" th:field="*{countryCode}" id="finalCountryCode">
 
@@ -204,11 +205,12 @@
                         <div class="input-wrap">
                             <i class="bi bi-globe input-icon"></i>
                             <select class="form-select" id="nationalitySelect">
-                                <option value="" th:text="#{register.nationality.select}">-- 국적 선택 --</option>
+                                <option value="" selected disabled th:text="#{register.nationality.select}">-- 국적 선택 --</option>
                                 <option th:each="c : ${countries}" th:value="${c.code}" th:text="#{${c.nameKey}}"></option>
                             </select>
                             <!-- 기타 국적 입력 (숨김) -->
-                            <input type="text" class="form-control mt-2" id="customNationality" style="display:none;" placeholder="Please enter your nationality">
+                            <input type="text" class="form-control mt-2" id="customNationality" style="display:none;" 
+                                   th:placeholder="#{register.placeholder.custom.nationality}">
                             
                             <input type="hidden" th:field="*{nationality}" id="finalNationality">
                         </div>
@@ -224,31 +226,29 @@
                 <!-- 약관 -->
                 <div class="section-sep kr-serif" th:text="#{register.terms.title}">약관 동의</div>
                 <div class="agreement-block">
-                    <div class="form-check mb-3 d-flex align-items-center justify-content-between">
-                        <div class="d-flex align-items-center">
-                            <input type="checkbox" class="form-check-input me-2" id="agreedTerms" th:field="*{agreedTerms}"
-                                style="border-radius:0; border-color:var(--border-dark);">
-                            <label class="form-check-label d-flex align-items-center" for="agreedTerms"
-                                style="color:var(--text-primary); font-size:0.9rem;">
+                    <!-- 개인정보 -->
+                    <div class="agreement-item">
+                        <div class="agreement-label-wrap">
+                            <input type="checkbox" class="form-check-input" id="agreedTerms" th:field="*{agreedTerms}">
+                            <label class="agreement-text" for="agreedTerms">
                                 <span class="badge-req" th:text="#{register.required}">필수</span>
-                                <span th:text="#{register.terms.agree}">개인정보 수집 이용 동의</span>
+                                <span th:text="#{register.terms.agree}">개인정보 수집 및 이용 동의</span>
                             </label>
                         </div>
                         <button type="button" class="btn-terms-view" data-bs-toggle="modal" data-bs-target="#termsModal" th:text="#{register.terms.view}">보기</button>
                     </div>
-                    <div class="form-check d-flex align-items-center justify-content-between">
-                        <div class="d-flex align-items-center">
-                            <input type="checkbox" class="form-check-input me-2" id="agreedMarketing"
-                                th:field="*{agreedMarketing}" style="border-radius:0; border-color:var(--border-dark);">
-                            <label class="form-check-label d-flex align-items-center" for="agreedMarketing"
-                                style="color:var(--text-secondary); font-size:0.9rem;">
+                    <!-- 마케팅 -->
+                    <div class="agreement-item">
+                        <div class="agreement-label-wrap">
+                            <input type="checkbox" class="form-check-input" id="agreedMarketing" th:field="*{agreedMarketing}">
+                            <label class="agreement-text" for="agreedMarketing">
                                 <span class="badge-opt" th:text="#{register.optional}">선택</span>
-                                <span th:text="#{register.marketing.agree}">마케팅 정보 수신 동의</span>
+                                <span th:text="#{register.marketing.agree}">마케팅 정보 수신 및 활용 동의</span>
                             </label>
                         </div>
                         <button type="button" class="btn-terms-view" data-bs-toggle="modal" data-bs-target="#marketingModal" th:text="#{register.terms.view}">보기</button>
                     </div>
-                    <div class="field-hint err" id="hint-terms" style="margin-top:0.5rem;"></div>
+                    <div class="field-hint err" id="hint-terms" style="margin-top:0.5rem; padding-left:2.2rem;"></div>
                 </div>
 
                 <!-- 매직 링크 안내 -->
@@ -333,7 +333,9 @@
             termsReq: /*[[#{register.js.terms.req}]]*/ '개인정보 수집 이용에 동의해주세요.',
             emailReqCheck: /*[[#{register.js.email.reqcheck}]]*/ '이메일 중복확인을 완료해주세요.',
             pwMinLen: /*[[#{register.js.pw.minlen}]]*/ '비밀번호는 최소 8자 이상이어야 합니다.',
-            btnProcessing: /*[[#{register.js.btn.processing}]]*/ '처리 중...'
+            btnProcessing: /*[[#{register.js.btn.processing}]]*/ '처리 중...',
+            customDialEmpty: /*[[#{register.js.custom.dialcode.empty}]]*/ '국가 코드를 입력해주세요.',
+            customNationEmpty: /*[[#{register.js.custom.nationality.empty}]]*/ '국적을 입력해주세요.'
         };
         /*]]>*/
 
@@ -346,12 +348,13 @@
 
             function updateCountryCode() {
                 const val = $ccSelect.val();
+                const phoneVal = $.trim($('#phone').val());
                 if (val === 'custom') {
                     $ccCustom.show().prop('required', true);
-                    $ccFinal.val($ccCustom.val());
+                    $ccFinal.val(phoneVal ? $ccCustom.val() : '');
                 } else {
                     $ccCustom.hide().prop('required', false);
-                    $ccFinal.val(val);
+                    $ccFinal.val(phoneVal ? val : '');
                 }
             }
 
@@ -368,6 +371,7 @@
 
             $ccSelect.on('change', updateCountryCode);
             $ccCustom.on('input', updateCountryCode);
+            $('#phone').on('input', updateCountryCode);
             $naSelect.on('change', updateNationality);
             $naCustom.on('input', updateNationality);
 
@@ -389,10 +393,14 @@
                     const $opt = $naSelect.find(`option[value="${initialNA}"]`);
                     if ($opt.length) {
                         $naSelect.val(initialNA);
-                    } else if (initialNA !== 'OTHER') {
+                    } else if (initialNA !== 'OTHER' && initialNA !== '') {
                         $naSelect.val('OTHER');
                         $naCustom.val(initialNA);
+                    } else {
+                        $naSelect.val(''); // 값이 없으면 기본 선택으로
                     }
+                } else {
+                    $naSelect.val(''); // 초기값 없으면 기본 선택으로
                 }
                 updateCountryCode();
                 updateNationality();
@@ -543,52 +551,83 @@
 
             $('#passwordConfirm').on('input', checkPwMatch);
 
-            /* ── 제출 트리거 (확인 모달 → 폼 제출) ── */
+            /* ── 제출 트리거 (상단부터 순차 검증) ── */
             const $form = $('#registerForm');
 
             $('#submitTrigger').on('click', function () {
-                // 1. 약관 동의 확인
+                // 1. 이름
+                const name = $.trim($('#name').val());
+                if (!name) {
+                    alert(msg.nameLen);
+                    $('#name').focus();
+                    return;
+                }
+
+                // 2. 이메일 형식
+                const email = $.trim($('#email').val());
+                if (!email || !emailReg.test(email)) {
+                    alert(msg.emailInvalid);
+                    $('#email').focus();
+                    return;
+                }
+
+                // 3. 이메일 중복확인 여부
+                if (!emailChecked) {
+                    alert(msg.emailReqCheck);
+                    $('#checkEmailBtn').focus();
+                    return;
+                }
+
+                // 4. 비밀번호 최소 길이
+                const pw = $('#password').val();
+                if (!pw || pw.length < 8) {
+                    alert(msg.pwMinLen);
+                    $('#password').focus();
+                    return;
+                }
+
+                // 5. 비밀번호 확인 일치
+                if (pw !== $('#passwordConfirm').val()) {
+                    alert(msg.pwcMismatch);
+                    $('#passwordConfirm').focus();
+                    return;
+                }
+
+                // 6. 국적 선택
+                if (!$('#nationalitySelect').val()) {
+                    alert('Please enter your nationality.');
+                    $('#nationalitySelect').focus();
+                    return;
+                }
+
+                // 7. 기타 입력란 (활성화된 경우)
+                if ($('#nationalitySelect').val() === 'OTHER' && !$.trim($('#customNationality').val())) {
+                    alert(msg.customNationEmpty);
+                    $('#customNationality').focus();
+                    return;
+                }
+                if ($('#countryCodeSelect').val() === 'custom' && !$.trim($('#customCountryCode').val())) {
+                    alert(msg.customDialEmpty);
+                    $('#customCountryCode').focus();
+                    return;
+                }
+
+                // 8. 약관 동의 (최하단)
                 if (!$('#agreedTerms').is(':checked')) {
+                    alert(msg.termsReq);
                     setHint('hint-terms', msg.termsReq, 'err');
                     $('#agreedTerms').focus();
                     return;
                 }
                 setHint('hint-terms', '', '');
 
-                // 2. 이메일 중복확인 여부
-                if (!emailChecked) {
-                    alert(msg.emailReqCheck);
-                    $('#email').focus();
-                    return;
-                }
-
-                // 3. 비밀번호 확인 일치
-                if ($('#password').val() !== $('#passwordConfirm').val()) {
-                    alert(msg.pwcMismatch);
-                    $('#passwordConfirm').focus();
-                    return;
-                }
-
-                // 4. 비밀번호 최소 길이
-                if ($('#password').val().length < 8) {
-                    alert(msg.pwMinLen);
-                    $('#password').focus();
-                    return;
-                }
-
-                // 5. 필수 필드 HTML5 기본 검증
-                if (!$form[0].checkValidity()) {
-                    $form[0].reportValidity();
-                    return;
-                }
-
-                // 확인 모달 열기
+                // 모든 검증 통과 → 확인 모달 열기
                 const finalCC = $('#finalCountryCode').val() || '';
                 const finalNA = ($('#nationalitySelect').val() === 'OTHER') ? $('#customNationality').val() : $('#nationalitySelect option:selected').text();
                 
                 const fullPhone = finalCC + ' ' + ($.trim($('#phone').val()) || '');
-                $('#cs-name').text($.trim($('#name').val()) || '—');
-                $('#cs-email').text($.trim($('#email').val()) || '—');
+                $('#cs-name').text(name || '—');
+                $('#cs-email').text(email || '—');
                 $('#cs-phone').text(fullPhone.trim() || '—');
                 $('#cs-nation').text(finalNA || '—');
                 $('#confirmOverlay').addClass('show');

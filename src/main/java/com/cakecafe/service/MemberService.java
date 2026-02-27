@@ -1,8 +1,8 @@
-package com.bts.marketing.service;
+package com.cakecafe.service;
 
-import com.bts.marketing.domain.Member;
-import com.bts.marketing.dto.MemberRegisterRequest;
-import com.bts.marketing.repository.MemberRepository;
+import com.cakecafe.domain.Member;
+import com.cakecafe.dto.MemberRegisterRequest;
+import com.cakecafe.repository.MemberRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.crypto.password.PasswordEncoder;

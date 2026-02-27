@@ -1,7 +1,7 @@
-package com.bts.marketing.config;
+package com.cakecafe.config;
 
-import com.bts.marketing.domain.Member;
-import com.bts.marketing.repository.MemberRepository;
+import com.cakecafe.domain.Member;
+import com.cakecafe.repository.MemberRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -58,38 +58,34 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers(
-                    "/", "/register", "/register/pending", "/register/verify", "/register/success",
-                    "/login", "/privacy", "/marketing",
-                    "/payment/sample", "/reddot",
-                    "/api/check-email", "/api/resend-verification",
-                    "/css/**", "/js/**", "/images/**",
-                    "/error", "/h2-console/**"
-                ).permitAll()
-                .anyRequest().authenticated()
-            )
-            .formLogin(form -> form
-                .loginPage("/login")
-                .usernameParameter("email")
-                .passwordParameter("password")
-                .defaultSuccessUrl("/", true)
-                // 이메일 미인증 → disabled → DisabledException → error=disabled 파라미터
-                .failureHandler(customLoginFailureHandler())
-                .permitAll()
-            )
-            .logout(logout -> logout
-                .logoutUrl("/logout")
-                .logoutSuccessUrl("/")
-                .invalidateHttpSession(true)
-                .deleteCookies("JSESSIONID")
-                .permitAll()
-            )
-            // H2 콘솔 허용 (개발용)
-            .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
-            .csrf(csrf -> csrf
-                .ignoringRequestMatchers("/h2-console/**", "/api/**")
-            );
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(
+                                "/", "/register", "/register/pending", "/register/verify", "/register/success",
+                                "/login", "/privacy", "/marketing",
+                                "/payment/sample", "/reddot",
+                                "/api/check-email", "/api/resend-verification",
+                                "/css/**", "/js/**", "/images/**",
+                                "/error", "/h2-console/**")
+                        .permitAll()
+                        .anyRequest().authenticated())
+                .formLogin(form -> form
+                        .loginPage("/login")
+                        .usernameParameter("email")
+                        .passwordParameter("password")
+                        .defaultSuccessUrl("/", true)
+                        // 이메일 미인증 → disabled → DisabledException → error=disabled 파라미터
+                        .failureHandler(customLoginFailureHandler())
+                        .permitAll())
+                .logout(logout -> logout
+                        .logoutUrl("/logout")
+                        .logoutSuccessUrl("/")
+                        .invalidateHttpSession(true)
+                        .deleteCookies("JSESSIONID")
+                        .permitAll())
+                // H2 콘솔 허용 (개발용)
+                .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
+                .csrf(csrf -> csrf
+                        .ignoringRequestMatchers("/h2-console/**", "/api/**"));
 
         return http.build();
     }

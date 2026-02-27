@@ -1,4 +1,4 @@
-package com.bts.marketing.domain;
+package com.cakecafe.domain;
 
 import java.time.LocalDateTime;
 

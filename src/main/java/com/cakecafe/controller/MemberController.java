@@ -1,8 +1,8 @@
-package com.bts.marketing.controller;
+package com.cakecafe.controller;
 
-import com.bts.marketing.dto.MemberRegisterRequest;
-import com.bts.marketing.service.EmailService;
-import com.bts.marketing.service.MemberService;
+import com.cakecafe.dto.MemberRegisterRequest;
+import com.cakecafe.service.EmailService;
+import com.cakecafe.service.MemberService;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,11 +20,11 @@ import java.util.Locale;
  * 회원 컨트롤러
  *
  * 매직 링크 이메일 인증 플로우:
- * 1. GET  /register          → 가입 폼
- * 2. POST /register          → 가입 처리 → 매직 링크 발송 → /register/pending 리다이렉트
- * 3. GET  /register/pending  → "이메일을 확인해주세요" 대기 페이지
- * 4. GET  /register/verify   → 토큰 검증 → 성공 시 /register/success
- * 5. GET  /register/success  → 최종 성공 페이지
+ * 1. GET /register → 가입 폼
+ * 2. POST /register → 가입 처리 → 매직 링크 발송 → /register/pending 리다이렉트
+ * 3. GET /register/pending → "이메일을 확인해주세요" 대기 페이지
+ * 4. GET /register/verify → 토큰 검증 → 성공 시 /register/success
+ * 5. GET /register/success → 최종 성공 페이지
  * 6. POST /api/resend-verification → 링크 재발송
  */
 @Controller
@@ -46,10 +46,10 @@ public class MemberController {
 
     @GetMapping("/register")
     public String registerForm(
-            @RequestParam(value = "utm_source",   required = false) String utmSource,
-            @RequestParam(value = "utm_medium",   required = false) String utmMedium,
+            @RequestParam(value = "utm_source", required = false) String utmSource,
+            @RequestParam(value = "utm_medium", required = false) String utmMedium,
             @RequestParam(value = "utm_campaign", required = false) String utmCampaign,
-            @RequestParam(value = "utm_content",  required = false) String utmContent,
+            @RequestParam(value = "utm_content", required = false) String utmContent,
             Model model) {
 
         MemberRegisterRequest request = new MemberRegisterRequest();

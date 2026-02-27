@@ -1,4 +1,4 @@
-package com.bts.marketing;
+package com.cakecafe;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

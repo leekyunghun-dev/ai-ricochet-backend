@@ -1,4 +1,4 @@
-package com.bts.marketing.config;
+package com.cakecafe.config;
 
 import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;
@@ -44,8 +44,8 @@ public class WebMvcConfig implements WebMvcConfigurer {
     @Bean
     public LocaleResolver localeResolver() {
         CookieLocaleResolver resolver = new CookieLocaleResolver("lang");
-        resolver.setDefaultLocale(Locale.KOREAN);            // 기본 언어: 한국어
-        resolver.setCookieMaxAge(2592000);                    // 쿠키 유효기간: 30일
+        resolver.setDefaultLocale(Locale.KOREAN); // 기본 언어: 한국어
+        resolver.setCookieMaxAge(2592000); // 쿠키 유효기간: 30일
         return resolver;
     }
 
@@ -59,7 +59,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
     @Bean
     public LocaleChangeInterceptor localeChangeInterceptor() {
         LocaleChangeInterceptor interceptor = new LocaleChangeInterceptor();
-        interceptor.setParamName("lang");  // ?lang=ko, ?lang=en, ?lang=ja, ?lang=zh
+        interceptor.setParamName("lang"); // ?lang=ko, ?lang=en, ?lang=ja, ?lang=zh
         return interceptor;
     }
 

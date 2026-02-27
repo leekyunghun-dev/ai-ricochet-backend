@@ -1,8 +1,8 @@
-package com.bts.marketing.service;
+package com.cakecafe.service;
 
-import com.bts.marketing.domain.EmailVerification;
-import com.bts.marketing.repository.EmailVerificationRepository;
-import com.bts.marketing.repository.MemberRepository;
+import com.cakecafe.domain.EmailVerification;
+import com.cakecafe.repository.EmailVerificationRepository;
+import com.cakecafe.repository.MemberRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;

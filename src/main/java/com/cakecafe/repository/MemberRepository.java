@@ -1,6 +1,6 @@
-package com.bts.marketing.repository;
+package com.cakecafe.repository;
 
-import com.bts.marketing.domain.Member;
+import com.cakecafe.domain.Member;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 

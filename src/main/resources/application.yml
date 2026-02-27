@@ -56,7 +56,7 @@ spring:
 # ============================================================
 mybatis:
   mapper-locations: classpath:mapper/*.xml
-  type-aliases-package: com.bts.marketing.domain
+  type-aliases-package: com.cakecafe.domain
   configuration:
     map-underscore-to-camel-case: true   # snake_case → camelCase 자동 매핑
     jdbc-type-for-null: NULL
@@ -66,7 +66,7 @@ mybatis:
 # ============================================================
 logging:
   level:
-    com.bts.marketing: DEBUG
+    com.cakecafe: DEBUG
     org.mybatis: DEBUG
 
 # ============================================================

@@ -1,4 +1,4 @@
-package com.bts.marketing.dto;
+package com.cakecafe.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

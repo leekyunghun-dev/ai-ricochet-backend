@@ -86,7 +86,7 @@ spring.mail:
 # 앱 커스텀 설정
 # ============================================================
 app:
-  base-url: http://localhost:8089
+  base-url: https://cakecafe.space
   email-verify:
     token-expiry-minutes: 30      # 매직 링크 만료 시간(분)
     dev-mode: false                # true: 콘솔 로그 출력 / false: 실제 SMTP 발송

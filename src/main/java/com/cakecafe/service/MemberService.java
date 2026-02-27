@@ -7,6 +7,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * 회원 서비스
@@ -16,6 +17,7 @@ import org.springframework.stereotype.Service;
  * - 이메일 중복 체크
  */
 @Service
+@Transactional(readOnly = true)
 public class MemberService {
 
     private static final Logger log = LoggerFactory.getLogger(MemberService.class);
@@ -39,6 +41,7 @@ public class MemberService {
      * @param request 회원가입 요청 DTO
      * @throws IllegalArgumentException 이메일이 이미 존재하는 경우
      */
+    @Transactional
     public void register(MemberRegisterRequest request) {
         // 1. 이메일 중복 확인
         if (memberRepository.existsByEmail(request.getEmail())) {

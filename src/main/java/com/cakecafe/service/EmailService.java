@@ -7,6 +7,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -27,6 +28,7 @@ import java.util.Locale;
  * 3. 링크 클릭 시 토큰 검증 → 회원 email_verified = true 업데이트
  */
 @Service
+@Transactional(readOnly = true)
 public class EmailService {
 
     private static final Logger log = LoggerFactory.getLogger(EmailService.class);
@@ -47,10 +49,10 @@ public class EmailService {
     private boolean devMode;
 
     public EmailService(EmailVerificationRepository emailVerificationRepository,
-                        MemberRepository memberRepository,
-                        JavaMailSender mailSender,
-                        TemplateEngine templateEngine,
-                        MessageSource messageSource) {
+            MemberRepository memberRepository,
+            JavaMailSender mailSender,
+            TemplateEngine templateEngine,
+            MessageSource messageSource) {
         this.emailVerificationRepository = emailVerificationRepository;
         this.memberRepository = memberRepository;
         this.mailSender = mailSender;
@@ -61,10 +63,11 @@ public class EmailService {
     /**
      * 매직 링크 발송
      *
-     * @param email 가입 이메일
+     * @param email  가입 이메일
      * @param locale 사용자의 현재 언어 설정
      * @return 생성된 토큰 (테스트 목적)
      */
+    @Transactional
     public String sendMagicLink(String email, Locale locale) {
         // 기존 미사용 토큰 전부 무효화 (재발송 시 이전 링크 차단)
         emailVerificationRepository.invalidateByEmail(email);
@@ -106,8 +109,10 @@ public class EmailService {
      * @param token URL에서 전달받은 토큰
      * @return 인증된 이메일 (성공 시), null (실패 시)
      */
+    @Transactional
     public String verifyToken(String token) {
-        if (token == null || token.isBlank()) return null;
+        if (token == null || token.isBlank())
+            return null;
 
         EmailVerification v = emailVerificationRepository.findByToken(token);
         if (v == null) {
@@ -137,11 +142,12 @@ public class EmailService {
         try {
             MimeMessage message = mailSender.createMimeMessage();
             MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
-            
+
             helper.setTo(toEmail);
-            
+
             // 다국어 메시지 키를 통해 제목 설정
-            String subject = messageSource.getMessage("email.verify.subject", null, "[CakeCafe] 이메일 인증을 완료해주세요", locale);
+            String subject = messageSource.getMessage("email.verify.subject", null, "[CakeCafe] 이메일 인증을 완료해주세요",
+                    locale);
             helper.setSubject(subject);
 
             Context context = new Context(locale);
@@ -151,7 +157,7 @@ public class EmailService {
 
             String html = templateEngine.process("email/verification", context);
             helper.setText(html, true);
-            
+
             mailSender.send(message);
         } catch (Exception e) {
             log.error("이메일 발송 실패: {}", e.getMessage());

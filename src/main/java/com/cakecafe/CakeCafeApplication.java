@@ -11,9 +11,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * - 다국어 지원 (한국어, 영어, 일본어, 중국어 간체)
  */
 @SpringBootApplication
-public class CakeCafeeApplication {
+public class CakeCafeApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(CakeCafeeApplication.class, args);
+        SpringApplication.run(CakeCafeApplication.class, args);
     }
 }

@@ -1,4 +1,4 @@
-package com.bts.marketing.dto;
+package com.cakecafe.dto;
 
 /**
  * 로그인 요청 DTO

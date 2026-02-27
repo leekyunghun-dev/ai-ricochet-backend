@@ -166,7 +166,7 @@
         </div>
 
         <!-- 정상 대기 케이스 -->
-        <div th:if="${!verifyError and !alreadyVerified}">
+        <div th:if="${verifyError == null and alreadyVerified == null}">
             <div class="pending-icon">
                 <i class="bi bi-envelope-paper"></i>
             </div>
@@ -190,7 +190,7 @@
         </div>
 
         <!-- 재발송 버튼 영역 (이미 인증된 경우는 숨김) -->
-        <div th:if="${!alreadyVerified}">
+        <div th:if="${alreadyVerified == null}">
             <div th:if="${verifyError}" style="margin-bottom:1rem;">
                 <input type="hidden" id="resendEmailInput" value="">
                 <small class="text-muted" style="font-size:0.8rem; display:block; margin-bottom:0.5rem;"
@@ -232,10 +232,10 @@
 
             const $btn = $('#resendBtn');
             const $timer = $('#timerText');
-            const isError = /*[[${verifyError}]]*/ false;
+            const isError = [[${verifyError ?: false}]];
 
             // 이메일 확인 (flash attribute or 직접 입력)
-            const pendingEmail = /*[[${pendingEmail}]]*/ '';
+            const pendingEmail = [[${pendingEmail ?: ''}]];
 
             let seconds = 60;
 

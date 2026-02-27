@@ -224,23 +224,29 @@
                 <!-- 약관 -->
                 <div class="section-sep kr-serif" th:text="#{register.terms.title}">약관 동의</div>
                 <div class="agreement-block">
-                    <div class="form-check mb-3 d-flex align-items-center">
-                        <input type="checkbox" class="form-check-input me-2" id="agreedTerms" th:field="*{agreedTerms}"
-                            style="border-radius:0; border-color:var(--border-dark);">
-                        <label class="form-check-label d-flex align-items-center" for="agreedTerms"
-                            style="color:var(--text-primary); font-size:0.9rem;">
-                            <span class="badge-req" th:text="#{register.required}">필수</span>
-                            <span th:text="#{register.terms.agree}">개인정보 수집 이용 동의</span>
-                        </label>
+                    <div class="form-check mb-3 d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <input type="checkbox" class="form-check-input me-2" id="agreedTerms" th:field="*{agreedTerms}"
+                                style="border-radius:0; border-color:var(--border-dark);">
+                            <label class="form-check-label d-flex align-items-center" for="agreedTerms"
+                                style="color:var(--text-primary); font-size:0.9rem;">
+                                <span class="badge-req" th:text="#{register.required}">필수</span>
+                                <span th:text="#{register.terms.agree}">개인정보 수집 이용 동의</span>
+                            </label>
+                        </div>
+                        <button type="button" class="btn-terms-view" data-bs-toggle="modal" data-bs-target="#termsModal" th:text="#{register.terms.view}">보기</button>
                     </div>
-                    <div class="form-check d-flex align-items-center">
-                        <input type="checkbox" class="form-check-input me-2" id="agreedMarketing"
-                            th:field="*{agreedMarketing}" style="border-radius:0; border-color:var(--border-dark);">
-                        <label class="form-check-label d-flex align-items-center" for="agreedMarketing"
-                            style="color:var(--text-secondary); font-size:0.9rem;">
-                            <span class="badge-opt" th:text="#{register.optional}">선택</span>
-                            <span th:text="#{register.marketing.agree}">마케팅 정보 수신 동의</span>
-                        </label>
+                    <div class="form-check d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <input type="checkbox" class="form-check-input me-2" id="agreedMarketing"
+                                th:field="*{agreedMarketing}" style="border-radius:0; border-color:var(--border-dark);">
+                            <label class="form-check-label d-flex align-items-center" for="agreedMarketing"
+                                style="color:var(--text-secondary); font-size:0.9rem;">
+                                <span class="badge-opt" th:text="#{register.optional}">선택</span>
+                                <span th:text="#{register.marketing.agree}">마케팅 정보 수신 동의</span>
+                            </label>
+                        </div>
+                        <button type="button" class="btn-terms-view" data-bs-toggle="modal" data-bs-target="#marketingModal" th:text="#{register.terms.view}">보기</button>
                     </div>
                     <div class="field-hint err" id="hint-terms" style="margin-top:0.5rem;"></div>
                 </div>
@@ -267,6 +273,41 @@
                         th:text="#{register.login.link}">로그인</a>
                 </div> -->
             </form>
+        </div>
+    </div>
+
+    <!-- Terms Modals -->
+    <div class="modal fade" id="termsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="height: 80vh;">
+                <div class="modal-header">
+                    <h5 class="modal-title" th:text="#{register.modal.terms.title}">약관 상세</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <iframe th:src="@{/privacy(lang=${#locale.language})}" style="width:100%; height:100%; border:none;"></iframe>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-modal-close" data-bs-dismiss="modal" th:text="#{register.modal.close}">닫기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="marketingModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="height: 80vh;">
+                <div class="modal-header">
+                    <h5 class="modal-title" th:text="#{register.modal.marketing.title}">마케팅 정보 상세</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <iframe th:src="@{/marketing-policy(lang=${#locale.language})}" style="width:100%; height:100%; border:none;"></iframe>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-modal-close" data-bs-dismiss="modal" th:text="#{register.modal.close}">닫기</button>
+                </div>
+            </div>
         </div>
     </div>
 

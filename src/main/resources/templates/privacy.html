@@ -1,154 +1,71 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title th:text="#{privacy.page.title}">개인정보처리방침 - CakeCafe</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Inter:wght@300;400;500;700&display=swap"
-        rel="stylesheet">
-    <link th:href="@{/css/style.css}" rel="stylesheet">
+    <title th:text="#{policy.privacy.title}">Privacy Policy</title>
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; line-height: 1.6; padding: 2rem; color: #333; }
+        h1 { font-size: 1.5rem; border-bottom: 2px solid #333; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+        h2 { font-size: 1.1rem; margin-top: 2rem; color: #000; }
+        p, li { font-size: 0.9rem; color: #555; margin-bottom: 0.5rem; }
+        ul { padding-left: 1.2rem; }
+        .section { margin-bottom: 2rem; }
+        .contact-box { background: #f9f9f9; padding: 1rem; border-radius: 4px; margin-top: 1rem; }
+    </style>
 </head>
-
 <body>
+    <h1 th:text="#{policy.privacy.title}">개인정보 처리방침</h1>
 
-    <!-- 네비게이션 -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-        <div class="container">
-            <a class="navbar-brand" th:href="@{/}"><i class="bi bi-stars"></i> CakeCafe</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item"><a class="nav-link" th:href="@{/}" th:text="#{nav.home}">홈</a></li>
-                    <li class="nav-item"><a class="nav-link" th:href="@{/register}" th:text="#{nav.register}">회원가입</a>
-                    </li>
-                </ul>
-                <ul class="navbar-nav">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
-                            <i class="bi bi-globe2"></i> <span th:text="#{nav.language}">언어</span>
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-end">
-                            <li><a class="dropdown-item" th:href="@{/privacy(lang='ko')}">🇰🇷 한국어</a></li>
-                            <li><a class="dropdown-item" th:href="@{/privacy(lang='en')}">🇺🇸 English</a></li>
-                            <li><a class="dropdown-item" th:href="@{/privacy(lang='ja')}">🇯🇵 日本語</a></li>
-                            <li><a class="dropdown-item" th:href="@{/privacy(lang='zh')}">🇨🇳 中文</a></li>
-                        </ul>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+    <div class="section">
+        <h2 th:text="#{policy.privacy.h1}">1. 개인정보의 수집 및 이용 목적</h2>
+        <p th:text="#{policy.privacy.desc1}">회사는 다음의 목적을 위하여 개인정보를 처리합니다. 처리하고 있는 개인정보는 다음의 목적 이외의 용도로는 이용되지 않으며, 이용 목적이 변경되는 경우에는 별도의 동의를 받는 등 필요한 조치를 이행할 예정입니다.</p>
+        <ul>
+            <li th:text="#{policy.privacy.item1_1}">회원 가입 및 관리: 회원 식별, 가입 의사 확인, 본인 인증</li>
+            <li th:text="#{policy.privacy.item1_2}">재화 또는 서비스 제공: 서비스 제공, 요금 결제, 콘텐츠 제공</li>
+            <li th:text="#{policy.privacy.item1_3}">고충 처리: 민원인의 신원 확인, 민원사항 확인, 사실조사를 위한 연락·통지, 처리결과 통보</li>
+        </ul>
+    </div>
 
-    <!-- 개인정보처리방침 본문 -->
-    <main class="main-content">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-md-10 col-lg-8">
-                    <div class="policy-card">
-                        <div class="text-center mb-4">
-                            <i class="bi bi-shield-lock-fill policy-icon"></i>
-                            <h1 th:text="#{privacy.title}">개인정보처리방침</h1>
-                        </div>
+    <div class="section">
+        <h2 th:text="#{policy.privacy.h2}">2. 수집하는 개인정보의 항목</h2>
+        <ul>
+            <li th:text="#{policy.privacy.item2_1}">필수항목: 이메일, 비밀번호, 이름, 전화번호, 국적</li>
+            <li th:text="#{policy.privacy.item2_2}">자동수집항목: IP주소, 쿠키, 방문 일시, 서비스 이용 기록, 기기 정보</li>
+        </ul>
+    </div>
 
-                        <!-- 제1조 목적 -->
-                        <section class="policy-section">
-                            <h3 th:text="#{privacy.section1.title}">제1조 (목적)</h3>
-                            <p th:text="#{privacy.section1.content}">
-                                CakeCafe(이하 '회사')은 이용자의 개인정보를 보호하기 위해 개인정보처리방침을 수립하여 공개합니다.
-                            </p>
-                        </section>
+    <div class="section">
+        <h2 th:text="#{policy.privacy.h3}">3. 개인정보의 보유 및 이용 기간</h2>
+        <p th:text="#{policy.privacy.desc3}">회사는 법령에 따른 개인정보 보유·이용기간 또는 정보주체로부터 개인정보를 수집 시에 동의받은 개인정보 보유·이용기간 내에서 개인정보를 처리·보유합니다.</p>
+        <ul>
+            <li th:text="#{policy.privacy.item3_1}">회원 가입 및 관리: 회원 탈퇴 시까지</li>
+            <li th:text="#{policy.privacy.item3_2}">관계 법령 위반에 따른 수사·조사 등이 진행 중인 경우: 해당 수사·조사 종료 시까지</li>
+            <li th:text="#{policy.privacy.item3_3}">전자상거래 등에서의 소비자 보호에 관한 법률: 계약 또는 청약철회 등에 관한 기록 (5년), 대금결제 및 재화 등의 공급에 관한 기록 (5년)</li>
+        </ul>
+    </div>
 
-                        <!-- 제2조 수집하는 개인정보 항목 -->
-                        <section class="policy-section">
-                            <h3 th:text="#{privacy.section2.title}">제2조 (수집하는 개인정보 항목)</h3>
-                            <div class="table-responsive">
-                                <table class="table table-bordered">
-                                    <thead class="table-dark">
-                                        <tr>
-                                            <th th:text="#{privacy.table.category}">구분</th>
-                                            <th th:text="#{privacy.table.items}">수집 항목</th>
-                                            <th th:text="#{privacy.table.purpose}">수집 목적</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td th:text="#{privacy.table.required}">필수</td>
-                                            <td th:text="#{privacy.table.required.items}">이름, 이메일, 비밀번호</td>
-                                            <td th:text="#{privacy.table.required.purpose}">회원 식별 및 서비스 제공</td>
-                                        </tr>
-                                        <tr>
-                                            <td th:text="#{privacy.table.optional}">선택</td>
-                                            <td th:text="#{privacy.table.optional.items}">전화번호, 국적</td>
-                                            <td th:text="#{privacy.table.optional.purpose}">맞춤형 서비스 제공</td>
-                                        </tr>
-                                        <tr>
-                                            <td th:text="#{privacy.table.auto}">자동 수집</td>
-                                            <td th:text="#{privacy.table.auto.items}">UTM 파라미터 (유입 경로)</td>
-                                            <td th:text="#{privacy.table.auto.purpose}">마케팅 효과 분석</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </section>
+    <div class="section">
+        <h2 th:text="#{policy.privacy.h4}">4. 개인정보의 제3자 제공 및 위탁</h2>
+        <p th:text="#{policy.privacy.desc4}">회사는 원활한 서비스 처리를 위하여 다음과 같이 개인정보 처리업무를 위탁하고 있습니다.</p>
+        <ul>
+            <li><strong>Amazon Web Services (AWS) / Google Cloud</strong>: <span th:text="#{policy.privacy.vendor.cloud}">시스템 운영 및 데이터 보관</span></li>
+            <li><strong>Gmail SMTP</strong>: <span th:text="#{policy.privacy.vendor.email}">이메일 발송 대행</span></li>
+        </ul>
+        <p th:text="#{policy.privacy.desc4_1}">국외 이전: 서비스 제공을 위해 데이터가 AWS/Google Cloud의 글로벌 리전(한국, 미국 등)에 분산 저장될 수 있습니다.</p>
+    </div>
 
-                        <!-- 제3조 보유기간 -->
-                        <section class="policy-section">
-                            <h3 th:text="#{privacy.section3.title}">제3조 (개인정보의 보유 및 이용 기간)</h3>
-                            <p th:text="#{privacy.section3.content}">
-                                회원 탈퇴 시까지 또는 수집·이용 목적 달성 시까지. 단, 관련 법령에 의한 보존 의무가 있는 경우 해당 기간 동안 보관합니다.
-                            </p>
-                            <ul>
-                                <li th:text="#{privacy.section3.item1}">전자상거래 기록: 5년 (전자상거래법)</li>
-                                <li th:text="#{privacy.section3.item2}">로그인 기록: 3개월 (통신비밀보호법)</li>
-                            </ul>
-                        </section>
+    <div class="section">
+        <h2 th:text="#{policy.privacy.h5}">5. 정보주체의 권리·의무 및 행사방법</h2>
+        <p th:text="#{policy.privacy.desc5}">이용자는 언제든지 개인정보 열람·정정·삭제·처리정지 요구 등의 권리를 행사할 수 있습니다. (GDPR '잊혀질 권리' 포함)</p>
+    </div>
 
-                        <!-- 제4조 안전성 확보 조치 -->
-                        <section class="policy-section">
-                            <h3 th:text="#{privacy.section4.title}">제4조 (안전성 확보 조치)</h3>
-                            <ul>
-                                <li th:text="#{privacy.section4.item1}">비밀번호 암호화 (BCrypt)</li>
-                                <li th:text="#{privacy.section4.item2}">SSL/TLS 암호화 통신</li>
-                                <li th:text="#{privacy.section4.item3}">접근 권한 관리</li>
-                            </ul>
-                        </section>
-
-                        <!-- 제5조 연락처 -->
-                        <section class="policy-section">
-                            <h3 th:text="#{privacy.section5.title}">제5조 (개인정보 보호 책임자)</h3>
-                            <p th:text="#{privacy.section5.content}">
-                                개인정보 보호에 관한 문의는 아래로 연락해 주시기 바랍니다.
-                            </p>
-                            <ul>
-                                <li th:text="#{privacy.section5.email}">이메일: privacy@kwelcome.com</li>
-                            </ul>
-                        </section>
-
-                        <div class="text-center mt-4">
-                            <a th:href="@{/}" class="btn btn-outline-secondary">
-                                <i class="bi bi-arrow-left"></i> <span th:text="#{common.back}">돌아가기</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <!-- 푸터 -->
-    <footer class="footer">
-        <div class="container text-center">
-            <p class="mb-0 text-muted small">&copy; 2026 CakeCafe. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <div class="section contact-box">
+        <h2 style="margin-top:0;" th:text="#{policy.privacy.h6}">6. 개인정보 보호책임자</h2>
+        <p th:text="#{policy.privacy.desc6}">회사는 개인정보 처리에 관한 업무를 총괄해서 책임지고, 개인정보 처리와 관련한 정보주체의 불만처리 및 피해구제 등을 위하여 아래와 같이 개인정보 보호책임자를 지정하고 있습니다.</p>
+        <ul>
+            <li><strong>Email</strong>: privacy@cakecafe.com</li>
+            <li><strong>DPO (Data Protection Officer)</strong>: Hong Gil-dong</li>
+        </ul>
+    </div>
 </body>
-
 </html>

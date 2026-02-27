@@ -17,86 +17,149 @@
            INDEX PAGE — Minimalist Korean Aesthetic
         ══════════════════════════════════════════════ */
 
-        /* ─── Hero ─── */
+        /* ─── Global Cinematic Hero ─── */
         .hero {
-            min-height: 100vh;
+            height: 100vh;
+            width: 100%;
+            background: #0a0a0c; /* Deep Midnight */
             display: flex;
             align-items: center;
             justify-content: center;
             position: relative;
-            background-color: var(--bg-base);
-            padding-top: 80px;
+            overflow: hidden;
+            color: #ffffff;
+            cursor: default;
         }
 
-        .hero-bg-text {
+        /* Ambient Lights */
+        .hero::before {
+            content: '';
             position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(139, 0, 255, 0.1) 0%, rgba(0, 0, 0, 0) 70%);
+            top: -200px;
+            right: -200px;
+            z-index: 1;
+        }
+
+        .hero-bg-title {
+            position: absolute;
+            font-size: 25vw;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.02);
+            letter-spacing: -0.05em;
+            z-index: 0;
+            white-space: nowrap;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            font-size: 30vw;
-            font-family: var(--font-serif);
-            color: rgba(0, 0, 0, 0.02);
-            font-weight: 700;
-            white-space: nowrap;
-            pointer-events: none;
-            z-index: 0;
-            user-select: none;
         }
 
-        .hero-content {
+        /* Glassmorphism Card */
+        .invitation-card {
             position: relative;
-            z-index: 2;
-            width: 100%;
+            z-index: 10;
+            width: 90%;
+            max-width: 1100px;
+            padding: 5rem 4rem;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             display: flex;
             flex-direction: column;
-            align-items: center;
-            text-align: center;
+            align-items: flex-start;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease-out;
         }
 
-        .hero-title-group {
-            margin-bottom: 3rem;
-            position: relative;
+        .card-tag {
+            font-size: 0.8rem;
+            letter-spacing: 0.4em;
+            color: #8b00ff;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
         }
 
         .hero-title {
-            color: var(--text-primary);
-            line-height: 1.2;
+            font-size: clamp(3rem, 7vw, 6.5rem);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.04em;
+            margin-bottom: 2.5rem;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .hero-title span {
+            display: block;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.4);
         }
 
         .hero-subtitle {
             font-size: 1.1rem;
-            color: var(--text-secondary);
-            max-width: 500px;
-            margin: 0 auto 3rem;
+            color: rgba(255, 255, 255, 0.5);
+            max-width: 600px;
+            line-height: 1.8;
+            margin-bottom: 4rem;
             font-weight: 300;
+            text-align: left;
         }
 
-        .stamp-mark {
+        .btn-portal {
             display: inline-flex;
-            width: 30px;
-            height: 30px;
-            background-color: var(--accent-color);
-            color: #fff;
             align-items: center;
-            justify-content: center;
-            font-family: var(--font-serif);
-            font-size: 0.85rem;
-            margin-bottom: 2rem;
-            opacity: 0.9;
-            transform: rotate(-5deg);
+            gap: 2rem;
+            padding: 1.5rem 3rem;
+            background: #ffffff;
+            color: #000000 !important;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.15em;
+            transition: 0.4s cubic-bezier(0.25, 1, 0.5, 1);
         }
 
-        .vertical-ko {
+        .btn-portal:hover {
+            background: #8b00ff;
+            color: #ffffff !important;
+            transform: translateX(10px);
+        }
+
+        .hero-footer {
             position: absolute;
-            right: 15%;
-            top: 30%;
-            writing-mode: vertical-rl;
-            text-orientation: upright;
-            font-family: var(--font-serif);
-            font-size: 1.2rem;
-            color: var(--text-hint);
-            letter-spacing: 0.5em;
-            opacity: 0.6;
+            bottom: 3rem;
+            width: 100%;
+            padding: 0 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            color: rgba(255, 255, 255, 0.2);
+            text-transform: uppercase;
+        }
+
+        /* Sections */
+
+        .scroll-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--text-primary);
+            animation: scroll-anim 2.5s infinite;
+        }
+
+        @keyframes scroll-anim {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
         }
 
         /* ─── Sections ─── */
@@ -180,40 +243,42 @@
     <!-- ═══════════════════════════════════
          HERO
     ═══════════════════════════════════ -->
-    <section class="hero">
-        <div class="hero-bg-text">白衣</div>
+    <!-- Global Cinematic Experience -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-title">KOREA</div>
 
-        <div class="vertical-ko fade-up delay-2" th:text="#{hero.vertical_ko}">한국의 정취를 따라서</div>
-
-        <div class="container hero-content">
-            <div class="stamp-mark fade-up" th:text="#{stamp.seal}">印</div>
-
-            <div class="hero-title-group fade-up delay-1">
-                <h1 class="heading-display kr-serif hero-title" th:utext="#{hero.title_html}">고요함 속에<br>가장 빛나는 순간</h1>
-            </div>
-
+        <div class="invitation-card" id="invCard">
+            <span class="card-tag fade-up" th:text="#{hero.vertical_ko}">Exclusive Journey</span>
+            <h1 class="hero-title fade-up delay-1">
+                YOUR GATEWAY TO<br>
+                <span>MODERN KOREA</span>
+            </h1>
             <p class="hero-subtitle fade-up delay-2" th:text="#{hero.subtitle}">
-                케이크카페에서 준비한 한국의 진정한 아름다움을 경험해 보세요. 여백과 선이 만드는 최고의 가치를 선물합니다.
+                Experience the perfect harmony of heritage and future. We invite you to an exclusive cultural journey curated for the global elite.
             </p>
 
-            <div class="d-flex gap-4 fade-up delay-3">
-                <a th:href="@{/register}" class="btn-minimal btn-accent" sec:authorize="!isAuthenticated()">
-                    <span th:text="#{hero.cta.primary}">시작하기</span>
-                </a>
-                <a th:href="@{/payment/sample}" class="btn-minimal" sec:authorize="isAuthenticated()">
-                    <span th:text="#{nav.payment}">결제하기</span>
-                </a>
-                <a th:href="@{/register}" class="btn-minimal" sec:authorize="!isAuthenticated()">
-                    <span th:text="#{hero.cta.secondary}">더 알아보기</span>
+            <div class="fade-up delay-3">
+                <a th:href="@{/register}" class="btn-portal">
+                    JOIN THE JOURNEY <i class="bi bi-arrow-right"></i>
                 </a>
             </div>
+        </div>
+
+        <div class="hero-footer fade-up delay-3">
+            <span>CAKECAFE GLOBAL PASS</span>
+            <div class="line"></div>
+            <span>2026 EDITION — KOREA TOURISM</span>
+        </div>
+
+        <div class="scroll-hint fade-up delay-3">
+            SCROLL TO DISCOVER
         </div>
     </section>
 
     <!-- ═══════════════════════════════════
          FEATURES / ABOUT
     ═══════════════════════════════════ -->
-    <section class="section-minimal">
+    <section class="section-minimal" id="about-section">
         <div class="container">
             <div class="text-center fade-up">
                 <h2 class="heading-section kr-serif" th:text="#{features.title}">서비스 안내</h2>
@@ -285,6 +350,20 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         $(document).ready(function () {
+            /* ── Interactive Card Tilt ── */
+            const $hero = $('#hero');
+            const $invCard = $('#invCard');
+
+            $hero.on('mousemove', function (e) {
+                const x = (e.clientX - window.innerWidth / 2) / 30;
+                const y = (e.clientY - window.innerHeight / 2) / 30;
+                $invCard.css('transform', `rotateY(${x}deg) rotateX(${-y}deg)`);
+            });
+
+            $hero.on('mouseleave', function () {
+                $invCard.css('transform', 'rotateY(0deg) rotateX(0deg)');
+            });
+
             /* ── Navbar Scroll ── */
             var $nav = $('.navbar-main');
             $(window).on('scroll', function () {

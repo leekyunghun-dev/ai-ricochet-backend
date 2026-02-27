@@ -33,6 +33,9 @@ public class MemberRegisterRequest {
     @NotBlank(message = "{validation.passwordConfirm.required}")
     private String passwordConfirm;
 
+    /** 전화번호 국가 코드 (+82 등) */
+    private String countryCode;
+
     /** 전화번호 */
     @Size(max = 20, message = "{validation.phone.size}")
     private String phone;
@@ -93,6 +96,14 @@ public class MemberRegisterRequest {
 
     public void setPasswordConfirm(String passwordConfirm) {
         this.passwordConfirm = passwordConfirm;
+    }
+
+    public String getCountryCode() {
+        return countryCode;
+    }
+
+    public void setCountryCode(String countryCode) {
+        this.countryCode = countryCode;
     }
 
     public String getPhone() {

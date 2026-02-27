@@ -142,6 +142,27 @@ body {
     position: relative;
 }
 
+.input-group-custom {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.input-group-custom .form-select-code {
+    width: 100px;
+    border: none !important;
+    border-bottom: 1px solid var(--border-light) !important;
+    background: transparent !important;
+    font-size: 0.85rem;
+    padding: 0.8rem 0 !important;
+    border-radius: 0 !important;
+    cursor: pointer;
+}
+
+.input-group-custom .form-select-code:focus {
+    border-bottom-color: var(--text-primary) !important;
+    outline: none;
+}
+
 .input-icon {
     position: absolute;
     left: 0;

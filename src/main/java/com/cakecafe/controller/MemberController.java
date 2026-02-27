@@ -3,6 +3,7 @@ package com.cakecafe.controller;
 import com.cakecafe.dto.MemberRegisterRequest;
 import com.cakecafe.service.EmailService;
 import com.cakecafe.service.MemberService;
+import com.cakecafe.constant.CountryData;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -61,8 +62,10 @@ public class MemberController {
         memberRequest.setUtmMedium(utmMedium);
         memberRequest.setUtmCampaign(utmCampaign);
         memberRequest.setUtmContent(utmContent);
+        memberRequest.setCountryCode("+82"); // 기본값 한국
 
         model.addAttribute("memberRegisterRequest", memberRequest);
+        model.addAttribute("countries", CountryData.COUNTRIES);
         log.debug("회원가입 폼 표시 - utm_source: {}", utmSource);
         return "register";
     }
@@ -77,7 +80,8 @@ public class MemberController {
             BindingResult bindingResult,
             Locale locale,
             jakarta.servlet.http.HttpServletRequest request,
-            RedirectAttributes redirectAttributes) {
+            RedirectAttributes redirectAttributes,
+            Model model) {
 
         // CSRF 토큰 처리를 위해 세션 확인/생성
         request.getSession(true);
@@ -96,6 +100,7 @@ public class MemberController {
         // 검증 실패
         if (bindingResult.hasErrors()) {
             log.debug("회원가입 폼 검증 실패: {}", bindingResult.getAllErrors());
+            model.addAttribute("countries", CountryData.COUNTRIES);
             return "register";
         }
 
@@ -113,6 +118,7 @@ public class MemberController {
         } catch (IllegalArgumentException e) {
             bindingResult.rejectValue("email", "validation.email.duplicate");
             log.warn("회원가입 처리 실패: {}", e.getMessage());
+            model.addAttribute("countries", CountryData.COUNTRIES);
             return "register";
         }
     }

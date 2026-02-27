@@ -181,24 +181,36 @@
                 <div class="field-row">
                     <div class="field-group">
                         <label class="field-label" for="phone" th:text="#{register.phone}">전화번호</label>
-                        <div class="input-wrap">
-                            <i class="bi bi-telephone input-icon"></i>
-                            <input type="tel" class="form-control" id="phone" th:field="*{phone}"
-                                th:placeholder="#{register.phone.placeholder}">
+                        <div class="input-group-custom">
+                            <select class="form-select-code" id="countryCodeSelect">
+                                <option th:each="c : ${countries}" th:if="${c.code != 'OTHER'}" 
+                                        th:value="${c.dialCode}" th:text="|${c.code} (${c.dialCode})|"></option>
+                                <option value="custom" th:text="#{register.nationality.other}">기타</option>
+                            </select>
+                            <!-- 기타 국가코드 입력 (숨김) -->
+                            <input type="text" class="form-control" id="customCountryCode" style="display:none; width:80px; padding-left:0.5rem !important;" placeholder="+00">
+                            
+                            <input type="hidden" th:field="*{countryCode}" id="finalCountryCode">
+
+                            <div class="input-wrap flex-grow-1">
+                                <i class="bi bi-telephone input-icon"></i>
+                                <input type="tel" class="form-control" id="phone" th:field="*{phone}"
+                                    th:placeholder="#{register.phone.placeholder}">
+                            </div>
                         </div>
                     </div>
                     <div class="field-group">
                         <label class="field-label" for="nationality" th:text="#{register.nationality}">국적</label>
                         <div class="input-wrap">
                             <i class="bi bi-globe input-icon"></i>
-                            <select class="form-select" id="nationality" th:field="*{nationality}">
+                            <select class="form-select" id="nationalitySelect">
                                 <option value="" th:text="#{register.nationality.select}">-- 국적 선택 --</option>
-                                <option value="KR" th:text="#{register.nationality.kr}">한국</option>
-                                <option value="US" th:text="#{register.nationality.us}">미국</option>
-                                <option value="JP" th:text="#{register.nationality.jp}">일본</option>
-                                <option value="CN" th:text="#{register.nationality.cn}">중국</option>
-                                <option value="OTHER" th:text="#{register.nationality.other}">기타</option>
+                                <option th:each="c : ${countries}" th:value="${c.code}" th:text="#{${c.nameKey}}"></option>
                             </select>
+                            <!-- 기타 국적 입력 (숨김) -->
+                            <input type="text" class="form-control mt-2" id="customNationality" style="display:none;" placeholder="Please enter your nationality">
+                            
+                            <input type="hidden" th:field="*{nationality}" id="finalNationality">
                         </div>
                     </div>
                 </div>
@@ -286,6 +298,66 @@
 
         $(document).ready(function () {
             setTimeout(() => $('.fade-up').addClass('visible'), 100);
+
+            /* ── Country & Nationality "Other" Handling ── */
+            const $ccSelect = $('#countryCodeSelect'), $ccCustom = $('#customCountryCode'), $ccFinal = $('#finalCountryCode');
+            const $naSelect = $('#nationalitySelect'), $naCustom = $('#customNationality'), $naFinal = $('#finalNationality');
+
+            function updateCountryCode() {
+                const val = $ccSelect.val();
+                if (val === 'custom') {
+                    $ccCustom.show().prop('required', true);
+                    $ccFinal.val($ccCustom.val());
+                } else {
+                    $ccCustom.hide().prop('required', false);
+                    $ccFinal.val(val);
+                }
+            }
+
+            function updateNationality() {
+                const val = $naSelect.val();
+                if (val === 'OTHER') {
+                    $naCustom.show().prop('required', true);
+                    $naFinal.val($naCustom.val());
+                } else {
+                    $naCustom.hide().prop('required', false);
+                    $naFinal.val(val);
+                }
+            }
+
+            $ccSelect.on('change', updateCountryCode);
+            $ccCustom.on('input', updateCountryCode);
+            $naSelect.on('change', updateNationality);
+            $naCustom.on('input', updateNationality);
+
+            // [초기화 로직 보완] 서버에서 넘어온 값이 리스트에 없는 경우 '기타'로 처리
+            function initSelections() {
+                const initialCC = $ccFinal.val();
+                if (initialCC) {
+                    const $opt = $ccSelect.find(`option[value="${initialCC}"]`);
+                    if ($opt.length) {
+                        $ccSelect.val(initialCC);
+                    } else if (initialCC !== 'custom') {
+                        $ccSelect.val('custom');
+                        $ccCustom.val(initialCC);
+                    }
+                }
+
+                const initialNA = $naFinal.val();
+                if (initialNA) {
+                    const $opt = $naSelect.find(`option[value="${initialNA}"]`);
+                    if ($opt.length) {
+                        $naSelect.val(initialNA);
+                    } else if (initialNA !== 'OTHER') {
+                        $naSelect.val('OTHER');
+                        $naCustom.val(initialNA);
+                    }
+                }
+                updateCountryCode();
+                updateNationality();
+            }
+
+            initSelections();
 
             /* ── Hamburger ── */
             const $navToggle = $('#navToggle'), $navList = $('#navList');
@@ -470,10 +542,14 @@
                 }
 
                 // 확인 모달 열기
+                const finalCC = $('#finalCountryCode').val() || '';
+                const finalNA = ($('#nationalitySelect').val() === 'OTHER') ? $('#customNationality').val() : $('#nationalitySelect option:selected').text();
+                
+                const fullPhone = finalCC + ' ' + ($.trim($('#phone').val()) || '');
                 $('#cs-name').text($.trim($('#name').val()) || '—');
                 $('#cs-email').text($.trim($('#email').val()) || '—');
-                $('#cs-phone').text($.trim($('#phone').val()) || '—');
-                $('#cs-nation').text($('#nationality option:selected').text());
+                $('#cs-phone').text(fullPhone.trim() || '—');
+                $('#cs-nation').text(finalNA || '—');
                 $('#confirmOverlay').addClass('show');
             });
 

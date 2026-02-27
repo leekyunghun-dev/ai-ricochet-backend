@@ -50,15 +50,19 @@ public class MemberController {
             @RequestParam(value = "utm_medium", required = false) String utmMedium,
             @RequestParam(value = "utm_campaign", required = false) String utmCampaign,
             @RequestParam(value = "utm_content", required = false) String utmContent,
+            jakarta.servlet.http.HttpServletRequest request,
             Model model) {
 
-        MemberRegisterRequest request = new MemberRegisterRequest();
-        request.setUtmSource(utmSource);
-        request.setUtmMedium(utmMedium);
-        request.setUtmCampaign(utmCampaign);
-        request.setUtmContent(utmContent);
+        // CSRF 토큰 처리를 위해 세션 미리 생성 (Response Commit 후 세션 생성 시 오류 방지)
+        request.getSession(true);
 
-        model.addAttribute("memberRegisterRequest", request);
+        MemberRegisterRequest memberRequest = new MemberRegisterRequest();
+        memberRequest.setUtmSource(utmSource);
+        memberRequest.setUtmMedium(utmMedium);
+        memberRequest.setUtmCampaign(utmCampaign);
+        memberRequest.setUtmContent(utmContent);
+
+        model.addAttribute("memberRegisterRequest", memberRequest);
         log.debug("회원가입 폼 표시 - utm_source: {}", utmSource);
         return "register";
     }
@@ -69,19 +73,23 @@ public class MemberController {
 
     @PostMapping("/register")
     public String register(
-            @Valid @ModelAttribute MemberRegisterRequest request,
+            @Valid @ModelAttribute MemberRegisterRequest memberRegisterRequest,
             BindingResult bindingResult,
             Locale locale,
+            jakarta.servlet.http.HttpServletRequest request,
             RedirectAttributes redirectAttributes) {
 
+        // CSRF 토큰 처리를 위해 세션 확인/생성
+        request.getSession(true);
+
         // 비밀번호 확인 일치 검증
-        if (request.getPassword() != null && request.getPasswordConfirm() != null
-                && !request.getPassword().equals(request.getPasswordConfirm())) {
+        if (memberRegisterRequest.getPassword() != null && memberRegisterRequest.getPasswordConfirm() != null
+                && !memberRegisterRequest.getPassword().equals(memberRegisterRequest.getPasswordConfirm())) {
             bindingResult.rejectValue("passwordConfirm", "validation.password.mismatch");
         }
 
         // 개인정보 수집 동의 필수 체크
-        if (request.getAgreedTerms() == null || !request.getAgreedTerms()) {
+        if (memberRegisterRequest.getAgreedTerms() == null || !memberRegisterRequest.getAgreedTerms()) {
             bindingResult.rejectValue("agreedTerms", "validation.terms.required");
         }
 
@@ -93,13 +101,13 @@ public class MemberController {
 
         try {
             // 회원 저장 (email_verified = false)
-            memberService.register(request);
+            memberService.register(memberRegisterRequest);
 
             // 매직 링크 이메일 발송
-            emailService.sendMagicLink(request.getEmail(), locale);
+            emailService.sendMagicLink(memberRegisterRequest.getEmail(), locale);
 
             // 대기 페이지로 리다이렉트 (이메일 주소 전달)
-            redirectAttributes.addFlashAttribute("pendingEmail", request.getEmail());
+            redirectAttributes.addFlashAttribute("pendingEmail", memberRegisterRequest.getEmail());
             return "redirect:/register/pending";
 
         } catch (IllegalArgumentException e) {

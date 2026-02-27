@@ -47,28 +47,4 @@ public class AuthController {
         }
         return "login";
     }
-
-    /**
-     * 개인정보처리방침 페이지
-     *
-     * - 별도 URL: /privacy
-     * - 수집 항목, 목적, 보유기간 내용 포함
-     * - 다국어 지원 (messages 프로퍼티 활용)
-     */
-    @GetMapping("/privacy")
-    public String privacy() {
-        return "privacy";
-    }
-
-    /**
-     * 마케팅 동의 안내 페이지
-     *
-     * - 별도 URL: /marketing
-     * - 마케팅 수신 동의 항목 및 활용 방법 안내
-     * - 다국어 지원 (messages 프로퍼티 활용)
-     */
-    @GetMapping("/marketing")
-    public String marketing() {
-        return "marketing";
-    }
 }

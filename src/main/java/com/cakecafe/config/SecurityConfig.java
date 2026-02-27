@@ -61,7 +61,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
                                 "/", "/register", "/register/pending", "/register/verify", "/register/success",
-                                "/login", "/privacy", "/marketing",
+                                "/login", "/privacy", "/marketing-policy",
                                 "/payment/sample", "/reddot",
                                 "/api/check-email", "/api/resend-verification",
                                 "/css/**", "/js/**", "/images/**",

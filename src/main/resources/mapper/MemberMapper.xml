@@ -7,7 +7,7 @@
     - MemberRepository 인터페이스와 매핑
     - application.yml의 map-underscore-to-camel-case 설정으로 자동 매핑 활용
 -->
-<mapper namespace="com.bts.marketing.repository.MemberRepository">
+<mapper namespace="com.cakecafe.repository.MemberRepository">
 
     <!--
         회원 등록

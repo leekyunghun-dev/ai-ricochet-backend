@@ -102,7 +102,8 @@
 
                 <!-- 서버 검증 오류 메시지 (form 내부로 이동됨) -->
                 <div th:if="${#fields.hasErrors('*')}" class="alert"
-                    style="background:#fff5f5; border:1px solid #ffcccc; border-radius:0; font-size:0.85rem; margin-bottom:1.5rem;">
+                    style="background:#fff5f5; border:1px solid #ffcccc; border-radius:0; font-size:0.85rem; margin-bottom:1.5rem;"
+                    th:text="#{validation.check.again}">
                     입력하신 정보를 다시 확인해주세요.
                 </div>
 
@@ -195,7 +196,7 @@
                                 <option value="KR" th:text="#{register.nationality.kr}">한국</option>
                                 <option value="US" th:text="#{register.nationality.us}">미국</option>
                                 <option value="JP" th:text="#{register.nationality.jp}">일본</option>
-                                <option value="CN">중국</option>
+                                <option value="CN" th:text="#{register.nationality.cn}">중국</option>
                                 <option value="OTHER" th:text="#{register.nationality.other}">기타</option>
                             </select>
                         </div>

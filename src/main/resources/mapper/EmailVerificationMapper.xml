@@ -6,7 +6,7 @@
     이메일 인증 토큰 MyBatis 매퍼 XML
     - 매직 링크 토큰 CRUD
 -->
-<mapper namespace="com.bts.marketing.repository.EmailVerificationRepository">
+<mapper namespace="com.cakecafe.repository.EmailVerificationRepository">
 
     <!-- 인증 토큰 저장 -->
     <insert id="insertToken" parameterType="EmailVerification" useGeneratedKeys="true" keyProperty="id">

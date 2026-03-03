@@ -1,7 +1,3 @@
-# BTS 콘서트 마케팅 회원가입 사이트
-
-이 프로젝트는 BTS 콘서트 관광객을 위한 마케팅 사이트입니다. Spring Boot 3.x, MyBatis, Spring Security를 기반으로 구축되었습니다.
-
 ## 주요 기능
 - 다국어 지원 (한국어, 영어, 일본어, 중국어 간체)
 - 회원가입 및 로그인 (Spring Security + BCrypt)

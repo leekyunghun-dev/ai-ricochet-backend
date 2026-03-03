@@ -37,15 +37,16 @@ public class WebMvcConfig implements WebMvcConfigurer {
     /**
      * 쿠키 기반 로케일 리졸버
      *
-     * - 기본 로케일: 한국어 (ko)
+     * - 설정하지 않을 경우 브라우저의 Accept-Language 헤더를 따름 (브라우저 기본 언어)
      * - 쿠키명: lang
-     * - 쿠키 유효기간: 30일 (2592000초)
+     * - 쿠키 유효기간: 30일
      */
     @Bean
     public LocaleResolver localeResolver() {
-        CookieLocaleResolver resolver = new CookieLocaleResolver("lang");
-        resolver.setDefaultLocale(Locale.KOREAN); // 기본 언어: 한국어
-        resolver.setCookieMaxAge(2592000); // 쿠키 유효기간: 30일
+        CookieLocaleResolver resolver = new CookieLocaleResolver();
+        resolver.setCookieName("lang");
+        resolver.setCookieMaxAge(java.time.Duration.ofDays(30));
+        // setDefaultLocale을 명시하지 않으면 브라우저 설정을 따릅니다.
         return resolver;
     }
 

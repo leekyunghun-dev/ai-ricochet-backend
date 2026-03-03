@@ -17,11 +17,11 @@
     -->
     <insert id="insertMember" parameterType="Member" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO members (
-            name, email, password, phone, nationality,
+            name, email, password, phone, nationality, favorite_artist,
             agreed_terms, agreed_marketing, email_verified,
             utm_source, utm_medium, utm_campaign, utm_content
         ) VALUES (
-            #{name}, #{email}, #{password}, #{phone}, #{nationality},
+            #{name}, #{email}, #{password}, #{phone}, #{nationality}, #{favoriteArtist},
             #{agreedTerms}, #{agreedMarketing}, false,
             #{utmSource}, #{utmMedium}, #{utmCampaign}, #{utmContent}
         )
@@ -34,7 +34,7 @@
     -->
     <select id="findByEmail" parameterType="String" resultType="Member">
         SELECT
-            id, name, email, password, phone, nationality,
+            id, name, email, password, phone, nationality, favorite_artist,
             agreed_terms, agreed_marketing, email_verified,
             utm_source, utm_medium, utm_campaign, utm_content,
             created_at

@@ -44,6 +44,10 @@ public class MemberRegisterRequest {
     @Size(max = 50, message = "{validation.nationality.size}")
     private String nationality;
 
+    /** 좋아하는 K-pop 가수 */
+    @Size(max = 100, message = "{validation.artist.size}")
+    private String favoriteArtist;
+
     /** 개인정보 수집 동의 (필수) */
     private Boolean agreedTerms;
 
@@ -120,6 +124,14 @@ public class MemberRegisterRequest {
 
     public void setNationality(String nationality) {
         this.nationality = nationality;
+    }
+
+    public String getFavoriteArtist() {
+        return favoriteArtist;
+    }
+
+    public void setFavoriteArtist(String favoriteArtist) {
+        this.favoriteArtist = favoriteArtist;
     }
 
     public Boolean getAgreedTerms() {

@@ -28,6 +28,9 @@ public class Member {
     /** 국적 */
     private String nationality;
 
+    /** 좋아하는 K-pop 가수 */
+    private String favoriteArtist;
+
     /** 개인정보 수집 동의 (필수, 0: 미동의, 1: 동의) */
     private Boolean agreedTerms;
 
@@ -102,6 +105,14 @@ public class Member {
 
     public void setNationality(String nationality) {
         this.nationality = nationality;
+    }
+
+    public String getFavoriteArtist() {
+        return favoriteArtist;
+    }
+
+    public void setFavoriteArtist(String favoriteArtist) {
+        this.favoriteArtist = favoriteArtist;
     }
 
     public Boolean getAgreedTerms() {

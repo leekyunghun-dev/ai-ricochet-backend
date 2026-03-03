@@ -15,6 +15,7 @@ CREATE TABLE members (
     password         VARCHAR(255)    NOT NULL                    COMMENT '비밀번호 (BCrypt 암호화)',
     phone            VARCHAR(20)                                 COMMENT '전화번호',
     nationality      VARCHAR(50)                                 COMMENT '국적',
+    favorite_artist  VARCHAR(100)                                COMMENT '좋아하는 K-pop 가수',
     agreed_terms     TINYINT(1)      DEFAULT 0                   COMMENT '개인정보 수집 동의 (0: 미동의, 1: 동의)',
     agreed_marketing TINYINT(1)      DEFAULT 0                   COMMENT '마케팅 수신 동의 (0: 미동의, 1: 동의)',
     email_verified   TINYINT(1)      DEFAULT 0                   COMMENT '이메일 인증 여부 (0: 미인증, 1: 인증완료)',

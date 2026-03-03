@@ -67,9 +67,10 @@ logging:
     org.mybatis: DEBUG
   file:
     name: /root/app/log/application.log
+    path: /root/app/log
   logback:
     rollingpolicy:
-      file-name-pattern: ${LOG_FILE}.%d{yyyy-MM-dd}.gz
+      file-name-pattern: /root/app/log/application.log.%d{yyyy-MM-dd}.gz
       max-history: 7
       clean-history-on-start: true
 

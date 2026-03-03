@@ -10,10 +10,13 @@ LOG_DIR="/root/app/log"
 APP_DIR="/root/app" # 운영 환경에 맞춰 수정 가능
 
 echo ">>> [1/4] Checking Log Directory..."
-if [ ! -d "$LOG_DIR" ]; then
-    echo "Creating directory: $LOG_DIR"
-    mkdir -p "$LOG_DIR"
-    chmod 755 "$LOG_DIR"
+mkdir -p "$LOG_DIR" 2>/dev/null
+if [ $? -ne 0 ]; then
+    echo "Warning: Could not create $LOG_DIR. Permission denied?"
+    echo "Please ensure the current user has permission to this path or run with sudo."
+else
+    echo "Log directory ready: $LOG_DIR"
+    chmod 755 "$LOG_DIR" 2>/dev/null
 fi
 
 echo ">>> [2/4] Stopping existing process..."

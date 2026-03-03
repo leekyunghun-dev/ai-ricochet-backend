@@ -9,18 +9,14 @@ server:
       timeout: 30m  # 세션 타임아웃 30분
 
 # ============================================================
-# 데이터소스 설정 (H2 인메모리 DB 테스트 모드)
+# 데이터소스 설정 (MariaDB)
 # ============================================================
 spring:
   datasource:
-    url: jdbc:h2:mem:testdb;MODE=MySQL;DB_CLOSE_DELAY=-1
-    username: sa
-    password: ""
-    driver-class-name: org.h2.Driver
-  h2:
-    console:
-      enabled: true
-      path: /h2-console
+    url: jdbc:mariadb://1.201.125.173:3306/cakecafe?serverTimezone=UTC&useUnicode=true&characterEncoding=UTF-8
+    username: cakecafe_user
+    password: "1q2w3e4r!"
+    driver-class-name: org.mariadb.jdbc.Driver
 
 
   # ============================================================

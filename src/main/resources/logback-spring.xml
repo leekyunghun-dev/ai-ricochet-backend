@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
     <!-- 로그 파일 경로 및 이름 설정 -->
-    <property name="LOG_PATH" value="/root/app/log" />
+    <property name="LOG_PATH" value="./logs" />
     <property name="LOG_FILE" value="application.log" />
 
     <!-- 콘솔 출력 설정 -->

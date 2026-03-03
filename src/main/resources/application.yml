@@ -65,14 +65,6 @@ logging:
   level:
     com.cakecafe: DEBUG
     org.mybatis: DEBUG
-  file:
-    name: /root/app/log/application.log
-    path: /root/app/log
-  logback:
-    rollingpolicy:
-      file-name-pattern: /root/app/log/application.log.%d{yyyy-MM-dd}.gz
-      max-history: 7
-      clean-history-on-start: true
 
 # ============================================================
 # 이메일 설정 (개발용 - 실제 SMTP 없이 동작)

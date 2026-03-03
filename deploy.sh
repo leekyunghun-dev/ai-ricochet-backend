@@ -47,8 +47,10 @@ if [ ! -f "$JAR_PATH" ]; then
     exit 1
 fi
 
-# nohup으로 백그라운드 실행 (stdout은 버리고, 로깅은 앱 내부 logback 설정을 따름)
-nohup java -jar "$JAR_PATH" > /dev/null 2>&1 &
+# nohup으로 백그라운드 실행 (초기 기동 로그 확인을 위해 startup.log로 리다이렉트)
+echo "Starting application... output redirected to $LOG_DIR/startup.log"
+nohup java -jar "$JAR_PATH" > "$LOG_DIR/startup.log" 2>&1 &
 
 echo "Deployment Successful!"
-echo "Check logs at: tail -f $LOG_DIR/application.log"
+echo "1. Check Startup logs: tail -f $LOG_DIR/startup.log"
+echo "2. Check Application logs: tail -f $LOG_DIR/application.log"

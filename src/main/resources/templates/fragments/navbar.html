@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<!--
+    공통 네비게이션 바 Fragment
+    사용법: <th:block th:replace="~{fragments/navbar :: navbar('home')}"></th:block>
+    currentPage 값: 'home' | 'register' | 'login' | 'payment' | '' (기타)
+    ※ th:block 사용 → <nav> + <script> 모두 한 번에 포함됨
+-->
+
+<th:block th:fragment="navbar(currentPage)">
+
+    <nav class="navbar-main">
+        <div class="container navbar-inner">
+            <!-- 로고 -->
+            <a class="navbar-brand-wrap" th:href="@{/}">
+                <span class="brand-text">CAKECAFE</span>
+                <span class="brand-sub">KOREA</span>
+            </a>
+
+            <!-- 우측: 모바일 언어 아이콘 + 햄버거 버튼 -->
+            <div class="d-flex align-items-center gap-1">
+                <!-- 모바일 전용 언어 드롭다운 (햄버거 버튼 왼쪽, PC에서는 숨김) -->
+                <div class="dropdown d-lg-none">
+                    <a href="#" class="lang-icon-btn dropdown-toggle" data-bs-toggle="dropdown" title="Language"
+                        style="color: var(--text-primary); display:flex; align-items:center;">
+                        <i class="bi bi-globe"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" th:href="@{''(lang='ko')}">🇰🇷 한국어</a></li>
+                        <li><a class="dropdown-item" th:href="@{''(lang='en')}">🇺🇸 English</a></li>
+                        <li><a class="dropdown-item" th:href="@{''(lang='ja')}">🇯🇵 日本語</a></li>
+                        <li><a class="dropdown-item" th:href="@{''(lang='zh')}">🇨🇳 中文</a></li>
+                    </ul>
+                </div>
+                <!-- 햄버거 버튼 -->
+                <button class="navbar-toggle" id="navToggle" aria-label="Menu">
+                    <i class="bi bi-list"></i>
+                </button>
+            </div>
+
+            <!-- 네비게이션 메뉴 (PC에서 펼쳐짐 / 모바일에서 오버레이) -->
+            <ul class="navbar-nav-list" id="navList">
+                <li>
+                    <a th:href="@{/}" th:text="#{nav.home}"
+                        th:classappend="${currentPage == 'home'} ? 'active' : ''">홈</a>
+                </li>
+                <!-- 
+                <li sec:authorize="isAuthenticated()">
+                    <a th:href="@{/payment/sample}" th:text="#{nav.payment}"
+                        th:classappend="${currentPage == 'payment'} ? 'active' : ''">결제</a>
+                </li>
+                -->
+                <!-- PC 전용 언어 드롭다운 (모바일에서는 햄버거 옆으로 이동) -->
+                <li class="dropdown d-none d-lg-block">
+                    <a href="#" class="lang-icon-btn dropdown-toggle" data-bs-toggle="dropdown" title="Language">
+                        <i class="bi bi-globe"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" th:href="@{''(lang='ko')}">🇰🇷 한국어</a></li>
+                        <li><a class="dropdown-item" th:href="@{''(lang='en')}">🇺🇸 English</a></li>
+                        <li><a class="dropdown-item" th:href="@{''(lang='ja')}">🇯🇵 日本語</a></li>
+                        <li><a class="dropdown-item" th:href="@{''(lang='zh')}">🇨🇳 中文</a></li>
+                    </ul>
+                </li>
+                <li sec:authorize="!isAuthenticated()">
+                    <a th:href="@{/register}" th:text="#{nav.register}"
+                        th:classappend="${currentPage == 'register'} ? 'active' : ''">회원가입</a>
+                </li>
+                <!-- 
+                <li sec:authorize="!isAuthenticated()">
+                    <a th:href="@{/login}" th:text="#{nav.login}"
+                        th:classappend="${currentPage == 'login'} ? 'active' : ''">로그인</a>
+                </li>
+                -->
+                <li sec:authorize="isAuthenticated()">
+                    <a href="#">
+                        <span sec:authentication="name" style="color:var(--text-primary); font-weight:700;">USER</span>
+                    </a>
+                </li>
+                <li sec:authorize="isAuthenticated()">
+                    <form th:action="@{/logout}" method="post" class="d-inline">
+                        <button type="submit"
+                            style="background:none;border:none;cursor:pointer;font-family:inherit;font-size:0.85rem;color:var(--text-hint);transition:all 0.2s;"
+                            th:text="#{nav.logout}">로그아웃</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 햄버거 메뉴 스크립트 (navbar fragment와 함께 자동 포함) -->
+    <script>
+        (function () {
+            var navToggle = document.getElementById('navToggle');
+            var navList = document.getElementById('navList');
+            if (!navToggle || !navList) return;
+
+            navToggle.addEventListener('click', function () {
+                var isOpen = navList.classList.toggle('open');
+                navToggle.innerHTML = isOpen
+                    ? '<i class="bi bi-x-lg"></i>'
+                    : '<i class="bi bi-list"></i>';
+            });
+
+            // 드롭다운 토글 제외한 링크/버튼 클릭 시 메뉴 닫기
+            navList.querySelectorAll('a:not(.dropdown-toggle), button[type="submit"]').forEach(function (el) {
+                el.addEventListener('click', function () {
+                    navList.classList.remove('open');
+                    navToggle.innerHTML = '<i class="bi bi-list"></i>';
+                });
+            });
+        })();
+    </script>
+
+</th:block>
+
+</html>

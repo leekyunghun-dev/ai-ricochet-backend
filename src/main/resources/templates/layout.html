@@ -31,11 +31,29 @@
                 <i class="bi bi-circle"></i> CakeCafe
             </a>
 
-            <!-- 모바일 토글 버튼 -->
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+            <!-- 우측: 언어 아이콘 + 모바일 토글 버튼 그룹 -->
+            <div class="d-flex align-items-center">
+                <!-- 다국어 선택 드롭다운 (모바일에 항상 표시) -->
+                <div class="nav-item dropdown me-2 d-lg-none">
+                    <a class="nav-link dropdown-toggle text-dark" href="#" id="langDropdownMobile" role="button"
+                        data-bs-toggle="dropdown" aria-expanded="false" style="font-size: 1.2rem;">
+                        <i class="bi bi-globe"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="langDropdownMobile"
+                        style="min-width: 120px;">
+                        <li><a class="dropdown-item" th:href="@{''(lang='ko')}">🇰🇷 한국어</a></li>
+                        <li><a class="dropdown-item" th:href="@{''(lang='en')}">🇺🇸 English</a></li>
+                        <li><a class="dropdown-item" th:href="@{''(lang='ja')}">🇯🇵 日本語</a></li>
+                        <li><a class="dropdown-item" th:href="@{''(lang='zh')}">🇨🇳 中文</a></li>
+                    </ul>
+                </div>
+
+                <!-- 모바일 토글 버튼 -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
 
             <div class="collapse navbar-collapse" id="navbarNav">
                 <!-- 메인 메뉴 -->
@@ -53,16 +71,16 @@
 
                 <!-- 우측 메뉴: 언어 선택 + 로그인/로그아웃 -->
                 <ul class="navbar-nav">
-                    <!-- 다국어 선택 드롭다운 -->
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="langDropdown" role="button"
+                    <!-- 다국어 선택 드롭다운 (PC 전용) -->
+                    <li class="nav-item dropdown d-none d-lg-block">
+                        <a class="nav-link lang-icon-btn" href="#" id="langDropdown" role="button"
                             data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="bi bi-globe2"></i> <span th:text="#{nav.language}">언어1</span>
+                            <i class="bi bi-globe"></i>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="langDropdown">
-                            <li><a class="dropdown-item" th:href="@{''(lang='ko')}">🇰🇷 한국어</a></li><br>
-                            <li><a class="dropdown-item" th:href="@{''(lang='en')}">🇺🇸 English</a></li><br>
-                            <li><a class="dropdown-item" th:href="@{''(lang='ja')}">🇯🇵 日本語</a></li><br>
+                            <li><a class="dropdown-item" th:href="@{''(lang='ko')}">🇰🇷 한국어</a></li>
+                            <li><a class="dropdown-item" th:href="@{''(lang='en')}">🇺🇸 English</a></li>
+                            <li><a class="dropdown-item" th:href="@{''(lang='ja')}">🇯🇵 日本語</a></li>
                             <li><a class="dropdown-item" th:href="@{''(lang='zh')}">🇨🇳 中文</a></li>
                         </ul>
                     </li>

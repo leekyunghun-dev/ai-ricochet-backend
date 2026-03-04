@@ -112,6 +112,29 @@ p {
     padding: 0 2rem;
 }
 
+/* ─── Language Icon Button ─── */
+/* 드롭다운 화살표 숨기기 */
+.lang-icon-btn::after {
+    display: none;
+}
+
+.lang-icon-btn {
+    font-size: 1.2rem;
+    color: #333 !important;
+    padding: 0.375rem 0.5rem;
+    border-radius: 4px;
+    transition: opacity 0.2s ease;
+}
+
+.lang-icon-btn:hover {
+    opacity: 0.6;
+}
+
+/* 모바일 언어 아이콘: 드롭다운 화살표 숨기기 */
+.d-lg-none .nav-link.dropdown-toggle::after {
+    display: none;
+}
+
 /* ─── Navbar (Minimalist + Responsive) ─── */
 .navbar-main {
     background: rgba(255, 255, 255, 0.97);

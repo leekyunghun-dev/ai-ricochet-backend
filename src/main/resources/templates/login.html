@@ -132,35 +132,9 @@
 </head>
 
 <body>
-    <!-- Top Navigation -->
-    <nav class="navbar-main">
-        <div class="container navbar-inner">
-            <a class="navbar-brand-wrap" th:href="@{/}">
-                <span class="brand-text">CAKECAFE</span>
-                <span class="brand-sub">KOREA</span>
-            </a>
+    <!-- Top Navigation (공통 fragment) -->
+    <th:block th:replace="~{fragments/navbar :: navbar('login')}"></th:block>
 
-            <button class="navbar-toggle" id="navToggle" aria-label="Menu">
-                <i class="bi bi-list"></i>
-            </button>
-
-            <ul class="navbar-nav-list" id="navList">
-                <li><a th:href="@{/}" th:text="#{nav.home}">홈</a></li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown"
-                        style="color:var(--text-secondary);text-decoration:none;font-size:0.85rem;">
-                        <span th:text="#{nav.lang}">언어</span>
-                    </a>
-                    <ul class="dropdown-menu dropdown-menu-end">
-                        <li><a class="dropdown-item" th:href="@{/login(lang='ko')}">한국어</a></li>
-                        <li><a class="dropdown-item" th:href="@{/login(lang='en')}">English</a></li>
-                        <li><a class="dropdown-item" th:href="@{/login(lang='ja')}">日本語</a></li>
-                        <li><a class="dropdown-item" th:href="@{/login(lang='zh')}">中文</a></li>
-                    </ul>
-                </li>
-            </ul>
-        </div>
-    </nav>
 
     <div class="login-wrapper">
         <div class="deco-circle"></div>
@@ -254,21 +228,7 @@
         $(document).ready(function () {
             setTimeout(() => { $('.fade-up').addClass('visible'); }, 100);
 
-            /* ── Hamburger Toggle (jQuery) ── */
-            const $navToggle = $('#navToggle');
-            const $navList = $('#navList');
-            if ($navToggle.length && $navList.length) {
-                $navToggle.on('click', function () {
-                    $navList.toggleClass('open');
-                    $(this).html($navList.hasClass('open') ? '<i class="bi bi-x-lg"></i>' : '<i class="bi bi-list"></i>');
-                });
-
-                // Close menu when a link inside is clicked (except dropdown toggles)
-                $navList.find('a:not(.dropdown-toggle)').on('click', function () {
-                    $navList.removeClass('open');
-                    $navToggle.html('<i class="bi bi-list"></i>');
-                });
-            }
+            /* ── Hamburger Toggle ── navbarScript fragment에서 처리됨 */
         });
     </script>
 </body>

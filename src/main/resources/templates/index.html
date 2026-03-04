@@ -21,7 +21,8 @@
         .hero {
             height: 100vh;
             width: 100%;
-            background: #0a0a0c; /* Deep Midnight */
+            background: #0a0a0c;
+            /* Deep Midnight */
             display: flex;
             align-items: center;
             justify-content: center;
@@ -158,8 +159,13 @@
         }
 
         @keyframes scroll-anim {
-            0% { transform: translateY(-100%); }
-            100% { transform: translateY(100%); }
+            0% {
+                transform: translateY(-100%);
+            }
+
+            100% {
+                transform: translateY(100%);
+            }
         }
 
         /* ─── Sections ─── */
@@ -187,58 +193,8 @@
 </head>
 
 <body>
-    <!-- ═══════════════════════════════════
-         NAVBAR
-    ═══════════════════════════════════ -->
-    <nav class="navbar-main">
-        <div class="container navbar-inner">
-            <a class="navbar-brand-wrap" th:href="@{/}">
-                <span class="brand-text">CAKECAFE</span>
-                <span class="brand-sub">KOREA</span>
-            </a>
+    <th:block th:replace="~{fragments/navbar :: navbar('home')}"></th:block>
 
-            <button class="navbar-toggle" id="navToggle" aria-label="Menu">
-                <i class="bi bi-list"></i>
-            </button>
-
-            <ul class="navbar-nav-list" id="navList">
-                <li><a th:href="@{/}" class="active" th:text="#{nav.home}">홈</a></li>
-                <li sec:authorize="isAuthenticated()">
-                    <a th:href="@{/payment/sample}" th:text="#{nav.payment}">결제</a>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">
-                        <span th:text="#{nav.lang}">언어</span>
-                    </a>
-                    <ul class="dropdown-menu dropdown-menu-end">
-                        <li><a class="dropdown-item" th:href="@{/(lang='ko')}">한국어</a></li>
-                        <li><a class="dropdown-item" th:href="@{/(lang='en')}">English</a></li>
-                        <li><a class="dropdown-item" th:href="@{/(lang='ja')}">日本語</a></li>
-                        <li><a class="dropdown-item" th:href="@{/(lang='zh')}">中文</a></li>
-                    </ul>
-                </li>
-                <li sec:authorize="!isAuthenticated()">
-                    <a th:href="@{/register}" th:text="#{nav.register}">회원가입</a>
-                </li>
-                <li sec:authorize="!isAuthenticated()" style="display: none;">
-                    <a th:href="@{/login}" class="btn-minimal" style="padding: 0.5rem 1.5rem;"
-                        th:text="#{nav.login}">로그인</a>
-                </li>
-                <li sec:authorize="isAuthenticated()">
-                    <a href="#">
-                        <span sec:authentication="name" style="color:var(--text-primary); font-weight:700;">USER</span>
-                    </a>
-                </li>
-                <li sec:authorize="isAuthenticated()">
-                    <form th:action="@{/logout}" method="post" class="d-inline">
-                        <button type="submit"
-                            style="background:none;border:none;cursor:pointer;font-family:inherit;font-size:0.85rem;color:var(--text-hint);transition:all 0.2s;"
-                            th:text="#{nav.logout}">로그아웃</button>
-                    </form>
-                </li>
-            </ul>
-        </div>
-    </nav>
 
     <!-- ═══════════════════════════════════
          HERO
@@ -254,7 +210,8 @@
                 <span>MODERN KOREA</span>
             </h1>
             <p class="hero-subtitle fade-up delay-2" th:text="#{hero.subtitle}">
-                Experience the perfect harmony of heritage and future. We invite you to an exclusive cultural journey curated for the global elite.
+                Experience the perfect harmony of heritage and future. We invite you to an exclusive cultural journey
+                curated for the global elite.
             </p>
 
             <div class="fade-up delay-3">
@@ -370,21 +327,8 @@
                 $nav.toggleClass('scrolled', $(window).scrollTop() > 50);
             });
 
-            /* ── Hamburger Toggle (jQuery) ── */
-            const $navToggle = $('#navToggle');
-            const $navList = $('#navList');
-            if ($navToggle.length && $navList.length) {
-                $navToggle.on('click', function () {
-                    $navList.toggleClass('open');
-                    $(this).html($navList.hasClass('open') ? '<i class="bi bi-x-lg"></i>' : '<i class="bi bi-list"></i>');
-                });
-
-                // Close menu when a link inside is clicked (except dropdown toggles)
-                $navList.find('a:not(.dropdown-toggle)').on('click', function () {
-                    $navList.removeClass('open');
-                    $navToggle.html('<i class="bi bi-list"></i>');
-                });
-            }
+            /* ── Hamburger Toggle ── */
+            // navbarScript fragment에서 처리됨 (fragments/navbar.html)
 
             /* ── Scroll Reveal ── */
             const observer = new IntersectionObserver(entries => {

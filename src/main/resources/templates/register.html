@@ -47,32 +47,10 @@
         </div>
     </div>
 
-    <!-- Top Navigation -->
-    <nav class="navbar-main">
-        <div class="container navbar-inner">
-            <a class="navbar-brand-wrap" th:href="@{/}">
-                <span class="brand-text">CAKECAFE</span>
-                <span class="brand-sub">KOREA</span>
-            </a>
-            <button class="navbar-toggle" id="navToggle" aria-label="Menu">
-                <i class="bi bi-list"></i>
-            </button>
-            <ul class="navbar-nav-list" id="navList">
-                <li><a th:href="@{/}" th:text="#{nav.home}">홈</a></li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">
-                        <span th:text="#{nav.lang}">언어</span>
-                    </a>
-                    <ul class="dropdown-menu dropdown-menu-end">
-                        <li><a class="dropdown-item" th:href="@{/register(lang='ko')}">한국어</a></li>
-                        <li><a class="dropdown-item" th:href="@{/register(lang='en')}">English</a></li>
-                        <li><a class="dropdown-item" th:href="@{/register(lang='ja')}">日本語</a></li>
-                        <li><a class="dropdown-item" th:href="@{/register(lang='zh')}">中文</a></li>
-                    </ul>
-                </li>
-            </ul>
-        </div>
-    </nav>
+
+    <!-- Top Navigation (공통 fragment) -->
+    <th:block th:replace="~{fragments/navbar :: navbar('register')}"></th:block>
+
 
     <div class="register-container">
         <!-- Step Indicator -->
@@ -118,8 +96,7 @@
                     <div class="input-wrap">
                         <i class="bi bi-person input-icon"></i>
                         <input type="text" class="form-control" id="name" th:field="*{name}"
-                            th:placeholder="#{register.name.placeholder}" required
-                            maxlength="100"
+                            th:placeholder="#{register.name.placeholder}" required maxlength="100"
                             th:classappend="${#fields.hasErrors('name')} ? 'is-invalid' : ''">
                         <span class="validate-icon" id="vi-name"></span>
                     </div>
@@ -137,8 +114,7 @@
                         <div class="input-wrap flex-grow-1">
                             <i class="bi bi-envelope input-icon"></i>
                             <input type="email" class="form-control" id="email" th:field="*{email}"
-                                th:placeholder="#{register.email.placeholder}" required
-                                maxlength="200"
+                                th:placeholder="#{register.email.placeholder}" required maxlength="200"
                                 th:classappend="${#fields.hasErrors('email')} ? 'is-invalid' : ''">
                         </div>
                         <button type="button" class="btn-check-custom" id="checkEmailBtn"
@@ -159,8 +135,7 @@
                         <div class="input-wrap">
                             <i class="bi bi-lock input-icon"></i>
                             <input type="password" class="form-control" id="password" th:field="*{password}"
-                                th:placeholder="#{register.password.placeholder}" required
-                                maxlength="100"
+                                th:placeholder="#{register.password.placeholder}" required maxlength="100"
                                 th:classappend="${#fields.hasErrors('password')} ? 'is-invalid' : ''">
                             <span class="validate-icon" id="vi-pw"></span>
                         </div>
@@ -206,8 +181,7 @@
                             </select>
                             <!-- 기타 국가코드 입력 (숨김) -->
                             <input type="text" class="form-control" id="customCountryCode"
-                                style="display:none; width:80px; padding-left:0.5rem !important;"
-                                maxlength="10"
+                                style="display:none; width:80px; padding-left:0.5rem !important;" maxlength="10"
                                 th:placeholder="#{register.placeholder.custom.dialcode}">
 
                             <input type="hidden" th:field="*{countryCode}" id="finalCountryCode">
@@ -216,8 +190,7 @@
                                 <i class="bi bi-telephone input-icon"></i>
                                 <input type="tel" class="form-control" id="phone" th:field="*{phone}"
                                     th:placeholder="#{register.phone.placeholder}" inputmode="numeric" pattern="[0-9]*"
-                                    maxlength="20"
-                                    oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                                    maxlength="20" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
                             </div>
                         </div>
                     </div>
@@ -236,8 +209,7 @@
                             </select>
                             <!-- 기타 국적 입력 (숨김) -->
                             <input type="text" class="form-control mt-2" id="customNationality" style="display:none;"
-                                maxlength="50"
-                                th:placeholder="#{register.placeholder.custom.nationality}">
+                                maxlength="50" th:placeholder="#{register.placeholder.custom.nationality}">
 
                             <input type="hidden" th:field="*{nationality}" id="finalNationality">
                         </div>
@@ -263,8 +235,7 @@
                         </select>
                         <!-- 기타 가수 입력 (숨김) -->
                         <input type="text" class="form-control mt-2" id="customArtist" style="display:none;"
-                            maxlength="100"
-                            th:placeholder="#{register.artist.placeholder}">
+                            maxlength="100" th:placeholder="#{register.artist.placeholder}">
 
                         <input type="hidden" th:field="*{favoriteArtist}" id="finalArtist">
                     </div>
@@ -498,16 +469,7 @@
 
             initSelections();
 
-            /* ── Hamburger ── */
-            const $navToggle = $('#navToggle'), $navList = $('#navList');
-            $navToggle.on('click', function () {
-                $navList.toggleClass('open');
-                $(this).html($navList.hasClass('open') ? '<i class="bi bi-x-lg"></i>' : '<i class="bi bi-list"></i>');
-            });
-            $navList.find('a:not(.dropdown-toggle)').on('click', function () {
-                $navList.removeClass('open');
-                $navToggle.html('<i class="bi bi-list"></i>');
-            });
+            /* ── Hamburger ── navbarScript fragment에서 처리됨 */
 
             /* ══════════════════════════════════════════
                유효성 검증 헬퍼

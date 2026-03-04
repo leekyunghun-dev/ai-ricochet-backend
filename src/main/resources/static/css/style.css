@@ -1,5 +1,6 @@
 /* ============================================================
-   CakeCafe 2025 — Korean Minimalist (White & Black)
+   CakeCafe 2025 — Korean Illustration Pastel Theme
+   Inspired by: Harmony of Seoul illustration aesthetic
    ============================================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;700&display=swap');
@@ -7,23 +8,40 @@
 
 /* ─── Design Tokens ─── */
 :root {
-    /* Color Palette — White / Ink Black / Subtle Grays */
-    --bg-base: #FFFFFF;
-    --bg-surface: #FCFCFC;
-    --bg-panel: rgba(255, 255, 255, 0.9);
+    /* Color Palette — Bright Pastel / Korean Illustration */
+    --bg-base: #F7FAFC;
+    --bg-surface: #FFFFFF;
+    --bg-panel: rgba(255, 255, 255, 0.92);
 
-    --text-primary: #1A1A1A;
-    /* 먹색 (Ink Black) */
-    --text-secondary: #555555;
-    /* 진회색 */
-    --text-hint: #999999;
-    /* 옅은 회색 */
+    --text-primary: #1E3A4A;
+    /* 깊은 청록빛 잉크색 */
+    --text-secondary: #4A6C7A;
+    /* 중간 청회색 */
+    --text-hint: #8AACB8;
+    /* 연한 청회색 */
 
-    --border-light: #EEEEEE;
-    --border-dark: #333333;
+    --border-light: #D5EBF0;
+    --border-mid: #A8D4DC;
+    --border-dark: #1E3A4A;
 
-    --accent-color: #8B0000;
-    /* 한국 전통의 적색(인주 느낌) - 아주 작은 포인트용 */
+    /* 한국 일러스트 파스텔 팔레트 */
+    --teal: #1CB5C8;
+    /* 청록 (포인트 1) */
+    --teal-light: #4ECFE0;
+    /* 밝은 청록 */
+    --yellow: #F5D547;
+    /* 노랑 (포인트 2) */
+    --mint: #4EC9B0;
+    /* 민트 그린 (포인트 3) */
+    --pink: #F2A7C3;
+    /* 파스텔 핑크 (포인트 4) */
+    --lavender: #C9B1F7;
+    /* 라벤더 */
+    --sky: #87CEDC;
+    /* 하늘색 */
+
+    --accent-color: #1CB5C8;
+    /* 메인 포인트 = 청록 */
 
     /* Typography */
     --font-sans: 'Noto Sans KR', sans-serif;
@@ -97,8 +115,9 @@ h6 {
     left: 50%;
     transform: translateX(-50%);
     width: 40px;
-    height: 1px;
-    background-color: var(--text-primary);
+    height: 2px;
+    background: linear-gradient(90deg, var(--teal), var(--yellow));
+    border-radius: 2px;
 }
 
 p {
@@ -113,14 +132,13 @@ p {
 }
 
 /* ─── Language Icon Button ─── */
-/* 드롭다운 화살표 숨기기 */
 .lang-icon-btn::after {
     display: none;
 }
 
 .lang-icon-btn {
     font-size: 1.2rem;
-    color: rgba(255,255,255,0.6) !important;
+    color: var(--text-primary) !important;
     padding: 0.375rem 0.5rem;
     border-radius: 4px;
     transition: all 0.2s ease;
@@ -136,7 +154,7 @@ p {
     display: none;
 }
 
-/* ─── Navbar (Minimalist + Responsive) ─── */
+/* ─── Navbar ─── */
 .navbar-main {
     background: transparent;
     backdrop-filter: blur(0px);
@@ -151,10 +169,10 @@ p {
 }
 
 .navbar-main.scrolled {
-    background: rgba(5, 9, 26, 0.92);
+    background: rgba(28, 181, 200, 0.92);
     backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(255,255,255,0.07);
-    box-shadow: 0 4px 40px rgba(0,0,0,0.4);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 4px 30px rgba(28, 181, 200, 0.25);
 }
 
 .navbar-inner {
@@ -170,7 +188,7 @@ p {
     align-items: center;
     gap: 0.5rem;
     text-decoration: none;
-    color: #ffffff !important;
+    color: var(--text-primary) !important;
 }
 
 .brand-text {
@@ -178,13 +196,13 @@ p {
     font-weight: 400;
     font-size: 1.6rem;
     letter-spacing: 0.12em;
-    color: #ffffff;
+    color: var(--text-primary);
 }
 
 .brand-sub {
     font-family: var(--font-sans);
     font-size: 0.75rem;
-    color: rgba(255,255,255,0.35);
+    color: var(--text-secondary);
     letter-spacing: 0.1em;
     margin-left: 0.5rem;
     font-weight: 300;
@@ -203,8 +221,8 @@ p {
 .navbar-nav-list li a {
     font-family: var(--font-sans);
     font-size: 0.85rem;
-    font-weight: 400;
-    color: rgba(255,255,255,0.6) !important;
+    font-weight: 500;
+    color: var(--text-secondary) !important;
     text-decoration: none;
     transition: color 0.3s;
     letter-spacing: 0.08em;
@@ -213,15 +231,27 @@ p {
     padding: 0.25rem 0;
 }
 
+.navbar-main.scrolled .navbar-nav-list li a,
+.navbar-main.scrolled .brand-text,
+.navbar-main.scrolled .lang-icon-btn,
+.navbar-main.scrolled .navbar-toggle {
+    color: #ffffff !important;
+}
+
+.navbar-main.scrolled .brand-sub {
+    color: rgba(255, 255, 255, 0.7);
+}
+
 .navbar-nav-list li a::after {
     content: '';
     position: absolute;
     bottom: -2px;
     left: 0;
     width: 0%;
-    height: 1px;
-    background: linear-gradient(90deg, #b43cff, #3cb4ff);
+    height: 2px;
+    background: linear-gradient(90deg, var(--yellow), var(--mint));
     transition: width 0.3s ease;
+    border-radius: 2px;
 }
 
 .navbar-nav-list li a:hover,
@@ -234,62 +264,65 @@ p {
     width: 100%;
 }
 
-/* Hamburger button (visible on mobile) */
+/* Hamburger button */
 .navbar-toggle {
     display: none;
     background: transparent;
-    border: 1px solid rgba(255,255,255,0.2);
+    border: 1px solid var(--border-mid);
     padding: 0.4rem 0.6rem;
     cursor: pointer;
-    color: rgba(255,255,255,0.7);
+    color: var(--text-primary);
     font-size: 1.2rem;
     border-radius: 2px;
 }
 
-/* ─── Buttons (Minimal Line) ─── */
+/* ─── Buttons ─── */
 .btn-minimal {
     background: transparent;
-    color: var(--text-primary) !important;
-    border: 1px solid var(--text-primary);
-    border-radius: 0;
+    color: var(--teal) !important;
+    border: 1.5px solid var(--teal);
+    border-radius: 4px;
     font-family: var(--font-sans);
-    font-weight: 400;
+    font-weight: 500;
     font-size: 0.9rem;
-    letter-spacing: 0.1em;
-    padding: 1rem 3rem;
+    letter-spacing: 0.08em;
+    padding: 0.9rem 2.5rem;
     cursor: pointer;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.4s ease;
+    transition: all 0.35s ease;
     background-size: 200% 100%;
-    background-image: linear-gradient(to right, transparent 50%, var(--text-primary) 50%);
+    background-image: linear-gradient(to right, transparent 50%, var(--teal) 50%);
     background-position: 0% 0;
 }
 
 .btn-minimal:hover {
     color: #fff !important;
     background-position: -100% 0;
+    box-shadow: 0 4px 20px rgba(28, 181, 200, 0.35);
 }
 
 .btn-accent {
-    border-color: var(--accent-color);
-    color: var(--accent-color) !important;
-    background-image: linear-gradient(to right, transparent 50%, var(--accent-color) 50%);
+    border-color: var(--yellow) !important;
+    color: var(--text-primary) !important;
+    background-image: linear-gradient(to right, transparent 50%, var(--yellow) 50%) !important;
 }
 
 .btn-accent:hover {
-    color: #fff !important;
+    color: var(--text-primary) !important;
+    box-shadow: 0 4px 20px rgba(245, 213, 71, 0.4);
 }
 
 /* ─── Dropdown ─── */
 .dropdown-menu {
     border: 1px solid var(--border-light) !important;
-    border-radius: 0 !important;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 10px 30px rgba(28, 181, 200, 0.1) !important;
     padding: 1rem !important;
     z-index: 1060 !important;
+    background: #ffffff !important;
 }
 
 .dropdown-item {
@@ -297,19 +330,20 @@ p {
     font-size: 0.85rem;
     color: var(--text-secondary) !important;
     padding: 0.5rem 1rem;
+    border-radius: 4px;
     transition: all 0.2s;
 }
 
 .dropdown-item:hover {
-    background: var(--bg-surface) !important;
-    color: var(--text-primary) !important;
+    background: var(--bg-base) !important;
+    color: var(--teal) !important;
 }
 
 /* ─── Form Controls ─── */
 .form-control,
 .form-select {
     border: none !important;
-    border-bottom: 1px solid var(--border-light) !important;
+    border-bottom: 1.5px solid var(--border-mid) !important;
     border-radius: 0 !important;
     background: transparent !important;
     padding: 0.8rem 0 !important;
@@ -321,12 +355,12 @@ p {
 
 .form-control:focus,
 .form-select:focus {
-    border-bottom-color: var(--text-primary) !important;
+    border-bottom-color: var(--teal) !important;
 }
 
 .form-label {
     font-size: 0.8rem;
-    color: var(--text-hint);
+    color: var(--text-secondary);
     letter-spacing: 0.05em;
     margin-bottom: 0.2rem;
 }
@@ -335,14 +369,15 @@ p {
 .stamp {
     width: 24px;
     height: 24px;
-    background-color: var(--accent-color);
+    background-color: var(--teal);
     color: white;
     font-family: var(--font-serif);
     font-size: 0.7rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    opacity: 0.8;
+    opacity: 0.85;
+    border-radius: 3px;
 }
 
 .vertical-text {
@@ -361,21 +396,25 @@ p {
 }
 
 .modern-card {
-    background: transparent;
-    padding: 2rem 0;
-    border-top: 1px solid var(--border-light);
-    transition: border-color 0.4s;
+    background: #ffffff;
+    padding: 2.5rem;
+    border-top: 3px solid var(--teal);
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 8px 30px rgba(28, 181, 200, 0.08);
+    transition: all 0.4s var(--ease-out);
     position: relative;
 }
 
 .modern-card:hover {
-    border-top-color: var(--text-primary);
+    border-top-color: var(--yellow);
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(28, 181, 200, 0.15);
 }
 
 .modern-card-num {
     font-family: var(--font-serif);
     font-size: 1.5rem;
-    color: var(--text-hint);
+    color: var(--teal-light);
     position: absolute;
     top: -25px;
     background: var(--bg-base);
@@ -386,13 +425,14 @@ p {
     font-size: 1.4rem;
     margin: 1.5rem 0 1rem;
     font-weight: 500;
+    color: var(--text-primary);
 }
 
 /* ─── Footer ─── */
 .footer-minimal {
     border-top: 1px solid var(--border-light);
     padding: 5rem 0 3rem;
-    background: var(--bg-base);
+    background: #ffffff;
     color: var(--text-secondary);
 }
 
@@ -404,7 +444,7 @@ p {
 }
 
 .footer-link:hover {
-    color: var(--text-primary) !important;
+    color: var(--teal) !important;
 }
 
 /* ─── Animations ─── */
@@ -457,7 +497,7 @@ p {
         left: 0;
         width: 100vw;
         height: 100vh;
-        background: rgba(15, 15, 15, 0.98);
+        background: rgba(28, 65, 78, 0.97);
         backdrop-filter: blur(15px);
         flex-direction: column;
         align-items: center;
@@ -484,13 +524,13 @@ p {
         font-size: 1.8rem;
         padding: 0.5rem 1rem;
         border-bottom: none;
-        color: rgba(255, 255, 255, 0.8) !important;
+        color: rgba(255, 255, 255, 0.85) !important;
         font-family: var(--font-serif);
     }
 
     .navbar-nav-list li a:hover,
     .navbar-nav-list li a.active {
-        color: #ffffff !important;
+        color: var(--yellow) !important;
     }
 
     .navbar-nav-list li a::after {
@@ -515,14 +555,14 @@ p {
     }
 
     .navbar-nav-list .dropdown-item {
-        color: rgba(255, 255, 255, 0.6) !important;
+        color: rgba(255, 255, 255, 0.65) !important;
         font-size: 1.1rem;
         padding: 1rem;
         display: inline-block;
     }
 
     .navbar-nav-list .dropdown-item:hover {
-        color: #ffffff !important;
+        color: var(--yellow) !important;
         background: transparent !important;
     }
 

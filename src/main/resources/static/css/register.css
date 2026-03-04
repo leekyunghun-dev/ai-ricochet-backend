@@ -1,8 +1,8 @@
 body {
-    background: #08101f;
+    background: linear-gradient(160deg, #D6F5F8 0%, #EAF9F7 40%, #F7FAFC 100%);
     min-height: 100vh;
     padding-top: 80px;
-    color: rgba(255, 255, 255, 0.85);
+    color: var(--text-primary, #1E3A4A);
 }
 
 
@@ -32,24 +32,26 @@ body {
     justify-content: center;
     font-family: var(--font-serif);
     font-size: 1rem;
-    background: var(--bg-surface);
-    color: var(--text-hint);
-    border: 1px solid var(--border-light);
+    background: #ffffff;
+    color: #8AACB8;
+    border: 1.5px solid #A8D4DC;
     transition: all 0.3s;
 }
 
 .step-label {
     font-size: 0.8rem;
-    color: var(--text-hint);
+    color: #62828E;
+    /* --text-secondary 와 유사한 톤으로 강화 */
     transition: 0.3s;
     white-space: nowrap;
 }
 
 .step-line {
     width: 60px;
-    height: 1px;
-    background: var(--border-light);
+    height: 2px;
+    background: #D5EBF0;
     margin: 0 0.75rem 1.5rem;
+    border-radius: 2px;
 }
 
 @media (max-width: 480px) {
@@ -64,13 +66,14 @@ body {
 }
 
 .step-item:has(.active) .step-circle {
-    background: var(--text-primary);
-    color: var(--bg-base);
-    border-color: var(--text-primary);
+    background: linear-gradient(135deg, #1CB5C8, #4EC9B0);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 4px 15px rgba(28, 181, 200, 0.35);
 }
 
 .step-item:has(.active) .step-label {
-    color: var(--text-primary);
+    color: #1CB5C8;
     font-weight: 500;
 }
 
@@ -83,13 +86,14 @@ body {
 }
 
 .register-card {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(28, 181, 200, 0.12);
     padding: 4rem 3.5rem;
     width: 100%;
     max-width: 700px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 20px 60px rgba(28, 181, 200, 0.1);
     backdrop-filter: blur(10px);
+    border-radius: 16px;
 }
 
 
@@ -102,13 +106,13 @@ body {
     font-family: 'Bebas Neue', var(--font-serif), sans-serif;
     font-size: 2.2rem;
     font-weight: 400;
-    color: #ffffff;
+    color: #1E3A4A;
     letter-spacing: 0.05em;
     margin-bottom: 0.5rem;
 }
 
 .card-subtitle {
-    color: rgba(255, 255, 255, 0.4);
+    color: #4A6C7A;
     font-size: 0.9rem;
 }
 
@@ -142,7 +146,7 @@ body {
     margin-bottom: 0.5rem;
     font-size: 0.85rem;
     font-weight: 500;
-    color: rgba(255, 255, 255, 0.6);
+    color: #4A6C7A;
     letter-spacing: 0.03em;
 }
 
@@ -159,19 +163,19 @@ body {
 .input-group-custom .form-select-code {
     width: 100px;
     border: none !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
-    background-color: #0a1428 !important;
+    border-bottom: 1.5px solid #A8D4DC !important;
+    background-color: transparent !important;
     font-size: 0.85rem;
     padding: 0.8rem 0 !important;
     border-radius: 0 !important;
     cursor: pointer;
-    color: rgba(255, 255, 255, 0.7);
+    color: #1E3A4A;
     -webkit-appearance: none;
     appearance: none;
 }
 
 .input-group-custom .form-select-code:focus {
-    border-bottom-color: rgba(180, 60, 255, 0.8) !important;
+    border-bottom-color: #1CB5C8 !important;
     outline: none;
     box-shadow: none;
 }
@@ -182,47 +186,67 @@ body {
     left: 0;
     top: 50%;
     transform: translateY(-50%);
-    color: var(--text-hint);
+    color: #8AACB8;
     font-size: 1.1rem;
     pointer-events: none;
 }
 
-/* form-control/select override for dark bg */
+/* form-control/select override for light bg */
 .form-control,
 .form-select {
     padding-left: 2rem !important;
+    padding-top: 0.45rem !important;
+    padding-bottom: 0.45rem !important;
+    height: 2.4rem !important;
     border-radius: 0 !important;
-    background-color: #0a1428 !important;
+    background-color: transparent !important;
     border: none !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
-    color: #ffffff !important;
+    border-bottom: 1.5px solid #A8D4DC !important;
+    color: #1E3A4A !important;
     box-shadow: none !important;
+    font-size: 0.85rem !important;
+    /* 셀렉트박스 크기 조정 */
 }
 
-/* select native dropdown 배경 (브라우저 기본 흰색 방지) */
+/* select native dropdown */
 .form-select,
 select.form-control {
     -webkit-appearance: none;
     appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(255,255,255,0.4)' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231CB5C8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") !important;
     background-repeat: no-repeat !important;
     background-position: right 0.75rem center !important;
-    background-size: 12px !important;
+    background-size: 10px !important;
+    /* 아이콘 크기 살짝 축소 */
 }
 
 .form-control:focus,
 .form-select:focus {
-    border-bottom-color: rgba(180, 60, 255, 0.8) !important;
+    border-bottom-color: #1CB5C8 !important;
     box-shadow: none !important;
 }
 
 .form-control::placeholder {
-    color: rgba(255, 255, 255, 0.25) !important;
+    color: #8AACB8 !important;
 }
 
 .form-select option {
-    background: #0e1a30;
-    color: #ffffff;
+    background: #ffffff;
+    color: #1E3A4A;
+    font-size: 0.85rem;
+    /* 옵션 텍스트 크기 축소 */
+    padding: 8px;
+    /* 모바일 레이아웃 최적화 */
+}
+
+@media (max-width: 576px) {
+    .form-select {
+        height: 2.4rem !important;
+        /* 모바일에서 높이 제한 */
+        padding-top: 0.45rem !important;
+        padding-bottom: 0.45rem !important;
+        font-size: 0.82rem !important;
+    }
 }
 
 
@@ -251,7 +275,7 @@ select.form-control {
 }
 
 .validate-icon.err {
-    color: var(--accent-color, #c62828);
+    color: #e53935;
 }
 
 /* ─── Field Hint / Error ─── */
@@ -267,11 +291,11 @@ select.form-control {
 }
 
 .field-hint.err {
-    color: #c62828;
+    color: #e53935;
 }
 
 .field-hint.info {
-    color: var(--text-hint);
+    color: #8AACB8;
 }
 
 /* ─── Password Strength Bar ─── */
@@ -281,29 +305,31 @@ select.form-control {
 
 .pw-strength-bar {
     height: 3px;
-    background: var(--border-light);
+    background: #D5EBF0;
     position: relative;
     overflow: hidden;
+    border-radius: 2px;
 }
 
 .pw-strength-fill {
     height: 100%;
     width: 0;
     transition: width 0.4s, background 0.4s;
+    border-radius: 2px;
 }
 
 .pw-strength-text {
     font-size: 0.75rem;
     margin-top: 0.3rem;
-    color: var(--text-hint);
+    color: #8AACB8;
 }
 
 /* ─── Email Check Button ─── */
 .btn-check-custom {
     background: transparent;
-    color: var(--text-primary);
+    color: #1CB5C8;
     border: none;
-    border-bottom: 1px solid var(--text-primary);
+    border-bottom: 1.5px solid #1CB5C8;
     font-size: 0.85rem;
     padding: 0 0.5rem;
     border-radius: 0;
@@ -314,7 +340,8 @@ select.form-control {
 }
 
 .btn-check-custom:hover {
-    opacity: 0.6;
+    color: #148EA0;
+    border-bottom-color: #148EA0;
 }
 
 .btn-check-custom:disabled {
@@ -327,7 +354,7 @@ select.form-control {
     display: flex;
     align-items: center;
     margin: 3rem 0 1.5rem;
-    color: rgba(255, 255, 255, 0.7);
+    color: #4A6C7A;
     font-size: 1.1rem;
     font-family: var(--font-serif);
 }
@@ -336,47 +363,51 @@ select.form-control {
     content: '';
     flex: 1;
     height: 1px;
-    background: rgba(255, 255, 255, 0.08);
+    background: #D5EBF0;
     margin-left: 1.5rem;
 }
 
 
-/* ─── Agreement ─── */
+/* ─── Agreement Section ─── */
 .agreement-block {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 1.5rem;
+    background: rgba(28, 181, 200, 0.04);
+    border: 1px solid rgba(28, 181, 200, 0.15);
+    padding: 0 1.25rem;
     margin-bottom: 2rem;
+    border-radius: 8px;
 }
 
 
 .badge-req {
     font-size: 0.7rem;
     padding: 0.2em 0.5em;
-    background: linear-gradient(135deg, #b43cff, #3cb4ff);
+    background: linear-gradient(135deg, #1CB5C8, #4EC9B0);
     color: #fff;
     margin-right: 0.5rem;
+    border-radius: 3px;
 }
 
 .badge-opt {
     font-size: 0.7rem;
     padding: 0.2em 0.5em;
-    background: rgba(255, 255, 255, 0.08);
-    color: rgba(255, 255, 255, 0.5);
+    background: rgba(28, 181, 200, 0.1);
+    color: #4A6C7A;
     margin-right: 0.5rem;
+    border-radius: 3px;
 }
 
 
 /* ─── Magic Link Info ─── */
 .magic-info {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-left: 3px solid rgba(180, 60, 255, 0.7);
+    background: rgba(28, 181, 200, 0.05);
+    border: 1px solid rgba(28, 181, 200, 0.15);
+    border-left: 3px solid #1CB5C8;
     padding: 1rem 1.25rem;
     margin-bottom: 2rem;
     font-size: 0.85rem;
-    color: rgba(255, 255, 255, 0.45);
+    color: #4A6C7A;
     line-height: 1.6;
+    border-radius: 0 8px 8px 0;
 }
 
 
@@ -385,11 +416,11 @@ select.form-control {
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background: rgba(5, 9, 26, 0.85);
+    background: rgba(30, 58, 74, 0.45);
     display: none;
     align-items: center;
     justify-content: center;
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(8px);
 }
 
 .confirm-overlay.show {
@@ -397,13 +428,14 @@ select.form-control {
 }
 
 .confirm-box {
-    background: #0e1a30;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #ffffff;
+    border: 1px solid rgba(28, 181, 200, 0.2);
     padding: 3rem 2.5rem;
     max-width: 450px;
     width: 90%;
     text-align: center;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 20px 60px rgba(28, 181, 200, 0.15);
+    border-radius: 16px;
 }
 
 
@@ -411,17 +443,18 @@ select.form-control {
     font-family: var(--font-serif);
     font-size: 1.5rem;
     margin-bottom: 0.5rem;
+    color: #1E3A4A;
 }
 
 .confirm-desc {
-    color: var(--text-secondary);
+    color: #4A6C7A;
     margin-bottom: 2rem;
     font-size: 0.9rem;
 }
 
 .confirm-summary {
-    border-top: 1px solid var(--border-light);
-    border-bottom: 1px solid var(--border-light);
+    border-top: 1px solid #D5EBF0;
+    border-bottom: 1px solid #D5EBF0;
     padding: 1.5rem 0;
     margin-bottom: 2rem;
     text-align: left;
@@ -435,11 +468,11 @@ select.form-control {
 }
 
 .confirm-summary-row .k {
-    color: var(--text-hint);
+    color: #8AACB8;
 }
 
 .confirm-summary-row .v {
-    color: var(--text-primary);
+    color: #1E3A4A;
     font-weight: 500;
 }
 
@@ -455,39 +488,32 @@ select.form-control {
     font-size: 0.9rem;
     cursor: pointer;
     transition: 0.3s;
+    border-radius: 8px;
 }
 
 .btn-confirm-cancel {
-    background: rgba(255, 255, 255, 0.08);
-    color: rgba(255, 255, 255, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #F0F7FA;
+    color: #4A6C7A;
+    border: 1px solid #D5EBF0 !important;
 }
 
 .btn-confirm-cancel:hover {
-    background: rgba(255, 255, 255, 0.14);
+    background: #D5EBF0;
 }
 
 .btn-confirm-ok {
-    background: linear-gradient(135deg, #b43cff, #3cb4ff);
+    background: linear-gradient(135deg, #1CB5C8, #4EC9B0);
     color: #fff;
     border: none;
 }
 
 .btn-confirm-ok:hover {
     opacity: 0.9;
-    box-shadow: 0 0 20px rgba(180, 60, 255, 0.4);
+    box-shadow: 0 4px 20px rgba(28, 181, 200, 0.4);
 }
 
 
-/* ─── Agreement Section (Improved) ─── */
-.agreement-block {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 0 1.25rem;
-    margin-bottom: 2rem;
-}
-
-
+/* ─── Agreement items ─── */
 .agreement-item {
     display: flex;
     justify-content: space-between;
@@ -497,7 +523,7 @@ select.form-control {
 }
 
 .agreement-item:not(:last-child) {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    border-bottom: 1px solid rgba(28, 181, 200, 0.1);
 }
 
 
@@ -511,17 +537,31 @@ select.form-control {
 .agreement-item input[type="checkbox"] {
     margin-top: 0.25rem;
     flex-shrink: 0;
-    border-radius: 0;
-    border-color: rgba(255, 255, 255, 0.3);
-    background-color: transparent;
-    accent-color: #b43cff;
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 1.5px solid #A8D4DC;
+    border-radius: 3px;
+    background-color: #ffffff;
+    cursor: pointer;
+    transition: all 0.2s;
+    accent-color: #1CB5C8;
+}
+
+.agreement-item input[type="checkbox"]:checked {
+    border-color: #1CB5C8;
+    background-color: #1CB5C8;
+}
+
+.agreement-item input[type="checkbox"]:focus {
+    box-shadow: 0 0 0 3px rgba(28, 181, 200, 0.2);
+    outline: none;
 }
 
 
 .agreement-text {
     font-size: 0.82rem;
     line-height: 1.5;
-    color: rgba(255, 255, 255, 0.65);
+    color: #4A6C7A;
     cursor: pointer;
     word-break: keep-all;
 }
@@ -531,7 +571,7 @@ select.form-control {
 .btn-terms-view {
     background: transparent;
     border: none;
-    color: rgba(255, 255, 255, 0.3);
+    color: #8AACB8;
     font-size: 0.72rem;
     text-decoration: underline;
     cursor: pointer;
@@ -542,7 +582,7 @@ select.form-control {
 }
 
 .btn-terms-view:hover {
-    color: rgba(255, 255, 255, 0.7);
+    color: #1CB5C8;
 }
 
 
@@ -550,138 +590,63 @@ select.form-control {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(28, 181, 200, 0.08);
+    border: 1px solid rgba(28, 181, 200, 0.2);
     padding: 0.25rem 0.75rem;
     font-size: 0.78rem;
-    color: rgba(255, 255, 255, 0.4);
+    color: #4A6C7A;
     margin-bottom: 1rem;
+    border-radius: 20px;
 }
 
-/* ─── Step Bar Dark ─── */
-.step-circle {
-    background: rgba(255, 255, 255, 0.05);
-    color: rgba(255, 255, 255, 0.3);
-    border-color: rgba(255, 255, 255, 0.1);
-}
-
-.step-label {
-    color: rgba(255, 255, 255, 0.3);
-}
-
-.step-line {
-    background: rgba(255, 255, 255, 0.08);
-}
-
-.step-item:has(.active) .step-circle {
-    background: linear-gradient(135deg, #b43cff, #3cb4ff);
-    color: #ffffff;
-    border-color: transparent;
-    box-shadow: 0 0 15px rgba(180, 60, 255, 0.4);
-}
-
-.step-item:has(.active) .step-label {
-    color: rgba(255, 255, 255, 0.8);
-    font-weight: 500;
-}
-
-/* ─── Input Icon Dark ─── */
-.input-icon {
-    color: rgba(255, 255, 255, 0.25);
-}
-
-/* ─── btn-check-custom dark ─── */
-.btn-check-custom {
-    background: transparent;
-    color: rgba(255, 255, 255, 0.7);
-    border: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-    font-size: 0.85rem;
-    padding: 0 0.5rem;
-    border-radius: 0;
-    cursor: pointer;
-    margin-left: 1rem;
-    white-space: nowrap;
-    transition: 0.2s;
-}
-
-.btn-check-custom:hover {
-    color: #ffffff;
-    border-bottom-color: rgba(180, 60, 255, 0.8);
-}
-
-.btn-check-custom:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-}
-
-/* ─── confirm-summary dark ─── */
-.confirm-title {
-    color: #ffffff;
-}
-
-.confirm-desc {
-    color: rgba(255, 255, 255, 0.45);
-}
-
-.confirm-summary {
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.confirm-summary-row .k {
-    color: rgba(255, 255, 255, 0.3);
-}
-
-.confirm-summary-row .v {
-    color: rgba(255, 255, 255, 0.85);
-}
-
-/* ─── modal dark ─── */
+/* ─── Modal ─── */
 .modal-content {
-    background: #0e1a30;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: rgba(255, 255, 255, 0.8);
+    background: #ffffff;
+    border: 1px solid rgba(28, 181, 200, 0.15);
+    color: #1E3A4A;
+    border-radius: 12px;
 }
 
 .modal-header {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid #D5EBF0;
 }
 
 .modal-footer {
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid #D5EBF0;
 }
 
 .btn-close {
-    filter: invert(1);
+    filter: none;
 }
 
 .btn-modal-close {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: rgba(255, 255, 255, 0.7);
+    background: #F0F7FA;
+    border: 1px solid #D5EBF0;
+    color: #4A6C7A;
     padding: 0.5rem 1.5rem;
     cursor: pointer;
     transition: 0.2s;
+    border-radius: 6px;
 }
 
 .btn-modal-close:hover {
-    background: rgba(255, 255, 255, 0.15);
+    background: #D5EBF0;
+    color: #1E3A4A;
 }
 
-/* ─── btn-accent for dark ─── */
+/* ─── btn-accent for light theme ─── */
 .btn-accent {
-    border-color: rgba(180, 60, 255, 0.7) !important;
-    color: rgba(255, 255, 255, 0.85) !important;
-    background-image: linear-gradient(to right, transparent 50%, rgba(180, 60, 255, 0.8) 50%) !important;
+    border-color: #1CB5C8 !important;
+    color: #1CB5C8 !important;
+    background-image: linear-gradient(to right, transparent 50%, #1CB5C8 50%) !important;
 }
 
 .btn-accent:hover {
     color: #ffffff !important;
-    box-shadow: 0 0 20px rgba(180, 60, 255, 0.3);
+    box-shadow: 0 4px 20px rgba(28, 181, 200, 0.3);
 }
 
-/* ─── ambient bg glow ─── */
+/* ─── ambient bg soft glow ─── */
 .register-container::before {
     content: '';
     position: fixed;
@@ -689,7 +654,7 @@ select.form-control {
     left: -10%;
     width: 60vw;
     height: 60vh;
-    background: radial-gradient(ellipse, rgba(130, 0, 255, 0.08) 0%, transparent 60%);
+    background: radial-gradient(ellipse, rgba(28, 181, 200, 0.08) 0%, transparent 60%);
     pointer-events: none;
     z-index: 0;
 }
@@ -701,7 +666,7 @@ select.form-control {
     right: -10%;
     width: 50vw;
     height: 50vh;
-    background: radial-gradient(ellipse, rgba(0, 160, 255, 0.07) 0%, transparent 60%);
+    background: radial-gradient(ellipse, rgba(245, 213, 71, 0.07) 0%, transparent 60%);
     pointer-events: none;
     z-index: 0;
 }

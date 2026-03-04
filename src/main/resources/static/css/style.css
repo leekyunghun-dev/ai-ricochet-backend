@@ -120,14 +120,15 @@ p {
 
 .lang-icon-btn {
     font-size: 1.2rem;
-    color: #333 !important;
+    color: rgba(255,255,255,0.6) !important;
     padding: 0.375rem 0.5rem;
     border-radius: 4px;
-    transition: opacity 0.2s ease;
+    transition: all 0.2s ease;
 }
 
 .lang-icon-btn:hover {
-    opacity: 0.6;
+    color: #ffffff !important;
+    opacity: 1;
 }
 
 /* 모바일 언어 아이콘: 드롭다운 화살표 숨기기 */
@@ -137,8 +138,8 @@ p {
 
 /* ─── Navbar (Minimalist + Responsive) ─── */
 .navbar-main {
-    background: rgba(255, 255, 255, 0.97);
-    backdrop-filter: blur(10px);
+    background: transparent;
+    backdrop-filter: blur(0px);
     border-bottom: 1px solid transparent;
     padding: 0;
     position: fixed;
@@ -150,8 +151,10 @@ p {
 }
 
 .navbar-main.scrolled {
-    border-bottom: 1px solid var(--border-light);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    background: rgba(5, 9, 26, 0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    box-shadow: 0 4px 40px rgba(0,0,0,0.4);
 }
 
 .navbar-inner {
@@ -167,20 +170,21 @@ p {
     align-items: center;
     gap: 0.5rem;
     text-decoration: none;
-    color: var(--text-primary) !important;
+    color: #ffffff !important;
 }
 
 .brand-text {
-    font-family: var(--font-serif);
-    font-weight: 700;
-    font-size: 1.5rem;
-    letter-spacing: 0.05em;
+    font-family: 'Bebas Neue', var(--font-serif), sans-serif;
+    font-weight: 400;
+    font-size: 1.6rem;
+    letter-spacing: 0.12em;
+    color: #ffffff;
 }
 
 .brand-sub {
     font-family: var(--font-sans);
     font-size: 0.75rem;
-    color: var(--text-hint);
+    color: rgba(255,255,255,0.35);
     letter-spacing: 0.1em;
     margin-left: 0.5rem;
     font-weight: 300;
@@ -199,11 +203,11 @@ p {
 .navbar-nav-list li a {
     font-family: var(--font-sans);
     font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--text-secondary) !important;
+    font-weight: 400;
+    color: rgba(255,255,255,0.6) !important;
     text-decoration: none;
     transition: color 0.3s;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.08em;
     white-space: nowrap;
     position: relative;
     padding: 0.25rem 0;
@@ -216,13 +220,13 @@ p {
     left: 0;
     width: 0%;
     height: 1px;
-    background-color: var(--text-primary);
+    background: linear-gradient(90deg, #b43cff, #3cb4ff);
     transition: width 0.3s ease;
 }
 
 .navbar-nav-list li a:hover,
 .navbar-nav-list li a.active {
-    color: var(--text-primary) !important;
+    color: #ffffff !important;
 }
 
 .navbar-nav-list li a:hover::after,
@@ -234,10 +238,10 @@ p {
 .navbar-toggle {
     display: none;
     background: transparent;
-    border: 1px solid var(--border-light);
+    border: 1px solid rgba(255,255,255,0.2);
     padding: 0.4rem 0.6rem;
     cursor: pointer;
-    color: var(--text-primary);
+    color: rgba(255,255,255,0.7);
     font-size: 1.2rem;
     border-radius: 2px;
 }

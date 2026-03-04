@@ -11,13 +11,38 @@
 
     <style>
         body {
-            background-color: var(--bg-surface);
+            background: #08101f;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
 
-        /* ─── Minimal Layout ─── */
+        /* ─── Ambient Glow ─── */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20%;
+            right: -10%;
+            width: 60vw;
+            height: 60vh;
+            background: radial-gradient(ellipse, rgba(180, 60, 255, 0.1) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -10%;
+            left: -10%;
+            width: 50vw;
+            height: 50vh;
+            background: radial-gradient(ellipse, rgba(60, 180, 255, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ─── Layout ─── */
         .login-wrapper {
             flex: 1;
             display: flex;
@@ -26,30 +51,30 @@
             padding: 100px 1.5rem 3rem;
             position: relative;
             overflow: hidden;
-        }
-
-        .deco-circle {
-            position: absolute;
-            width: 50vw;
-            height: 50vw;
-            border-radius: 50%;
-            background-color: var(--bg-base);
-            z-index: 0;
-            top: 50%;
-            left: -10vw;
-            transform: translateY(-50%);
-            border: 1px solid var(--border-light);
+            z-index: 1;
         }
 
         .login-box {
-            background: var(--bg-base);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
             padding: 4rem 3rem;
             width: 100%;
-            max-width: 450px;
+            max-width: 460px;
             position: relative;
             z-index: 2;
-            border: 1px solid var(--border-light);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.02);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(12px);
+        }
+
+        /* ─── Glow top border ─── */
+        .login-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #b43cff, #3cb4ff, transparent);
         }
 
         .form-header {
@@ -58,37 +83,95 @@
         }
 
         .form-title {
-            font-family: var(--font-serif);
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--text-primary);
+            font-family: 'Bebas Neue', var(--font-serif), sans-serif;
+            font-size: 2.5rem;
+            font-weight: 400;
+            color: #ffffff;
+            letter-spacing: 0.08em;
             margin-bottom: 0.5rem;
         }
 
         .form-subtitle {
             font-family: var(--font-sans);
-            color: var(--text-hint);
-            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* ─── Form Controls Dark ─── */
+        .form-control {
+            background: transparent !important;
+            border: none !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+            border-radius: 0 !important;
+            color: #ffffff !important;
+            box-shadow: none !important;
+            padding: 0.8rem 0 !important;
+        }
+
+        .form-control:focus {
+            border-bottom-color: rgba(180, 60, 255, 0.8) !important;
+            box-shadow: none !important;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.2) !important;
+        }
+
+        .form-label {
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.45);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+
+        /* ─── Login Button ─── */
+        .btn-login {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            width: 100%;
+            padding: 1.1rem;
+            background: linear-gradient(135deg, #b43cff, #3cb4ff);
+            color: #ffffff !important;
+            border: none;
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 30px rgba(180, 60, 255, 0.3);
+            text-decoration: none;
+        }
+
+        .btn-login:hover {
+            box-shadow: 0 0 50px rgba(180, 60, 255, 0.6);
+            transform: translateY(-2px);
         }
 
         .btn-link-custom {
-            color: var(--text-secondary);
+            color: rgba(255, 255, 255, 0.35);
             text-decoration: none;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             transition: color 0.3s;
         }
 
         .btn-link-custom:hover {
-            color: var(--text-primary);
-            text-decoration: underline;
+            color: rgba(255, 255, 255, 0.75);
         }
 
+        /* ─── Divider ─── */
         .divider {
             display: flex;
             align-items: center;
             margin: 2.5rem 0;
-            color: var(--text-hint);
-            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.2);
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
         }
 
         .divider::before,
@@ -96,10 +179,11 @@
             content: '';
             flex: 1;
             height: 1px;
-            background: var(--border-light);
+            background: rgba(255, 255, 255, 0.08);
             margin: 0 1rem;
         }
 
+        /* ─── OAuth Btn ─── */
         .oauth-btn {
             display: flex;
             align-items: center;
@@ -107,37 +191,57 @@
             gap: 0.8rem;
             width: 100%;
             padding: 1rem;
-            border: 1px solid var(--border-light);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             background: transparent;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.85rem;
             text-decoration: none;
             transition: all 0.3s;
         }
 
         .oauth-btn:hover {
-            background: var(--bg-surface);
-            color: var(--text-primary);
-            border-color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+            border-color: rgba(180, 60, 255, 0.5);
         }
 
+        /* ─── Alerts ─── */
         .alert-custom {
             border-radius: 0;
-            border: 1px solid var(--border-light);
-            background: var(--bg-surface);
-            color: var(--text-primary);
-            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.04);
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 0.85rem;
+        }
+
+        /* ─── Checkbox dark ─── */
+        input[type="checkbox"] {
+            accent-color: #b43cff;
+        }
+
+        /* ─── Stamp dark ─── */
+        .stamp {
+            background: linear-gradient(135deg, #b43cff, #3cb4ff);
+            opacity: 1;
+        }
+
+        /* highlight links */
+        a[href="/register"] {
+            color: rgba(180, 60, 255, 0.8) !important;
+        }
+
+        a[href="/register"]:hover {
+            color: #b43cff !important;
         }
     </style>
+
 </head>
 
 <body>
     <!-- Top Navigation (공통 fragment) -->
     <th:block th:replace="~{fragments/navbar :: navbar('login')}"></th:block>
 
-
     <div class="login-wrapper">
-        <div class="deco-circle"></div>
         <div class="login-box fade-up">
 
             <div sec:authorize="isAuthenticated()" class="alert alert-custom text-center mb-4">
@@ -200,7 +304,7 @@
                             th:text="#{login.remember}">상태 유지</label>
                     </div>
 
-                    <button type="submit" class="btn-minimal btn-accent w-100 mb-4" th:text="#{nav.login}">로그인</button>
+                    <button type="submit" class="btn-login mb-4" th:text="#{nav.login}">로그인</button>
 
                     <div class="text-center">
                         <span style="color:var(--text-hint);font-size:0.9rem;" th:text="#{login.no.account}">계정이

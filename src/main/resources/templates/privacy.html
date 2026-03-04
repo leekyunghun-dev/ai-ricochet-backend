@@ -1,24 +1,70 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <title th:text="#{policy.privacy.title}">Privacy Policy</title>
     <style>
-        body { font-family: 'Noto Sans KR', sans-serif; line-height: 1.6; padding: 2rem; color: #333; }
-        h1 { font-size: 1.5rem; border-bottom: 2px solid #333; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
-        h2 { font-size: 1.1rem; margin-top: 2rem; color: #000; }
-        p, li { font-size: 0.9rem; color: #555; margin-bottom: 0.5rem; }
-        ul { padding-left: 1.2rem; }
-        .section { margin-bottom: 2rem; }
-        .contact-box { background: #f9f9f9; padding: 1rem; border-radius: 4px; margin-top: 1rem; }
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            line-height: 1.7;
+            padding: 2rem;
+            background: #0a1428;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        h1 {
+            font-size: 1.4rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            letter-spacing: 0.03em;
+        }
+
+        h2 {
+            font-size: 1rem;
+            margin-top: 1.8rem;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        p,
+        li {
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 0.5rem;
+        }
+
+        ul {
+            padding-left: 1.2rem;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .contact-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-left: 3px solid rgba(180, 60, 255, 0.6);
+            padding: 1rem 1.25rem;
+            border-radius: 0;
+            margin-top: 1rem;
+        }
+
+        strong {
+            color: rgba(255, 255, 255, 0.7);
+        }
     </style>
 </head>
+
 <body>
     <h1 th:text="#{policy.privacy.title}">개인정보 처리방침</h1>
 
     <div class="section">
         <h2 th:text="#{policy.privacy.h1}">1. 개인정보의 수집 및 이용 목적</h2>
-        <p th:text="#{policy.privacy.desc1}">회사는 다음의 목적을 위하여 개인정보를 처리합니다. 처리하고 있는 개인정보는 다음의 목적 이외의 용도로는 이용되지 않으며, 이용 목적이 변경되는 경우에는 별도의 동의를 받는 등 필요한 조치를 이행할 예정입니다.</p>
+        <p th:text="#{policy.privacy.desc1}">회사는 다음의 목적을 위하여 개인정보를 처리합니다. 처리하고 있는 개인정보는 다음의 목적 이외의 용도로는 이용되지 않으며, 이용 목적이
+            변경되는 경우에는 별도의 동의를 받는 등 필요한 조치를 이행할 예정입니다.</p>
         <ul>
             <li th:text="#{policy.privacy.item1_1}">회원 가입 및 관리: 회원 식별, 가입 의사 확인, 본인 인증</li>
             <li th:text="#{policy.privacy.item1_2}">재화 또는 서비스 제공: 서비스 제공, 요금 결제, 콘텐츠 제공</li>
@@ -36,11 +82,13 @@
 
     <div class="section">
         <h2 th:text="#{policy.privacy.h3}">3. 개인정보의 보유 및 이용 기간</h2>
-        <p th:text="#{policy.privacy.desc3}">회사는 법령에 따른 개인정보 보유·이용기간 또는 정보주체로부터 개인정보를 수집 시에 동의받은 개인정보 보유·이용기간 내에서 개인정보를 처리·보유합니다.</p>
+        <p th:text="#{policy.privacy.desc3}">회사는 법령에 따른 개인정보 보유·이용기간 또는 정보주체로부터 개인정보를 수집 시에 동의받은 개인정보 보유·이용기간 내에서 개인정보를
+            처리·보유합니다.</p>
         <ul>
             <li th:text="#{policy.privacy.item3_1}">회원 가입 및 관리: 회원 탈퇴 시까지</li>
             <li th:text="#{policy.privacy.item3_2}">관계 법령 위반에 따른 수사·조사 등이 진행 중인 경우: 해당 수사·조사 종료 시까지</li>
-            <li th:text="#{policy.privacy.item3_3}">전자상거래 등에서의 소비자 보호에 관한 법률: 계약 또는 청약철회 등에 관한 기록 (5년), 대금결제 및 재화 등의 공급에 관한 기록 (5년)</li>
+            <li th:text="#{policy.privacy.item3_3}">전자상거래 등에서의 소비자 보호에 관한 법률: 계약 또는 청약철회 등에 관한 기록 (5년), 대금결제 및 재화 등의 공급에
+                관한 기록 (5년)</li>
         </ul>
     </div>
 
@@ -48,10 +96,12 @@
         <h2 th:text="#{policy.privacy.h4}">4. 개인정보의 제3자 제공 및 위탁</h2>
         <p th:text="#{policy.privacy.desc4}">회사는 원활한 서비스 처리를 위하여 다음과 같이 개인정보 처리업무를 위탁하고 있습니다.</p>
         <ul>
-            <li><strong>Amazon Web Services (AWS) / Google Cloud</strong>: <span th:text="#{policy.privacy.vendor.cloud}">시스템 운영 및 데이터 보관</span></li>
+            <li><strong>Amazon Web Services (AWS) / Google Cloud</strong>: <span
+                    th:text="#{policy.privacy.vendor.cloud}">시스템 운영 및 데이터 보관</span></li>
             <li><strong>Gmail SMTP</strong>: <span th:text="#{policy.privacy.vendor.email}">이메일 발송 대행</span></li>
         </ul>
-        <p th:text="#{policy.privacy.desc4_1}">국외 이전: 서비스 제공을 위해 데이터가 AWS/Google Cloud의 글로벌 리전(한국, 미국 등)에 분산 저장될 수 있습니다.</p>
+        <p th:text="#{policy.privacy.desc4_1}">국외 이전: 서비스 제공을 위해 데이터가 AWS/Google Cloud의 글로벌 리전(한국, 미국 등)에 분산 저장될 수 있습니다.
+        </p>
     </div>
 
     <div class="section">
@@ -61,11 +111,13 @@
 
     <div class="section contact-box">
         <h2 style="margin-top:0;" th:text="#{policy.privacy.h6}">6. 개인정보 보호책임자</h2>
-        <p th:text="#{policy.privacy.desc6}">회사는 개인정보 처리에 관한 업무를 총괄해서 책임지고, 개인정보 처리와 관련한 정보주체의 불만처리 및 피해구제 등을 위하여 아래와 같이 개인정보 보호책임자를 지정하고 있습니다.</p>
+        <p th:text="#{policy.privacy.desc6}">회사는 개인정보 처리에 관한 업무를 총괄해서 책임지고, 개인정보 처리와 관련한 정보주체의 불만처리 및 피해구제 등을 위하여 아래와 같이
+            개인정보 보호책임자를 지정하고 있습니다.</p>
         <ul>
             <li><strong>Email</strong>: privacy@cakecafe.com</li>
             <li><strong>DPO (Data Protection Officer)</strong>: Hong Gil-dong</li>
         </ul>
     </div>
 </body>
+
 </html>

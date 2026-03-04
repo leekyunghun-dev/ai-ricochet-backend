@@ -4,25 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title th:text="#{site.title}">CakeCafe — 여백의 미</title>
+    <title th:text="#{site.title}">CakeCafe — Feel the Beat of Seoul</title>
     <meta name="description" th:content="#{site.description}">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <!-- Cache bust style.css so clients get the new responsive overlay -->
-    <link rel="stylesheet" th:href="@{/css/style.css(v=4)}">
+    <link rel="stylesheet" th:href="@{/css/style.css(v=5)}">
 
     <style>
-        /* ══════════════════════════════════════════════
-           INDEX PAGE — Minimalist Korean Aesthetic
-        ══════════════════════════════════════════════ */
+        /* ═══════════════════════════════════════════════
+           SEOUL NIGHT — Grand Outdoor Concert Aesthetic
+        ═══════════════════════════════════════════════ */
 
-        /* ─── Global Cinematic Hero ─── */
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Serif+KR:wght@300;700&family=Outfit:wght@300;400;700;800;900&display=swap');
+
+        /* ─── Hero Full Screen ─── */
         .hero {
             height: 100vh;
             width: 100%;
-            background: #0a0a0c;
-            /* Deep Midnight */
+            background: #05091a;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -32,252 +32,868 @@
             cursor: default;
         }
 
-        /* Ambient Lights */
-        .hero::before {
-            content: '';
-            position: absolute;
-            width: 800px;
-            height: 800px;
-            background: radial-gradient(circle, rgba(139, 0, 255, 0.1) 0%, rgba(0, 0, 0, 0) 70%);
-            top: -200px;
-            right: -200px;
-            z-index: 1;
-        }
-
-        .hero-bg-title {
-            position: absolute;
-            font-size: 25vw;
-            font-weight: 900;
-            color: rgba(255, 255, 255, 0.02);
-            letter-spacing: -0.05em;
-            z-index: 0;
-            white-space: nowrap;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-        }
-
-        /* Glassmorphism Card */
-        .invitation-card {
-            position: relative;
-            z-index: 10;
-            width: 90%;
-            max-width: 1100px;
-            padding: 5rem 4rem;
-            background: rgba(255, 255, 255, 0.02);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
-            transition: transform 0.3s ease-out;
-        }
-
-        .card-tag {
-            font-size: 0.8rem;
-            letter-spacing: 0.4em;
-            color: #8b00ff;
-            font-weight: 700;
-            margin-bottom: 2rem;
-            text-transform: uppercase;
-        }
-
-        .hero-title {
-            font-size: clamp(3rem, 7vw, 6.5rem);
-            font-family: 'Outfit', sans-serif;
-            font-weight: 800;
-            line-height: 1.1;
-            letter-spacing: -0.04em;
-            margin-bottom: 2.5rem;
-            color: #ffffff;
-            text-align: left;
-        }
-
-        .hero-title span {
-            display: block;
-            color: transparent;
-            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.4);
-        }
-
-        .hero-subtitle {
-            font-size: 1.1rem;
-            color: rgba(255, 255, 255, 0.5);
-            max-width: 600px;
-            line-height: 1.8;
-            margin-bottom: 4rem;
-            font-weight: 300;
-            text-align: left;
-        }
-
-        .btn-portal {
-            display: inline-flex;
-            align-items: center;
-            gap: 2rem;
-            padding: 1.5rem 3rem;
-            background: #ffffff;
-            color: #000000 !important;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.9rem;
-            letter-spacing: 0.15em;
-            transition: 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-
-        .btn-portal:hover {
-            background: #8b00ff;
-            color: #ffffff !important;
-            transform: translateX(10px);
-        }
-
-        .hero-footer {
-            position: absolute;
-            bottom: 3rem;
-            width: 100%;
-            padding: 0 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 10;
-            font-size: 0.7rem;
-            letter-spacing: 0.3em;
-            color: rgba(255, 255, 255, 0.2);
-            text-transform: uppercase;
-        }
-
-        /* Sections */
-
-        .scroll-line::after {
-            content: '';
+        /* Canvas 파티클 레이어 */
+        #particleCanvas {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: var(--text-primary);
-            animation: scroll-anim 2.5s infinite;
+            z-index: 1;
+            pointer-events: none;
         }
 
-        @keyframes scroll-anim {
-            0% {
-                transform: translateY(-100%);
-            }
-
-            100% {
-                transform: translateY(100%);
-            }
-        }
-
-        /* ─── Sections ─── */
-        .section-minimal {
-            padding: var(--section-pad);
-            background-color: var(--bg-surface);
-            position: relative;
+        /* ─── 라이트 빔 (콘서트 조명 간접 표현) ─── */
+        .beam-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             z-index: 2;
+            pointer-events: none;
+            overflow: hidden;
         }
 
-        .about-wrap {
-            max-width: 800px;
-            margin: 0 auto;
+        .beam {
+            position: absolute;
+            bottom: 0;
+            width: 3px;
+            height: 70%;
+            transform-origin: bottom center;
+            opacity: 0;
+            border-radius: 2px 2px 0 0;
+            filter: blur(6px);
+            animation: beamPulse 4s ease-in-out infinite;
+        }
+
+        .beam::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            filter: blur(30px);
+            opacity: 0.6;
+        }
+
+        .beam-1 {
+            left: 12%;
+            background: linear-gradient(to top, rgba(180, 60, 255, 0), rgba(180, 60, 255, 0.8));
+            animation-delay: 0s;
+            transform: rotate(-18deg);
+        }
+
+        .beam-1::after {
+            background: rgba(180, 60, 255, 0.4);
+        }
+
+        .beam-2 {
+            left: 28%;
+            background: linear-gradient(to top, rgba(80, 160, 255, 0), rgba(80, 160, 255, 0.9));
+            animation-delay: 0.6s;
+            transform: rotate(-8deg);
+        }
+
+        .beam-2::after {
+            background: rgba(80, 160, 255, 0.4);
+        }
+
+        .beam-3 {
+            left: 50%;
+            background: linear-gradient(to top, rgba(255, 210, 60, 0), rgba(255, 210, 60, 0.8));
+            animation-delay: 1.2s;
+            transform: rotate(3deg);
+        }
+
+        .beam-3::after {
+            background: rgba(255, 210, 60, 0.4);
+        }
+
+        .beam-4 {
+            left: 70%;
+            background: linear-gradient(to top, rgba(60, 220, 180, 0), rgba(60, 220, 180, 0.9));
+            animation-delay: 0.9s;
+            transform: rotate(12deg);
+        }
+
+        .beam-4::after {
+            background: rgba(60, 220, 180, 0.4);
+        }
+
+        .beam-5 {
+            left: 88%;
+            background: linear-gradient(to top, rgba(255, 80, 140, 0), rgba(255, 80, 140, 0.8));
+            animation-delay: 1.8s;
+            transform: rotate(20deg);
+        }
+
+        .beam-5::after {
+            background: rgba(255, 80, 140, 0.4);
+        }
+
+        @keyframes beamPulse {
+
+            0%,
+            100% {
+                opacity: 0;
+            }
+
+            30%,
+            70% {
+                opacity: 1;
+            }
+        }
+
+        /* ─── 도시 지평선 실루엣 ─── */
+        .skyline {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 35%;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        /* ─── 오로라 Ambient Glow ─── */
+        .aurora {
+            position: absolute;
+            z-index: 2;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+        }
+
+        .aurora-1 {
+            width: 60vw;
+            height: 50vh;
+            background: radial-gradient(ellipse, rgba(130, 0, 255, 0.18) 0%, transparent 70%);
+            top: -10%;
+            left: -10%;
+            animation: auroraFloat 8s ease-in-out infinite alternate;
+        }
+
+        .aurora-2 {
+            width: 50vw;
+            height: 40vh;
+            background: radial-gradient(ellipse, rgba(0, 180, 255, 0.15) 0%, transparent 70%);
+            top: 20%;
+            right: -5%;
+            animation: auroraFloat 10s ease-in-out infinite alternate-reverse;
+        }
+
+        .aurora-3 {
+            width: 40vw;
+            height: 40vh;
+            background: radial-gradient(ellipse, rgba(255, 60, 120, 0.12) 0%, transparent 70%);
+            bottom: 10%;
+            left: 30%;
+            animation: auroraFloat 7s ease-in-out infinite alternate;
+        }
+
+        @keyframes auroraFloat {
+            from {
+                transform: translate(0, 0) scale(1);
+            }
+
+            to {
+                transform: translate(30px, 20px) scale(1.1);
+            }
+        }
+
+        /* ─── 한글 배경 워터마크 ─── */
+        .hero-bg-ko {
+            position: absolute;
+            font-family: 'Noto Serif KR', serif;
+            font-size: 28vw;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.025);
+            letter-spacing: -0.05em;
+            z-index: 2;
+            white-space: nowrap;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* ─── Hero Content ─── */
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 1200px;
+            padding: 0 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .hero-eyebrow {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 400;
+            letter-spacing: 0.5em;
+            color: rgba(255, 255, 255, 0.45);
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .hero-eyebrow::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .hero-title {
+            font-family: 'Bebas Neue', 'Outfit', sans-serif;
+            font-size: clamp(4rem, 11vw, 11rem);
+            font-weight: 400;
+            line-height: 0.92;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+            text-shadow: 0 0 60px rgba(180, 60, 255, 0.4);
+        }
+
+        .hero-title-ko {
+            font-family: 'Noto Serif KR', serif;
+            font-size: clamp(1.5rem, 4vw, 3.5rem);
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            color: rgba(255, 255, 255, 0.55);
+            margin-bottom: 2.5rem;
+            display: block;
+        }
+
+        .hero-highlight {
+            background: linear-gradient(90deg, #b43cff 0%, #3cb4ff 50%, #ffb43c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite;
+            background-size: 200%;
+        }
+
+        @keyframes gradientShift {
+
+            0%,
+            100% {
+                background-position: 0%;
+            }
+
+            50% {
+                background-position: 100%;
+            }
+        }
+
+        .hero-sub {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(0.9rem, 2vw, 1.15rem);
+            color: rgba(255, 255, 255, 0.45);
+            max-width: 560px;
+            line-height: 1.9;
+            margin-bottom: 3.5rem;
+            font-weight: 300;
+        }
+
+        /* ─── CTA Buttons ─── */
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-neon {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1.1rem 2.8rem;
+            background: linear-gradient(135deg, #b43cff, #3cb4ff);
+            color: #ffffff !important;
+            text-decoration: none;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 30px rgba(180, 60, 255, 0.4), 0 0 60px rgba(60, 180, 255, 0.2);
+        }
+
+        .btn-neon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), transparent);
+            transition: left 0.4s ease;
+        }
+
+        .btn-neon:hover::before {
+            left: 100%;
+        }
+
+        .btn-neon:hover {
+            box-shadow: 0 0 50px rgba(180, 60, 255, 0.7), 0 0 100px rgba(60, 180, 255, 0.4);
+            transform: translateY(-2px);
+            color: #ffffff !important;
+        }
+
+        .btn-outline-glow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1.1rem 2.8rem;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.7) !important;
+            text-decoration: none;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 400;
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .btn-outline-glow:hover {
+            border-color: rgba(180, 60, 255, 0.7);
+            color: #ffffff !important;
+            box-shadow: 0 0 20px rgba(180, 60, 255, 0.2);
+        }
+
+        /* ─── Hero Footer Ticker ─── */
+        .hero-ticker {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            padding: 0.9rem 0;
+            overflow: hidden;
+        }
+
+        .ticker-track {
+            display: flex;
+            gap: 4rem;
+            white-space: nowrap;
+            animation: ticker 25s linear infinite;
+        }
+
+        .ticker-item {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            color: rgba(255, 255, 255, 0.25);
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .ticker-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: rgba(180, 60, 255, 0.6);
+            display: inline-block;
+        }
+
+        @keyframes ticker {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ─── Scroll Hint ─── */
+        .scroll-hint {
+            position: absolute;
+            right: 3rem;
+            bottom: 5rem;
+            z-index: 10;
+            writing-mode: vertical-rl;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 0.4em;
+            color: rgba(255, 255, 255, 0.25);
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .scroll-hint::after {
+            content: '';
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, rgba(180, 60, 255, 0.6), transparent);
+            display: block;
+        }
+
+        /* ══════════════════════════════════════════
+           FEATURE SECTION — Dark Stage Style
+        ══════════════════════════════════════════ */
+        .section-stage {
+            background: #08101f;
+            padding: var(--section-pad);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-stage::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 80px;
+            background: linear-gradient(to bottom, rgba(180, 60, 255, 0.8), transparent);
+        }
+
+        .stage-section-label {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.5em;
+            color: rgba(255, 255, 255, 0.3);
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .stage-heading {
+            font-family: 'Noto Serif KR', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 300;
+            color: #ffffff;
+            line-height: 1.3;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+        }
+
+        .stage-desc {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.4);
+            line-height: 1.9;
+            max-width: 560px;
+            font-weight: 300;
+        }
+
+        /* ─── Glow Cards ─── */
+        .glow-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 5rem;
+        }
+
+        .glow-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .glow-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .glow-card:hover::before {
+            opacity: 1;
+        }
+
+        .glow-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.12);
+            transform: translateY(-6px);
+        }
+
+        .glow-card-1::before {
+            background: linear-gradient(90deg, #b43cff, transparent);
+            box-shadow: 0 0 20px rgba(180, 60, 255, 0.5);
+        }
+
+        .glow-card-1:hover {
+            box-shadow: 0 20px 60px rgba(180, 60, 255, 0.15);
+        }
+
+        .glow-card-2::before {
+            background: linear-gradient(90deg, #3cb4ff, transparent);
+            box-shadow: 0 0 20px rgba(60, 180, 255, 0.5);
+        }
+
+        .glow-card-2:hover {
+            box-shadow: 0 20px 60px rgba(60, 180, 255, 0.15);
+        }
+
+        .glow-card-3::before {
+            background: linear-gradient(90deg, #ffb43c, transparent);
+            box-shadow: 0 0 20px rgba(255, 180, 60, 0.5);
+        }
+
+        .glow-card-3:hover {
+            box-shadow: 0 20px 60px rgba(255, 180, 60, 0.15);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .glow-card-1 .card-icon {
+            color: #b43cff;
+        }
+
+        .glow-card-2 .card-icon {
+            color: #3cb4ff;
+        }
+
+        .glow-card-3 .card-icon {
+            color: #ffb43c;
+        }
+
+        .card-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            line-height: 1;
+            letter-spacing: 0.05em;
+            color: rgba(255, 255, 255, 0.06);
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+        }
+
+        .card-title {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+
+        .card-desc {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.4);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* ══════════════════════════════════════════
+           CTA BAND
+        ══════════════════════════════════════════ */
+        .cta-band {
+            background: linear-gradient(135deg, #10001a, #001020);
+            padding: 6rem 0;
             text-align: center;
+            position: relative;
+            overflow: hidden;
         }
 
-        .about-text {
-            font-size: 1.25rem;
-            line-height: 2;
-            color: var(--text-secondary);
-            font-family: var(--font-serif);
-            margin-top: 3rem;
+        .cta-band::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(180, 60, 255, 0.15) 0%, transparent 60%);
+        }
+
+        .cta-band-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            color: #ffffff;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .cta-band-sub {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        /* ─── Footer ─── */
+        .footer-dark {
+            background: #030610;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 4rem 0 2rem;
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .footer-dark .brand-text {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer-dark .footer-link {
+            color: rgba(255, 255, 255, 0.3) !important;
+        }
+
+        .footer-dark .footer-link:hover {
+            color: rgba(255, 255, 255, 0.7) !important;
+        }
+
+        /* ─── Responsive ─── */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: clamp(3.5rem, 14vw, 6rem);
+            }
+
+            .hero-title-ko {
+                font-size: 1.4rem;
+            }
+
+            .hero-bg-ko {
+                font-size: 45vw;
+            }
+
+            .scroll-hint {
+                display: none;
+            }
+
+            .glow-cards {
+                gap: 1.25rem;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .btn-neon,
+            .btn-outline-glow {
+                justify-content: center;
+            }
         }
     </style>
 </head>
 
-<body>
+<body style="background:#05091a;">
     <th:block th:replace="~{fragments/navbar :: navbar('home')}"></th:block>
 
-
-    <!-- ═══════════════════════════════════
-         HERO
-    ═══════════════════════════════════ -->
-    <!-- Global Cinematic Experience -->
+    <!-- ═══════════════════════════════════════════
+         HERO — Seoul Night Live
+    ═══════════════════════════════════════════ -->
     <section class="hero" id="hero">
-        <div class="hero-bg-title">KOREA</div>
 
-        <div class="invitation-card" id="invCard">
-            <span class="card-tag fade-up" th:text="#{hero.vertical_ko}">Exclusive Journey</span>
+        <!-- Canvas Particle Layer -->
+        <canvas id="particleCanvas"></canvas>
+
+        <!-- Aurora Glow -->
+        <div class="aurora aurora-1"></div>
+        <div class="aurora aurora-2"></div>
+        <div class="aurora aurora-3"></div>
+
+        <!-- Light Beams -->
+        <div class="beam-layer">
+            <div class="beam beam-1"></div>
+            <div class="beam beam-2"></div>
+            <div class="beam beam-3"></div>
+            <div class="beam beam-4"></div>
+            <div class="beam beam-5"></div>
+        </div>
+
+        <!-- Korean Watermark -->
+        <div class="hero-bg-ko">서울</div>
+
+        <!-- Skyline SVG -->
+        <svg class="skyline" viewBox="0 0 1440 260" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,260 L0,200 L40,200 L40,180 L50,180 L50,160 L60,160 L60,140 L70,140 L70,120 L80,120 L80,100
+                     L90,100 L90,120 L100,120 L100,80 L104,80 L104,60 L108,60 L108,40 L112,40 L112,60 L116,60 L116,80
+                     L120,80 L120,120 L130,120 L130,100 L140,100 L140,130 L150,130 L150,150 L160,150 L160,130 L170,130
+                     L170,110 L180,110 L180,90 L185,90 L185,70 L190,70 L190,90 L195,90 L195,110 L200,110 L200,160
+                     L220,160 L220,140 L240,140 L240,120 L250,120 L250,100 L260,100 L260,80 L264,80 L264,55 L268,55
+                     L268,30 L272,30 L272,55 L276,55 L276,80 L280,80 L280,100 L290,100 L290,120 L300,120 L300,140
+                     L320,140 L320,160 L340,160 L340,180
+                     L360,180 L360,150 L380,150 L380,130 L390,130 L390,110 L400,110 L400,130 L410,130 L410,150
+                     L420,150 L420,120 L430,120 L430,90 L434,90 L434,60 L438,60 L438,30 L442,30 L442,0 L446,0
+                     L446,30 L450,30 L450,60 L454,60 L454,90 L458,90 L458,120 L470,120 L470,150 L490,150 L490,170
+                     L510,170 L510,150 L530,150 L530,140 L550,140 L550,160 L570,160 L570,140 L580,140 L580,110
+                     L590,110 L590,90 L600,90 L600,110 L610,110 L610,140 L620,140 L620,160 L640,160 L640,180
+                     L660,180 L660,160 L670,160 L670,140 L680,140 L680,120 L690,120 L690,100 L700,100 L700,120
+                     L710,120 L710,140 L720,140 L720,160 L740,160 L740,180
+                     L760,180 L760,160 L770,160 L770,130 L780,130 L780,100 L785,100 L785,70 L790,70 L790,50
+                     L795,50 L795,70 L800,70 L800,100 L805,100 L805,130 L810,130 L810,160 L830,160 L830,180
+                     L850,180 L850,160 L860,160 L860,140 L870,140 L870,160 L880,160 L880,180
+                     L900,180 L900,160 L910,160 L910,130 L920,130 L920,100 L930,100 L930,80 L935,80 L935,55
+                     L940,55 L940,80 L945,80 L945,100 L950,100 L950,130 L960,130 L960,160 L980,160 L980,180
+                     L1000,180 L1000,170 L1020,170 L1020,150 L1040,150 L1040,140 L1060,140 L1060,160 L1080,160 L1080,180
+                     L1100,180 L1100,160 L1120,160 L1120,140 L1130,140 L1130,120 L1140,120 L1140,100 L1145,100
+                     L1145,75 L1150,75 L1150,50 L1155,50 L1155,25 L1160,25 L1160,50 L1165,50 L1165,75
+                     L1170,75 L1170,100 L1175,100 L1175,120 L1180,120 L1180,140 L1190,140 L1190,160 L1210,160 L1210,180
+                     L1240,180 L1240,200 L1280,200 L1280,180 L1300,180 L1300,210 L1330,210 L1330,190 L1360,190 L1360,200
+                     L1400,200 L1400,210 L1440,210 L1440,260 Z" fill="rgba(255,255,255,0.04)" />
+            <path d="M0,260 L0,220 L80,220 L80,200 L100,200 L100,180 L140,180 L140,200 L200,200 L200,220
+                     L300,220 L300,200 L360,200 L360,220 L440,220 L440,200 L520,200 L520,220
+                     L600,220 L600,200 L680,200 L680,220 L760,220 L760,200 L840,200 L840,220
+                     L920,220 L920,200 L1000,200 L1000,220 L1080,220 L1080,200 L1160,200 L1160,220
+                     L1240,220 L1240,200 L1320,200 L1320,220 L1440,220 L1440,260 Z" fill="rgba(255,255,255,0.02)" />
+        </svg>
+
+        <!-- Main Content -->
+        <div class="hero-content">
+            <div class="hero-eyebrow fade-up" th:text="#{hero.vertical_ko}">EXCLUSIVE KOREA EXPERIENCE</div>
+
             <h1 class="hero-title fade-up delay-1">
-                YOUR GATEWAY TO<br>
-                <span>MODERN KOREA</span>
+                FEEL THE<br>
+                <span class="hero-highlight">BEAT</span><br>
+                OF SEOUL
             </h1>
-            <p class="hero-subtitle fade-up delay-2" th:text="#{hero.subtitle}">
-                Experience the perfect harmony of heritage and future. We invite you to an exclusive cultural journey
-                curated for the global elite.
+            <span class="hero-title-ko fade-up delay-2">서울의 심장을 느껴라</span>
+
+            <p class="hero-sub fade-up delay-2" th:text="#{hero.subtitle}">
+                Dive into the electric energy of Korea's capital city. From monumental public festivities
+                to hidden cultural gems — your most unforgettable journey starts here.
             </p>
 
-            <div class="fade-up delay-3">
-                <a th:href="@{/register}" class="btn-portal">
-                    JOIN THE JOURNEY <i class="bi bi-arrow-right"></i>
+            <div class="hero-cta fade-up delay-3">
+                <a th:href="@{/register}" class="btn-neon">
+                    START YOUR JOURNEY <i class="bi bi-arrow-right"></i>
+                </a>
+                <a href="#about-section" class="btn-outline-glow">
+                    DISCOVER MORE <i class="bi bi-chevron-down"></i>
                 </a>
             </div>
         </div>
 
-        <div class="hero-footer fade-up delay-3">
-            <span>CAKECAFE GLOBAL PASS</span>
-            <div class="line"></div>
-            <span>2026 EDITION — KOREA TOURISM</span>
-        </div>
+        <!-- Scroll Hint -->
+        <div class="scroll-hint fade-up delay-3">SCROLL</div>
 
-        <div class="scroll-hint fade-up delay-3">
-            SCROLL TO DISCOVER
+        <!-- Ticker -->
+        <div class="hero-ticker">
+            <div class="ticker-track">
+                <span class="ticker-item"><span class="ticker-dot"></span> SEOUL NIGHT</span>
+                <span class="ticker-item"><span class="ticker-dot"></span> GWANGHWAMUN</span>
+                <span class="ticker-item"><span class="ticker-dot"></span> K-CULTURE</span>
+                <span class="ticker-item"><span class="ticker-dot"></span> LIVE EXPERIENCE</span>
+                <span class="ticker-item"><span class="ticker-dot"></span> KOREA 2026</span>
+                <span class="ticker-item"><span class="ticker-dot"></span> 빛의 도시</span>
+                <span class="ticker-item"><span class="ticker-dot"></span> PREMIUM PASS</span>
+                <span class="ticker-item"><span class="ticker-dot"></span> FEEL THE ENERGY</span>
+                <!-- 반복 (무한 스크롤용) -->
+                <span class="ticker-item"><span class="ticker-dot"></span> SEOUL NIGHT</span>
+                <span class="ticker-item"><span class="ticker-dot"></span> GWANGHWAMUN</span>
+                <span class="ticker-item"><span class="ticker-dot"></span> K-CULTURE</span>
+                <span class="ticker-item"><span class="ticker-dot"></span> LIVE EXPERIENCE</span>
+                <span class="ticker-item"><span class="ticker-dot"></span> KOREA 2026</span>
+                <span class="ticker-item"><span class="ticker-dot"></span> 빛의 도시</span>
+                <span class="ticker-item"><span class="ticker-dot"></span> PREMIUM PASS</span>
+                <span class="ticker-item"><span class="ticker-dot"></span> FEEL THE ENERGY</span>
+            </div>
         </div>
     </section>
 
-    <!-- ═══════════════════════════════════
-         FEATURES / ABOUT
-    ═══════════════════════════════════ -->
-    <section class="section-minimal" id="about-section">
+    <!-- ═══════════════════════════════════════════
+         FEATURES — Stage Dark
+    ═══════════════════════════════════════════ -->
+    <section class="section-stage" id="about-section">
         <div class="container">
-            <div class="text-center fade-up">
-                <h2 class="heading-section kr-serif" th:text="#{features.title}">서비스 안내</h2>
+            <div class="row align-items-end mb-2">
+                <div class="col-lg-7 fade-up">
+                    <p class="stage-section-label">CAKECAFE GLOBAL PASS</p>
+                    <h2 class="stage-heading" th:utext="#{features.title}">
+                        서비스 안내
+                    </h2>
+                </div>
+                <div class="col-lg-5 fade-up delay-1">
+                    <p class="stage-desc" th:utext="#{features.about_html}">
+                        바쁜 현대사회 속에서 잠시 벗어나,<br>
+                        가장 한국적인 편안함을 제안합니다.<br>
+                        정제된 경험과 신뢰할 수 있는 시스템으로 모십니다.
+                    </p>
+                </div>
             </div>
 
-            <div class="about-wrap fade-up delay-1">
-                <p class="about-text" th:utext="#{features.about_html}">
-                    바쁜 현대사회 속에서 잠시 벗어나,<br>
-                    가장 한국적인 편안함을 제안합니다.<br>
-                    정제된 경험과 신뢰할 수 있는 시스템으로 모십니다.
-                </p>
-            </div>
-
-            <div class="grid-features fade-up delay-2">
-                <div class="modern-card">
-                    <span class="modern-card-num">01</span>
-                    <h3 class="modern-card-title kr-serif" th:text="#{index.feature1.title}">K-POP 투어</h3>
-                    <p th:text="#{index.feature1.desc}">가장 트렌디한 한국의 팝 문화를 체험할 수 있는 특별한 패키지를 제공합니다.</p>
+            <div class="glow-cards fade-up delay-2">
+                <!-- Card 1 -->
+                <div class="glow-card glow-card-1">
+                    <span class="card-num">01</span>
+                    <i class="bi bi-music-note-beamed card-icon"></i>
+                    <h3 class="card-title" th:text="#{index.feature1.title}">K-POP 투어</h3>
+                    <p class="card-desc" th:text="#{index.feature1.desc}">
+                        가장 트렌디한 한국의 팝 문화를 체험할 수 있는 특별한 패키지를 제공합니다.
+                    </p>
                 </div>
-                <div class="modern-card">
-                    <span class="modern-card-num">02</span>
-                    <h3 class="modern-card-title kr-serif" th:text="#{index.feature2.title}">다국어 지원</h3>
-                    <p th:text="#{index.feature2.desc}">누구나 편안하게 이용할 수 있도록 다양한 언어를 지원합니다.</p>
+                <!-- Card 2 -->
+                <div class="glow-card glow-card-2">
+                    <span class="card-num">02</span>
+                    <i class="bi bi-globe2 card-icon"></i>
+                    <h3 class="card-title" th:text="#{index.feature2.title}">다국어 지원</h3>
+                    <p class="card-desc" th:text="#{index.feature2.desc}">
+                        누구나 편안하게 이용할 수 있도록 다양한 언어를 지원합니다.
+                    </p>
                 </div>
-                <div class="modern-card">
-                    <!-- <span class="modern-card-num">03</span>
-                    <h3 class="modern-card-title kr-serif" th:text="#{index.feature3.title}">안전 결제</h3>
-                    <p th:text="#{index.feature3.desc}">최고의 보안 수준을 자랑하는 결제 시스템을 경험해 보세요.</p> -->
+                <!-- Card 3 -->
+                <div class="glow-card glow-card-3">
+                    <span class="card-num">03</span>
+                    <i class="bi bi-stars card-icon"></i>
+                    <h3 class="card-title">Exclusive Access</h3>
+                    <p class="card-desc">
+                        한국의 가장 빛나는 순간들을 가장 가까이에서. 한정 패스로 특별한 경험을 누리세요.
+                    </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ═══════════════════════════════════
+    <!-- ═══════════════════════════════════════════
+         CTA BAND
+    ═══════════════════════════════════════════ -->
+    <section class="cta-band fade-up">
+        <div class="container" style="position:relative; z-index:1;">
+            <p class="cta-band-title">YOUR KOREA AWAITS</p>
+            <p class="cta-band-sub">지금 바로 여정을 시작하세요</p>
+            <a th:href="@{/register}" class="btn-neon" sec:authorize="!isAuthenticated()">
+                JOIN NOW — FREE <i class="bi bi-arrow-right-circle-fill"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
          FOOTER
-    ═══════════════════════════════════ -->
-    <footer class="footer-minimal">
+    ═══════════════════════════════════════════ -->
+    <footer class="footer-dark">
         <div class="container">
             <div class="row">
                 <div class="col-lg-6 mb-4">
-                    <div class="brand-text">CAKECAFE</div>
-                    <p style="margin-top:1rem; font-size: 0.9rem;" th:utext="#{footer.desc_html}">
+                    <div class="brand-text"
+                        style="font-family:'Bebas Neue',sans-serif; font-size:2rem; letter-spacing:0.1em;">CAKECAFE
+                    </div>
+                    <p style="margin-top:1rem; font-size: 0.85rem; color:rgba(255,255,255,0.3);"
+                        th:utext="#{footer.desc_html}">
                         한국의 전통을 현대적으로 재해석하다.<br>
                         여백의 미학을 담은 프리미엄 서비스.
                     </p>
@@ -287,18 +903,15 @@
                         <ul class="list-unstyled" style="display:flex;flex-direction:column;gap:0.8rem;">
                             <li><a th:href="@{/register}" class="footer-link" sec:authorize="!isAuthenticated()"
                                     th:text="#{nav.register}">회원가입</a></li>
-                            <!-- <li><a th:href="@{/login}" class="footer-link" sec:authorize="!isAuthenticated()"
-                                    th:text="#{nav.login}">로그인</a></li> -->
-                            <!-- <li><a th:href="@{/payment/sample}" class="footer-link" th:text="#{nav.payment}">결제 샘플</a> -->
-                            </li>
                         </ul>
                     </div>
                 </div>
             </div>
             <div class="mt-5 pt-4 d-flex justify-content-between align-items-center"
-                style="border-top:1px solid var(--border-light); font-size:0.8rem;">
-                <span th:text="#{footer.copyright}">© 2025 CakeCafe. All rights reserved.</span>
-                <span class="stamp" style="width:20px;height:20px;font-size:0.6rem;" th:text="#{stamp.rest}">休</span>
+                style="border-top:1px solid rgba(255,255,255,0.06); font-size:0.8rem;">
+                <span style="color:rgba(255,255,255,0.2);" th:text="#{footer.copyright}">© 2026 CakeCafe. All rights
+                    reserved.</span>
+                <span style="color:rgba(180,60,255,0.5); font-size:0.7rem; letter-spacing:0.3em;">SEOUL · KOREA</span>
             </div>
         </div>
     </footer>
@@ -307,19 +920,74 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         $(document).ready(function () {
-            /* ── Interactive Card Tilt ── */
-            const $hero = $('#hero');
-            const $invCard = $('#invCard');
 
-            $hero.on('mousemove', function (e) {
-                const x = (e.clientX - window.innerWidth / 2) / 30;
-                const y = (e.clientY - window.innerHeight / 2) / 30;
-                $invCard.css('transform', `rotateY(${x}deg) rotateX(${-y}deg)`);
-            });
+            /* ══ Canvas Particle System ══ */
+            const canvas = document.getElementById('particleCanvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
 
-            $hero.on('mouseleave', function () {
-                $invCard.css('transform', 'rotateY(0deg) rotateX(0deg)');
-            });
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const COLORS = [
+                'rgba(180,60,255,',   // purple
+                'rgba(60,180,255,',   // blue
+                'rgba(255,210,60,',   // gold
+                'rgba(255,80,140,',   // pink
+                'rgba(60,220,180,',   // teal
+                'rgba(255,255,255,'   // white
+            ];
+
+            function createParticle() {
+                return {
+                    x: Math.random() * canvas.width,
+                    y: canvas.height + Math.random() * 100,
+                    vx: (Math.random() - 0.5) * 0.8,
+                    vy: -(Math.random() * 1.5 + 0.4),
+                    radius: Math.random() * 2 + 0.5,
+                    color: COLORS[Math.floor(Math.random() * COLORS.length)],
+                    alpha: Math.random() * 0.6 + 0.2,
+                    life: 1,
+                    decay: Math.random() * 0.003 + 0.001,
+                    twinkle: Math.random() * Math.PI * 2
+                };
+            }
+
+            for (let i = 0; i < 180; i++) {
+                const p = createParticle();
+                p.y = Math.random() * canvas.height;
+                p.life = Math.random();
+                particles.push(p);
+            }
+
+            function drawParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                particles.forEach((p, i) => {
+                    p.twinkle += 0.03;
+                    const alpha = p.alpha * p.life * (0.6 + 0.4 * Math.sin(p.twinkle));
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color + alpha + ')';
+                    ctx.fill();
+
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.life -= p.decay;
+
+                    if (p.life <= 0 || p.y < -20) {
+                        particles[i] = createParticle();
+                    }
+                });
+
+                requestAnimationFrame(drawParticles);
+            }
+            drawParticles();
 
             /* ── Navbar Scroll ── */
             var $nav = $('.navbar-main');
@@ -327,14 +995,17 @@
                 $nav.toggleClass('scrolled', $(window).scrollTop() > 50);
             });
 
-            /* ── Hamburger Toggle ── */
-            // navbarScript fragment에서 처리됨 (fragments/navbar.html)
-
             /* ── Scroll Reveal ── */
             const observer = new IntersectionObserver(entries => {
                 entries.forEach(e => { if (e.isIntersecting) $(e.target).addClass('visible'); });
             }, { threshold: 0.05 });
             $('.fade-up').each(function () { observer.observe(this); });
+
+            /* ── Smooth Scroll ── */
+            $('a[href="#about-section"]').on('click', function (e) {
+                e.preventDefault();
+                $('html, body').animate({ scrollTop: $('#about-section').offset().top }, 800, 'swing');
+            });
         });
     </script>
 </body>

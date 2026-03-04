@@ -1,3 +1,20 @@
+/* ─── Register 페이지 전용 Navbar 고정 스타일 ─── */
+/* 회원가입 페이지는 항상 navbar 배경이 보여야 함 */
+.navbar-main {
+    background: rgba(255, 255, 255, 0.96) !important;
+    backdrop-filter: blur(20px) !important;
+    border-bottom: 1px solid rgba(28, 181, 200, 0.15) !important;
+    box-shadow: 0 2px 20px rgba(28, 181, 200, 0.08) !important;
+}
+
+/* scrolled 상태 (스크롤 내렸을 때) */
+.navbar-main.scrolled {
+    background: rgba(28, 181, 200, 0.92) !important;
+    backdrop-filter: blur(20px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+    box-shadow: 0 4px 30px rgba(28, 181, 200, 0.25) !important;
+}
+
 body {
     background: linear-gradient(160deg, #D6F5F8 0%, #EAF9F7 40%, #F7FAFC 100%);
     min-height: 100vh;
@@ -157,16 +174,21 @@ body {
 
 .input-group-custom {
     display: flex;
+    align-items: flex-end;
     gap: 0.5rem;
+    flex-wrap: nowrap;
 }
 
 .input-group-custom .form-select-code {
-    width: 100px;
+    width: 110px;
+    min-width: 90px;
+    flex-shrink: 0;
     border: none !important;
     border-bottom: 1.5px solid #A8D4DC !important;
     background-color: transparent !important;
-    font-size: 0.85rem;
-    padding: 0.8rem 0 !important;
+    font-size: 0.82rem;
+    height: 2.4rem !important;
+    padding: 0.45rem 0 !important;
     border-radius: 0 !important;
     cursor: pointer;
     color: #1E3A4A;
@@ -178,6 +200,23 @@ body {
     border-bottom-color: #1CB5C8 !important;
     outline: none;
     box-shadow: none;
+}
+
+.input-group-custom .input-wrap {
+    flex: 1;
+    min-width: 0;
+}
+
+@media (max-width: 480px) {
+    .input-group-custom {
+        gap: 0.35rem;
+    }
+
+    .input-group-custom .form-select-code {
+        width: 95px;
+        min-width: 80px;
+        font-size: 0.78rem;
+    }
 }
 
 

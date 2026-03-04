@@ -373,6 +373,21 @@
         };
         /*]]>*/
 
+        /* ── Navbar scroll 고정 ── */
+        (function () {
+            var nav = document.querySelector('.navbar-main');
+            if (!nav) return;
+            function applyScroll() {
+                if (window.scrollY > 10) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.add('scrolled'); /* register 페이지는 항상 solid */
+                }
+            }
+            applyScroll();
+            window.addEventListener('scroll', applyScroll, { passive: true });
+        })();
+
         $(document).ready(function () {
             setTimeout(() => $('.fade-up').addClass('visible'), 100);
 

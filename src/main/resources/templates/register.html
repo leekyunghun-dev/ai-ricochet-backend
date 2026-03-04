@@ -119,6 +119,7 @@
                         <i class="bi bi-person input-icon"></i>
                         <input type="text" class="form-control" id="name" th:field="*{name}"
                             th:placeholder="#{register.name.placeholder}" required
+                            maxlength="100"
                             th:classappend="${#fields.hasErrors('name')} ? 'is-invalid' : ''">
                         <span class="validate-icon" id="vi-name"></span>
                     </div>
@@ -137,6 +138,7 @@
                             <i class="bi bi-envelope input-icon"></i>
                             <input type="email" class="form-control" id="email" th:field="*{email}"
                                 th:placeholder="#{register.email.placeholder}" required
+                                maxlength="200"
                                 th:classappend="${#fields.hasErrors('email')} ? 'is-invalid' : ''">
                         </div>
                         <button type="button" class="btn-check-custom" id="checkEmailBtn"
@@ -158,6 +160,7 @@
                             <i class="bi bi-lock input-icon"></i>
                             <input type="password" class="form-control" id="password" th:field="*{password}"
                                 th:placeholder="#{register.password.placeholder}" required
+                                maxlength="100"
                                 th:classappend="${#fields.hasErrors('password')} ? 'is-invalid' : ''">
                             <span class="validate-icon" id="vi-pw"></span>
                         </div>
@@ -180,7 +183,8 @@
                             <i class="bi bi-lock-fill input-icon"></i>
                             <input type="password" class="form-control" id="passwordConfirm"
                                 th:field="*{passwordConfirm}" th:placeholder="#{register.password.confirm.placeholder}"
-                                required th:classappend="${#fields.hasErrors('passwordConfirm')} ? 'is-invalid' : ''">
+                                required maxlength="100"
+                                th:classappend="${#fields.hasErrors('passwordConfirm')} ? 'is-invalid' : ''">
                             <span class="validate-icon" id="vi-pwc"></span>
                         </div>
                         <div class="field-hint" id="hint-pwc">
@@ -203,6 +207,7 @@
                             <!-- 기타 국가코드 입력 (숨김) -->
                             <input type="text" class="form-control" id="customCountryCode"
                                 style="display:none; width:80px; padding-left:0.5rem !important;"
+                                maxlength="10"
                                 th:placeholder="#{register.placeholder.custom.dialcode}">
 
                             <input type="hidden" th:field="*{countryCode}" id="finalCountryCode">
@@ -211,6 +216,7 @@
                                 <i class="bi bi-telephone input-icon"></i>
                                 <input type="tel" class="form-control" id="phone" th:field="*{phone}"
                                     th:placeholder="#{register.phone.placeholder}" inputmode="numeric" pattern="[0-9]*"
+                                    maxlength="20"
                                     oninput="this.value = this.value.replace(/[^0-9]/g, '')">
                             </div>
                         </div>
@@ -230,6 +236,7 @@
                             </select>
                             <!-- 기타 국적 입력 (숨김) -->
                             <input type="text" class="form-control mt-2" id="customNationality" style="display:none;"
+                                maxlength="50"
                                 th:placeholder="#{register.placeholder.custom.nationality}">
 
                             <input type="hidden" th:field="*{nationality}" id="finalNationality">
@@ -256,6 +263,7 @@
                         </select>
                         <!-- 기타 가수 입력 (숨김) -->
                         <input type="text" class="form-control mt-2" id="customArtist" style="display:none;"
+                            maxlength="100"
                             th:placeholder="#{register.artist.placeholder}">
 
                         <input type="hidden" th:field="*{favoriteArtist}" id="finalArtist">

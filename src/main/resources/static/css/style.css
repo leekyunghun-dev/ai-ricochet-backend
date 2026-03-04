@@ -145,7 +145,7 @@ p {
 }
 
 .lang-icon-btn:hover {
-    color: #ffffff !important;
+    color: var(--teal) !important;
     opacity: 1;
 }
 
@@ -231,7 +231,7 @@ p {
     padding: 0.25rem 0;
 }
 
-.navbar-main.scrolled .navbar-nav-list li a,
+.navbar-main.scrolled .navbar-nav-list li a:not(.dropdown-item),
 .navbar-main.scrolled .brand-text,
 .navbar-main.scrolled .lang-icon-btn,
 .navbar-main.scrolled .navbar-toggle {
@@ -254,8 +254,8 @@ p {
     border-radius: 2px;
 }
 
-.navbar-nav-list li a:hover,
-.navbar-nav-list li a.active {
+.navbar-nav-list li a:not(.dropdown-item):hover,
+.navbar-nav-list li a:not(.dropdown-item).active {
     color: #ffffff !important;
 }
 

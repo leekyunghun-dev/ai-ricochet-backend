@@ -64,11 +64,11 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
-                                "/", "/register", "/register/pending", "/register/verify", "/register/success",
+                                "/", "/about", "/register", "/register/pending", "/register/verify", "/register/success",
                                 "/login", "/privacy", "/marketing-policy",
                                 "/payment/sample", "/reddot",
                                 "/api/check-email", "/api/resend-verification",
-                                "/css/**", "/js/**", "/images/**",
+                                "/css/**", "/js/**", "/img/**", "/images/**",
                                 "/error", "/h2-console/**")
                         .permitAll()
                         .anyRequest().authenticated())

@@ -14,7 +14,7 @@
         <div class="container navbar-inner">
             <!-- 로고 -->
             <a class="navbar-brand-wrap" th:href="@{/}">
-                <span class="brand-text">CAKECAFE</span>
+                <img th:src="@{/img/cake_cafe_logo.png(v=1)}" alt="CAKECAFE" class="brand-logo" />
                 <span class="brand-sub">KOREA</span>
             </a>
 
@@ -44,6 +44,10 @@
                 <li>
                     <a th:href="@{/}" th:text="#{nav.home}"
                         th:classappend="${currentPage == 'home'} ? 'active' : ''">홈</a>
+                </li>
+                <li>
+                    <a th:href="@{/about}" th:text="#{nav.about}"
+                        th:classappend="${currentPage == 'about'} ? 'active' : ''">CAKE 소개</a>
                 </li>
                 <!-- 
                 <li sec:authorize="isAuthenticated()">

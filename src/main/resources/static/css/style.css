@@ -196,12 +196,18 @@ p {
     color: var(--text-primary) !important;
 }
 
-.brand-text {
-    font-family: 'Bebas Neue', var(--font-serif), sans-serif;
-    font-weight: 400;
-    font-size: 1.6rem;
-    letter-spacing: 0.12em;
-    color: var(--text-primary);
+.brand-logo {
+    height: 48px;
+    width: auto;
+    object-fit: contain;
+    mix-blend-mode: multiply; /* 이미지의 흰색 배경을 투명하게 처리 */
+    background-color: transparent !important;
+    transition: transform 0.3s ease;
+    display: block;
+}
+
+.brand-logo:hover {
+    transform: scale(1.05);
 }
 
 .brand-sub {
@@ -237,7 +243,6 @@ p {
 }
 
 .navbar-main.scrolled .navbar-nav-list li a:not(.dropdown-item),
-.navbar-main.scrolled .brand-text,
 .navbar-main.scrolled .lang-icon-btn,
 .navbar-main.scrolled .navbar-toggle {
     color: #ffffff !important;

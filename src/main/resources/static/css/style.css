@@ -71,6 +71,10 @@ body {
     font-family: var(--font-sans);
     font-weight: 400;
     line-height: 1.8;
+    letter-spacing: -0.02em;
+    /* 일관된 자간 적용 */
+    word-break: keep-all;
+    /* 단어 단위 줄바꿈 정렬 */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
@@ -126,9 +130,10 @@ p {
 
 /* ─── Layout ─── */
 .container {
+    width: 100%;
     max-width: var(--container-max);
     margin: 0 auto;
-    padding: 0 2rem;
+    padding: 0 4rem;
 }
 
 /* ─── Language Icon Button ─── */

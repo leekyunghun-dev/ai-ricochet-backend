@@ -273,10 +273,9 @@
                     style="border-radius:0; font-size:0.85rem; background:#fff8e1; border:1px solid #ffe082; color:#795548; margin-bottom:1rem;">
                     <i class="bi bi-envelope-exclamation me-2"></i>
                     <strong th:text="#{login.error.email.unverified}">이메일 인증이 필요합니다.</strong><br>
-                    <span
-                        th:utext="${#messages.msg('login.error.email.unverified.desc_html', '<a href=''/register/pending'' style=''color:#795548; font-weight:600;''>' + #messages.msg('login.error.email.unverified.here') + '</a>')}">
-                        가입 시 발송된 인증 링크를 클릭해주세요. 링크가 만료된 경우 <a href="/register/pending"
-                            style="color:#795548; font-weight:600;">여기</a>에서 재발송 받을 수 있습니다.
+                    <span th:with="hereText=#{login.error.email.unverified.here}, link='<a href=\'/register/pending\' style=\'color:#795548; font-weight:600;\'>' + ${hereText} + '</a>'"
+                        th:utext="${#messages.msg('login.error.email.unverified.desc_html', link)}">
+                        가입 시 발송된 인증 링크를 클릭해주세요. 링크가 만료된 경우 여기에서 재발송 받을 수 있습니다.
                     </span>
                 </div>
                 <div th:if="${param.error != null and param.error[0] == 'true'}" class="alert alert-danger"
@@ -296,7 +295,7 @@
                 <form th:action="@{/login}" method="post">
                     <div class="mb-4">
                         <label for="username" class="form-label" th:text="#{user.email}">이메일 주소</label>
-                        <input type="email" class="form-control" id="username" name="username"
+                        <input type="email" class="form-control" id="username" name="email"
                             th:placeholder="#{login.placeholder.email}" required autofocus>
                     </div>
 

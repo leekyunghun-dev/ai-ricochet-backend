@@ -71,14 +71,15 @@ logging:
 # 운영 환경에서는 아래 값을 실제 SMTP 서버 정보로 변경
 # ============================================================
 spring.mail:
-  host: smtp.gmail.com
-  port: 587
-  username: "developer.kdh@gmail.com"
-  password: "dikk fgrs kawp elpe"
-  properties:
-    mail.smtp.auth: true
-    mail.smtp.starttls.enable: true
-
+    host: smtp.resend.com
+    port: 465
+    username: "resend"
+    password: "re_ehQMP1bH_BW1W6LUXYF7ikT9Jn7DrfAYo"
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.ssl.enable: true
+      mail.smtp.ssl.trust: smtp.resend.com
+      mail.smtp.starttls.enable: false
 # ============================================================
 # 앱 커스텀 설정
 # ============================================================

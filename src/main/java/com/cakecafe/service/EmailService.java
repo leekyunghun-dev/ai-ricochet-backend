@@ -1,23 +1,26 @@
 package com.cakecafe.service;
 
-import com.cakecafe.domain.EmailVerification;
-import com.cakecafe.repository.EmailVerificationRepository;
-import com.cakecafe.repository.MemberRepository;
+import java.time.LocalDateTime;
+import java.util.Locale;
+import java.util.UUID;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-import java.time.LocalDateTime;
-import java.util.UUID;
-import jakarta.mail.internet.MimeMessage;
+import org.springframework.context.MessageSource;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.Context;
-import org.springframework.context.MessageSource;
-import java.util.Locale;
+
+import com.cakecafe.domain.EmailVerification;
+import com.cakecafe.repository.EmailVerificationRepository;
+import com.cakecafe.repository.MemberRepository;
+
+import jakarta.mail.internet.InternetAddress;
+import jakarta.mail.internet.MimeMessage;
 
 /**
  * 이메일 인증 서비스 (매직 링크 방식)
@@ -150,7 +153,7 @@ public class EmailService {
         try {
             MimeMessage message = mailSender.createMimeMessage();
             MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
-
+            helper.setFrom(new InternetAddress("info@cakecafe.space", "cakecafe", "UTF-8"));
             helper.setTo(toEmail);
 
             // 다국어 메시지 키를 통해 제목 설정

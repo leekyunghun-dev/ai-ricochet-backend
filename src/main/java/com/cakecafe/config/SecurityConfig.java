@@ -57,6 +57,10 @@ public class SecurityConfig {
      */
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        // CSRF 토큰을 지연 로딩하지 않도록 설정 (Thymeleaf 세션 커밋 에러 방지)
+        org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler requestHandler = new org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler();
+        requestHandler.setCsrfRequestAttributeName(null);
+
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
@@ -85,6 +89,7 @@ public class SecurityConfig {
                 // H2 콘솔 허용 (개발용)
                 .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
                 .csrf(csrf -> csrf
+                        .csrfTokenRequestHandler(requestHandler)
                         .ignoringRequestMatchers("/h2-console/**", "/api/**"));
 
         return http.build();

@@ -13,7 +13,7 @@
 
     <style>
         /* ═══════════════════════════════════════════════
-           SEOUL DAYTIME — Illustration Pastel Aesthetic
+           RECIPE BOOK — Vivid Red + Cream Culinary Aesthetic
         ═══════════════════════════════════════════════ */
 
         @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Serif+KR:wght@300;700&family=Outfit:wght@300;400;700;800;900&display=swap');
@@ -23,13 +23,13 @@
             height: 100vh;
             min-height: 800px;
             width: 100%;
-            background: linear-gradient(160deg, #1CB5C8 0%, #3DD4C8 40%, #8EDCD5 100%);
+            background: linear-gradient(160deg, #E8241A 0%, #D41810 40%, #C01010 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             position: relative;
             overflow: hidden;
-            color: #ffffff;
+            color: #FFF9F0;
             cursor: default;
             padding-top: 80px;
         }
@@ -45,7 +45,7 @@
             pointer-events: none;
         }
 
-        /* ─── 라이트 빔 (파스텔 조명) ─── */
+        /* ─── 라이트 빔 (레시피북 주방 조명) ─── */
         .beam-layer {
             position: absolute;
             top: 0;
@@ -83,57 +83,57 @@
 
         .beam-1 {
             left: 15%;
-            background: linear-gradient(to top, rgba(245, 213, 71, 0), rgba(245, 213, 71, 0.6));
+            background: linear-gradient(to top, rgba(245, 197, 24, 0), rgba(245, 197, 24, 0.7));
             animation-delay: 0s;
             transform: rotate(-15deg);
         }
 
         .beam-1::after {
-            background: rgba(245, 213, 71, 0.3);
+            background: rgba(245, 197, 24, 0.3);
         }
 
         .beam-2 {
             left: 32%;
-            background: linear-gradient(to top, rgba(242, 167, 195, 0), rgba(242, 167, 195, 0.7));
+            background: linear-gradient(to top, rgba(255, 249, 240, 0), rgba(255, 249, 240, 0.6));
             animation-delay: 1.2s;
             transform: rotate(-5deg);
         }
 
         .beam-2::after {
-            background: rgba(242, 167, 195, 0.3);
+            background: rgba(255, 249, 240, 0.3);
         }
 
         .beam-3 {
             left: 50%;
-            background: linear-gradient(to top, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.5));
+            background: linear-gradient(to top, rgba(255, 249, 240, 0), rgba(255, 249, 240, 0.4));
             animation-delay: 0.6s;
             transform: rotate(2deg);
         }
 
         .beam-3::after {
-            background: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 249, 240, 0.2);
         }
 
         .beam-4 {
             left: 68%;
-            background: linear-gradient(to top, rgba(78, 201, 176, 0), rgba(78, 201, 176, 0.7));
+            background: linear-gradient(to top, rgba(214, 43, 43, 0), rgba(214, 43, 43, 0.4));
             animation-delay: 1.8s;
             transform: rotate(10deg);
         }
 
         .beam-4::after {
-            background: rgba(78, 201, 176, 0.3);
+            background: rgba(214, 43, 43, 0.2);
         }
 
         .beam-5 {
             left: 85%;
-            background: linear-gradient(to top, rgba(201, 177, 247, 0), rgba(201, 177, 247, 0.6));
+            background: linear-gradient(to top, rgba(245, 197, 24, 0), rgba(245, 197, 24, 0.5));
             animation-delay: 0.9s;
             transform: rotate(18deg);
         }
 
         .beam-5::after {
-            background: rgba(201, 177, 247, 0.3);
+            background: rgba(245, 197, 24, 0.2);
         }
 
         @keyframes beamPulse {
@@ -172,7 +172,7 @@
         .aurora-1 {
             width: 70vw;
             height: 60vh;
-            background: radial-gradient(ellipse, rgba(245, 213, 71, 0.15) 0%, transparent 70%);
+            background: radial-gradient(ellipse, rgba(245, 197, 24, 0.2) 0%, transparent 70%);
             top: -15%;
             left: -10%;
             animation: auroraFloat 12s ease-in-out infinite alternate;
@@ -181,7 +181,7 @@
         .aurora-2 {
             width: 60vw;
             height: 50vh;
-            background: radial-gradient(ellipse, rgba(242, 167, 195, 0.12) 0%, transparent 70%);
+            background: radial-gradient(ellipse, rgba(255, 249, 240, 0.1) 0%, transparent 70%);
             top: 25%;
             right: -10%;
             animation: auroraFloat 15s ease-in-out infinite alternate-reverse;
@@ -197,14 +197,14 @@
             }
         }
 
-        /* ─── 한글 배경 워터마크 ─── */
+        /* ─── 쿠킹 배경 워터마크 ─── */
         .hero-bg-ko {
             position: absolute;
-            font-family: 'Noto Serif KR', serif;
+            font-family: 'Bebas Neue', sans-serif;
             font-size: 32vw;
-            font-weight: 700;
-            color: rgba(255, 255, 255, 0.04);
-            letter-spacing: -0.05em;
+            font-weight: 400;
+            color: rgba(255, 249, 240, 0.04);
+            letter-spacing: 0.1em;
             z-index: 2;
             white-space: nowrap;
             top: 50%;
@@ -229,35 +229,34 @@
         }
 
         .hero-eyebrow {
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.8rem;
-            font-weight: 500;
-            letter-spacing: 0.4em;
-            color: rgba(255, 255, 255, 0.85);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 400;
+            letter-spacing: 0.5em;
+            color: rgba(255, 249, 240, 0.8);
             text-transform: uppercase;
             margin-bottom: 1.5rem;
             display: flex;
             align-items: center;
             gap: 1.2rem;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
         }
 
         .hero-eyebrow::before {
             content: '';
             width: 50px;
             height: 1.5px;
-            background: rgba(255, 255, 255, 0.6);
+            background: rgba(245, 197, 24, 0.7);
         }
 
         .hero-title {
-            font-family: 'Bebas Neue', 'Outfit', sans-serif;
+            font-family: 'Bebas Neue', sans-serif;
             font-size: clamp(4rem, 11vw, 11rem);
             font-weight: 400;
             line-height: 0.92;
-            letter-spacing: -0.01em;
+            letter-spacing: 0.03em;
             margin-bottom: 0.8rem;
-            color: #ffffff;
-            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            color: #FFF9F0;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
         }
 
         .hero-title-ko {
@@ -265,15 +264,15 @@
             font-size: clamp(1rem, 4vw, 3rem);
             font-weight: 200;
             letter-spacing: 0.1em;
-            color: rgba(249, 249, 249, 0.9);
+            color: rgba(255, 249, 240, 0.85);
             margin-bottom: 2.5rem;
             display: block;
-            white-space: nowrap; /* 한 줄 고정 */
+            white-space: nowrap;
             line-height: 1.4;
         }
 
         .hero-highlight {
-            background: linear-gradient(90deg, #F5D547 0%, #FAED9C 30%, #4EC9B0 60%, #F2A7C3 100%);
+            background: linear-gradient(90deg, #F5C518 0%, #FFF9F0 35%, #F2E6D5 65%, #F5C518 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -294,9 +293,9 @@
         }
 
         .hero-sub {
-            font-family: 'Outfit', sans-serif;
-            font-size: clamp(0.95rem, 2vw, 1.2rem);
-            color: rgba(255, 255, 255, 0.9);
+            font-family: var(--font-sans);
+            font-size: clamp(0.95rem, 2vw, 1.15rem);
+            color: rgba(255, 249, 240, 0.85);
             max-width: 620px;
             line-height: 1.8;
             margin-bottom: 3.5rem;
@@ -315,24 +314,25 @@
             align-items: center;
             gap: 0.8rem;
             padding: 1.2rem 3rem;
-            background: #F5D547;
-            color: #1E3A4A !important;
+            background: #F5C518;
+            color: #1A0A00 !important;
             text-decoration: none;
-            font-family: 'Outfit', sans-serif;
-            font-weight: 700;
-            font-size: 0.85rem;
-            letter-spacing: 0.12em;
+            font-family: 'Bebas Neue', sans-serif;
+            font-weight: 400;
+            font-size: 1rem;
+            letter-spacing: 0.18em;
             text-transform: uppercase;
             border: none;
             border-radius: 8px;
             transition: all 0.4s ease;
-            box-shadow: 0 10px 25px rgba(245, 213, 71, 0.3);
+            box-shadow: 0 10px 25px rgba(245, 197, 24, 0.35);
         }
 
         .btn-pastel-primary:hover {
-            background: #ffffff;
+            background: #FFF9F0;
+            color: #1A0A00 !important;
             transform: translateY(-3px);
-            box-shadow: 0 15px 35px rgba(245, 213, 71, 0.4);
+            box-shadow: 0 15px 35px rgba(245, 197, 24, 0.45);
         }
 
         .btn-pastel-outline {
@@ -340,24 +340,24 @@
             align-items: center;
             gap: 0.8rem;
             padding: 1.2rem 3rem;
-            background: rgba(255, 255, 255, 0.15);
+            background: rgba(255, 249, 240, 0.12);
             backdrop-filter: blur(5px);
-            color: #ffffff !important;
+            color: #FFF9F0 !important;
             text-decoration: none;
-            font-family: 'Outfit', sans-serif;
-            font-weight: 600;
-            font-size: 0.85rem;
-            letter-spacing: 0.12em;
+            font-family: 'Bebas Neue', sans-serif;
+            font-weight: 400;
+            font-size: 1rem;
+            letter-spacing: 0.18em;
             text-transform: uppercase;
-            border: 1.5px solid rgba(255, 255, 255, 0.4);
+            border: 1.5px solid rgba(255, 249, 240, 0.4);
             border-radius: 8px;
             transition: all 0.4s ease;
         }
 
         .btn-pastel-outline:hover {
-            background: rgba(255, 255, 255, 0.25);
-            border-color: #ffffff;
-            color: #ffffff !important;
+            background: rgba(255, 249, 240, 0.22);
+            border-color: #FFF9F0;
+            color: #FFF9F0 !important;
         }
 
         /* ─── Hero Footer Ticker ─── */
@@ -367,9 +367,9 @@
             left: 0;
             width: 100%;
             z-index: 10;
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 249, 240, 0.92);
             backdrop-filter: blur(15px);
-            border-top: 1px solid rgba(28, 181, 200, 0.12);
+            border-top: 1px solid rgba(232, 36, 26, 0.15);
             padding: 1rem 0;
             overflow: hidden;
         }
@@ -382,22 +382,22 @@
         }
 
         .ticker-item {
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.75rem;
-            letter-spacing: 0.25em;
-            color: #4A6C7A;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.3em;
+            color: #4A2A18;
             text-transform: uppercase;
             display: flex;
             align-items: center;
             gap: 1.5rem;
-            font-weight: 500;
+            font-weight: 400;
         }
 
         .ticker-dot {
             width: 6px;
             height: 6px;
             border-radius: 50%;
-            background: #1CB5C8;
+            background: #E8241A;
             display: inline-block;
         }
 
@@ -418,10 +418,10 @@
             bottom: 6rem;
             z-index: 10;
             writing-mode: vertical-rl;
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.7rem;
-            letter-spacing: 0.4em;
-            color: rgba(255, 255, 255, 0.7);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.5em;
+            color: rgba(255, 249, 240, 0.65);
             text-transform: uppercase;
             display: flex;
             align-items: center;
@@ -432,16 +432,15 @@
             content: '';
             width: 1.5px;
             height: 70px;
-            background: linear-gradient(to bottom, #F5D547, transparent);
+            background: linear-gradient(to bottom, #F5C518, transparent);
             display: block;
         }
 
         /* ══════════════════════════════════════════
-           FEATURE SECTION — Illustration Style
+           FEATURE SECTION — Recipe Book Style
         ══════════════════════════════════════════ */
         .section-stage {
-            background: #FEFAF4;
-            /* 아주 부드러운 화이트 고궁 느낌 */
+            background: #FFFFFF;
             padding: var(--section-pad);
             position: relative;
             overflow: hidden;
@@ -455,33 +454,33 @@
             transform: translateX(-50%);
             width: 2px;
             height: 100px;
-            background: linear-gradient(to bottom, #1CB5C8, transparent);
+            background: linear-gradient(to bottom, #E8241A, transparent);
         }
 
         .stage-section-label {
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.75rem;
-            letter-spacing: 0.4em;
-            color: #1CB5C8;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.5em;
+            color: #D62B2B;
             text-transform: uppercase;
             margin-bottom: 1.2rem;
-            font-weight: 700;
+            font-weight: 400;
         }
 
         .stage-heading {
-            font-family: 'Noto Serif KR', serif;
-            font-size: clamp(2.2rem, 5vw, 3.8rem);
-            font-weight: 700;
-            color: #1E3A4A;
-            line-height: 1.25;
-            letter-spacing: -0.01em;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 400;
+            color: #1A0A00;
+            line-height: 1.1;
+            letter-spacing: 0.05em;
             margin-bottom: 1.8rem;
         }
 
         .stage-desc {
             font-family: 'Noto Sans KR', sans-serif;
-            font-size: 1.15rem;
-            color: #4A6C7A;
+            font-size: 1.1rem;
+            color: #4A2A18;
             line-height: 1.8;
             max-width: 600px;
             font-weight: 400;
@@ -496,14 +495,14 @@
         }
 
         .glow-card {
-            background: #ffffff;
-            border: 1.5px solid #F0F7FA;
+            background: #FFFFFF;
+            border: 1.5px solid #F2E6D5;
             padding: 3rem;
             position: relative;
             overflow: hidden;
             transition: all 0.5s var(--ease-out);
             border-radius: 20px;
-            box-shadow: 0 15px 40px rgba(28, 181, 200, 0.05);
+            box-shadow: 0 15px 40px rgba(214, 43, 43, 0.05);
         }
 
         .glow-card::before {
@@ -513,7 +512,7 @@
             left: 0;
             right: 0;
             height: 4px;
-            opacity: 0.8;
+            opacity: 0.9;
             transition: transform 0.6s var(--ease-out);
             transform: scaleX(0);
             transform-origin: left;
@@ -521,8 +520,8 @@
 
         .glow-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 25px 60px rgba(28, 181, 200, 0.12);
-            border-color: #D5EBF0;
+            box-shadow: 0 25px 60px rgba(214, 43, 43, 0.12);
+            border-color: #F5C518;
         }
 
         .glow-card:hover::before {
@@ -530,15 +529,15 @@
         }
 
         .glow-card-1::before {
-            background: #1CB5C8;
+            background: #E8241A;
         }
 
         .glow-card-2::before {
-            background: #F5D547;
+            background: #F5C518;
         }
 
         .glow-card-3::before {
-            background: #F2A7C3;
+            background: #C41818;
         }
 
         .card-icon {
@@ -553,15 +552,15 @@
         }
 
         .glow-card-1 .card-icon {
-            color: #1CB5C8;
+            color: #E8241A;
         }
 
         .glow-card-2 .card-icon {
-            color: #F5D547;
+            color: #F5C518;
         }
 
         .glow-card-3 .card-icon {
-            color: #F2A7C3;
+            color: #C41818;
         }
 
         .card-num {
@@ -569,61 +568,62 @@
             font-size: 5rem;
             line-height: 1;
             letter-spacing: 0.05em;
-            color: rgba(28, 181, 200, 0.04);
+            color: rgba(214, 43, 43, 0.06);
             position: absolute;
             top: 1rem;
             right: 1.5rem;
         }
 
         .card-title {
-            font-family: 'Noto Serif KR', serif;
-            font-size: 1.45rem;
-            font-weight: 700;
-            color: #1E3A4A;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.7rem;
+            font-weight: 400;
+            color: #1A0A00;
             margin-bottom: 1.2rem;
+            letter-spacing: 0.05em;
         }
 
         .card-desc {
             font-family: 'Noto Sans KR', sans-serif;
             font-size: 0.95rem;
-            color: #62828E;
+            color: #4A2A18;
             line-height: 1.8;
             font-weight: 400;
         }
 
         /* ══════════════════════════════════════════
-           CTA BAND — Daytime Sky
+           CTA BAND — Recipe Book Red
         ══════════════════════════════════════════ */
         .cta-band {
-            background: linear-gradient(135deg, #1CB5C8 0%, #3DD4C8 100%);
+            background: linear-gradient(135deg, #E8241A 0%, #C41818 100%);
             padding: 8rem 0;
             text-align: center;
             position: relative;
             overflow: hidden;
-            color: #ffffff;
+            color: #FFF9F0;
         }
 
         .cta-band::before {
             content: '';
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at 70% 30%, rgba(245, 213, 71, 0.25) 0%, transparent 60%);
+            background: radial-gradient(circle at 70% 30%, rgba(245, 197, 24, 0.2) 0%, transparent 60%);
         }
 
         .cta-band-title {
             font-family: 'Bebas Neue', sans-serif;
             font-size: clamp(3rem, 7vw, 6rem);
-            color: #ffffff;
-            letter-spacing: 0.06em;
+            color: #FFF9F0;
+            letter-spacing: 0.08em;
             margin-bottom: 1.5rem;
             position: relative;
-            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
         }
 
         .cta-band-sub {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.15rem;
-            color: rgba(255, 255, 255, 0.9);
+            font-family: 'Noto Sans KR', sans-serif;
+            font-size: 1.1rem;
+            color: rgba(255, 249, 240, 0.85);
             margin-bottom: 3.5rem;
             position: relative;
             letter-spacing: 0.1em;
@@ -631,23 +631,23 @@
 
         /* ─── Footer ─── */
         .footer-dark {
-            background: #ffffff;
-            border-top: 1.5px solid #D5EBF0;
+            background: #FFFFFF;
+            border-top: 1.5px solid #F2E6D5;
             padding: 5rem 0 3rem;
-            color: #4A6C7A;
+            color: #4A2A18;
         }
 
         .footer-dark .brand-text {
-            color: #1E3A4A;
+            color: #1A0A00;
         }
 
         .footer-dark .footer-link {
-            color: #62828E !important;
+            color: #4A2A18 !important;
             font-weight: 500;
         }
 
         .footer-dark .footer-link:hover {
-            color: #1CB5C8 !important;
+            color: #D62B2B !important;
         }
 
         /* ─── Responsive ─── */
@@ -657,7 +657,8 @@
             }
 
             .hero-title-ko {
-                font-size: 1.15rem; /* 한 줄에 보이기 위해 크기 축소 */
+                font-size: 1.15rem;
+                /* 한 줄에 보이기 위해 크기 축소 */
                 letter-spacing: 0.05em;
             }
 
@@ -692,7 +693,7 @@
     </style>
 </head>
 
-<body style="background:#FEFAF4;">
+<body style="background:#FFF9F0;">
     <th:block th:replace="~{fragments/navbar :: navbar('home')}"></th:block>
 
     <!-- ═══════════════════════════════════════════
@@ -899,10 +900,10 @@
                 </div>
             </div>
             <div class="mt-5 pt-4 d-flex justify-content-between align-items-center"
-                style="border-top:1px solid #D5EBF0; font-size:0.8rem;">
-                <span style="color:#8AACB8;" th:text="#{footer.copyright}">© 2026 CakeCafe. All rights
+                style="border-top:1px solid #F2E6D5; font-size:0.8rem;">
+                <span style="color:#8B5A2B;" th:text="#{footer.copyright}">© 2026 CakeCafe. All rights
                     reserved.</span>
-                <span style="color:#1CB5C8; font-size:0.75rem; letter-spacing:0.3em; font-weight:700;">SEOUL ·
+                <span style="color:#D62B2B; font-size:0.75rem; letter-spacing:0.3em; font-weight:700;">SEOUL ·
                     KOREA</span>
             </div>
         </div>
@@ -926,12 +927,12 @@
             window.addEventListener('resize', resize);
 
             const COLORS = [
-                'rgba(28, 181, 200,',   /* teal */
-                'rgba(245, 213, 71,',   /* yellow */
-                'rgba(78, 201, 176,',   /* mint */
-                'rgba(242, 167, 195,',  /* pink */
-                'rgba(201, 177, 247,',  /* lavender */
-                'rgba(255, 255, 255,'   /* white */
+                'rgba(232, 36, 26,',    /* bright red */
+                'rgba(245, 197, 24,',  /* gold */
+                'rgba(255, 249, 240,',  /* cream */
+                'rgba(196, 24, 24,',    /* deep red */
+                'rgba(242, 230, 213,',  /* cream dark */
+                'rgba(255, 249, 240,'   /* warm white */
             ];
 
             function createParticle() {

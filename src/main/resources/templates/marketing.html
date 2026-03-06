@@ -10,6 +10,148 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
         rel="stylesheet">
     <link th:href="@{/css/style.css}" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+
+        body {
+            background: #FFF9F0;
+            color: #1A0A00;
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        /* ─ Navbar override ─ */
+        .navbar.navbar-dark {
+            background: #E8241A !important;
+        }
+
+        .navbar-brand {
+            color: #FFF9F0 !important;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.4rem;
+            letter-spacing: 0.1em;
+        }
+
+        .nav-link {
+            color: rgba(255, 249, 240, 0.85) !important;
+        }
+
+        .nav-link:hover {
+            color: #FFF9F0 !important;
+        }
+
+        /* ─ Layout ─ */
+        .main-content {
+            padding: 6rem 0 4rem;
+            min-height: 80vh;
+        }
+
+        /* ─ Policy Card ─ */
+        .policy-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(245, 197, 24, 0.3);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 15px 50px rgba(214, 43, 43, 0.07);
+        }
+
+        .policy-card h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 0.08em;
+            color: #1A0A00;
+            margin-bottom: 0.5rem;
+        }
+
+        .policy-icon {
+            font-size: 3rem;
+            color: #E8241A;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        /* ─ Policy Section ─ */
+        .policy-section {
+            background: rgba(214, 43, 43, 0.03);
+            border-left: 3px solid rgba(245, 197, 24, 0.5);
+            border-radius: 0 8px 8px 0;
+            padding: 1.5rem 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .policy-section h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 0.1em;
+            color: #E8241A;
+            margin-bottom: 1rem;
+        }
+
+        .policy-section p,
+        .policy-section li {
+            color: #4A2A18;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        /* ─ Marketing Item Cards ─ */
+        .marketing-item {
+            background: #FFFFFF;
+            border: 1px solid #F2E6D5;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .marketing-item:hover {
+            border-color: #E8241A;
+            box-shadow: 0 8px 25px rgba(214, 43, 43, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .marketing-item i {
+            font-size: 2rem;
+            color: #E8241A;
+            display: block;
+            margin-bottom: 0.75rem;
+        }
+
+        .marketing-item h5 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.08em;
+            color: #1A0A00;
+            margin-bottom: 0.5rem;
+        }
+
+        .marketing-item p {
+            color: #4A2A18;
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+        /* ─ Back Button ─ */
+        .btn-outline-secondary {
+            border-color: #F5C518 !important;
+            color: #4A2A18 !important;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 0.1em;
+        }
+
+        .btn-outline-secondary:hover {
+            background: #F5C518 !important;
+            color: #1A0A00 !important;
+        }
+
+        /* ─ Footer ─ */
+        .footer {
+            background: #FFFFFF;
+            border-top: 1px solid #F2E6D5;
+            padding: 2rem 0;
+            color: #8B5A2B;
+        }
+    </style>
 </head>
 
 <body>

@@ -13,14 +13,13 @@
         @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Serif+KR:wght@300;700&family=Outfit:wght@300;400;700;800;900&display=swap');
 
         body {
-            background: #FEFAF4;
-            /* padding-top 제거하여 네비게이션 바가 배경 위에 겹치게 함 */
+            background: #FFF9F0;
         }
 
         .about-hero {
-            padding: 10rem 0 6rem; /* 상단 패딩을 늘려 네비게이션 바 공간 확보 */
-            background: linear-gradient(135deg, #1CB5C8 0%, #3DD4C8 100%);
-            color: #ffffff;
+            padding: 10rem 0 6rem;
+            background: linear-gradient(135deg, #E8241A 0%, #C41818 100%);
+            color: #FFF9F0;
             margin-bottom: 5rem;
             position: relative;
             overflow: hidden;
@@ -31,11 +30,12 @@
         .navbar-main:not(.scrolled) .lang-icon-btn,
         .navbar-main:not(.scrolled) .navbar-toggle,
         .navbar-main:not(.scrolled) .brand-sub {
-            color: #ffffff !important;
+            color: #FFF9F0 !important;
         }
-        
+
         .navbar-main:not(.scrolled) .brand-logo {
-            filter: brightness(0) invert(1); /* 로고가 어두운 배경에서 잘 보이도록 반전 */
+            filter: brightness(0) invert(1);
+            /* 로고가 어두운 배경에서 잘 보이도록 반전 */
         }
 
         .about-hero::before {
@@ -43,7 +43,7 @@
             position: absolute;
             font-family: 'Bebas Neue', sans-serif;
             font-size: 25vw;
-            color: rgba(255, 255, 255, 0.05);
+            color: rgba(255, 249, 240, 0.06);
             bottom: -5%;
             right: -5%;
             line-height: 0.8;
@@ -58,11 +58,12 @@
         }
 
         .about-subtitle {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.25rem;
-            opacity: 0.9;
-            letter-spacing: 0.2em;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.3rem;
+            opacity: 0.85;
+            letter-spacing: 0.35em;
             text-transform: uppercase;
+            color: rgba(255, 249, 240, 0.9);
         }
 
         .content-section {
@@ -71,13 +72,13 @@
         }
 
         .section-label {
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Bebas Neue', sans-serif;
             font-size: 0.85rem;
             letter-spacing: 0.5em;
-            color: #1CB5C8;
+            color: #E8241A;
             text-transform: uppercase;
             margin-bottom: 2rem;
-            font-weight: 700;
+            font-weight: 400;
             display: flex;
             align-items: center;
             gap: 1.5rem;
@@ -87,44 +88,45 @@
             content: '';
             flex: 1;
             height: 1px;
-            background: rgba(28, 181, 200, 0.2);
+            background: rgba(214, 43, 43, 0.2);
         }
 
         .section-heading {
-            font-family: 'Noto Serif KR', serif;
-            font-size: clamp(2rem, 4vw, 2.8rem);
-            font-weight: 700;
-            color: #1E3A4A;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            font-weight: 400;
+            color: #1A0A00;
             margin-bottom: 2.5rem;
-            letter-spacing: -0.02em;
+            letter-spacing: 0.06em;
         }
 
         .story-box {
-            background: #ffffff;
+            background: #FFFFFF;
             padding: 4rem;
             border-radius: 24px;
-            box-shadow: 0 15px 50px rgba(28, 181, 200, 0.06);
-            border: 1px solid rgba(28, 181, 200, 0.08);
+            box-shadow: 0 15px 50px rgba(214, 43, 43, 0.06);
+            border: 1px solid rgba(245, 197, 24, 0.2);
         }
 
         .section-text {
             font-family: 'Noto Sans KR', sans-serif;
-            font-size: 1.15rem;
-            color: #4A6C7A;
+            font-size: 1.1rem;
+            color: #4A2A18;
             line-height: 2.1;
             word-break: keep-all;
             white-space: pre-wrap;
         }
 
         .highlight-quote {
-            font-family: 'Noto Serif KR', serif;
-            font-size: 1.6rem;
-            color: #1CB5C8;
-            font-weight: 700;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            color: #E8241A;
+            font-weight: 400;
             margin-bottom: 2.5rem;
             display: block;
-            border-left: 4px solid #F5D547;
+            border-left: 4px solid #F5C518;
             padding-left: 1.5rem;
+            letter-spacing: 0.05em;
         }
 
         /* Responsive */
@@ -132,9 +134,11 @@
             .about-hero {
                 padding: 4rem 0;
             }
+
             .story-box {
                 padding: 2.5rem 1.5rem;
             }
+
             .section-text {
                 font-size: 1.05rem;
             }
@@ -181,8 +185,9 @@
 
     <!-- Footer -->
     <footer class="footer-minimal">
-        <div class="container text-center py-5" style="border-top: 1px solid #D5EBF0;">
-            <p style="color:#8AACB8; font-size: 0.85rem;" th:text="#{footer.copyright}">© 2026 CakeCafe. All rights reserved.</p>
+        <div class="container text-center py-5" style="border-top: 1px solid #F2E6D5;">
+            <p style="color:#8B5A2B; font-size: 0.85rem;" th:text="#{footer.copyright}">© 2026 CakeCafe. All rights
+                reserved.</p>
         </div>
     </footer>
 

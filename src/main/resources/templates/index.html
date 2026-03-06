@@ -261,13 +261,15 @@
         }
 
         .hero-title-ko {
-            font-family: 'Noto Serif KR', serif;
-            font-size: clamp(1.5rem, 4vw, 3.5rem);
-            font-weight: 400;
-            letter-spacing: 0.15em;
-            color: rgba(255, 255, 255, 0.9);
+            font-family: var(--font-sans);
+            font-size: clamp(1rem, 4vw, 3rem);
+            font-weight: 200;
+            letter-spacing: 0.1em;
+            color: rgba(249, 249, 249, 0.9);
             margin-bottom: 2.5rem;
             display: block;
+            white-space: nowrap; /* 한 줄 고정 */
+            line-height: 1.4;
         }
 
         .hero-highlight {
@@ -655,7 +657,8 @@
             }
 
             .hero-title-ko {
-                font-size: 1.6rem;
+                font-size: 1.15rem; /* 한 줄에 보이기 위해 크기 축소 */
+                letter-spacing: 0.05em;
             }
 
             .hero-bg-ko {

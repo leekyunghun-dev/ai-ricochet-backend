@@ -253,6 +253,18 @@
                 <!-- 약관 -->
                 <div class="section-sep kr-serif" th:text="#{register.terms.title}">약관 동의</div>
                 <div class="agreement-block">
+                    <!-- 이용약관 -->
+                    <div class="agreement-item">
+                        <div class="agreement-label-wrap">
+                            <input type="checkbox" class="form-check-input" id="agreedTos" th:field="*{agreedTos}">
+                            <label class="agreement-text" for="agreedTos">
+                                <span class="badge-req" th:text="#{register.required}">필수</span>
+                                <span th:text="#{register.tos.agree}">이용약관 동의</span>
+                            </label>
+                        </div>
+                        <button type="button" class="btn-terms-view" data-bs-toggle="modal" data-bs-target="#tosModal"
+                            th:text="#{register.terms.view}">보기</button>
+                    </div>
                     <!-- 개인정보 -->
                     <div class="agreement-item">
                         <div class="agreement-label-wrap">
@@ -307,6 +319,25 @@
     </div>
 
     <!-- Terms Modals -->
+    <div class="modal fade" id="tosModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="height: 80vh;">
+                <div class="modal-header">
+                    <h5 class="modal-title" th:text="#{register.terms.title}">이용약관 상세</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <iframe th:src="@{/terms(lang=${#locale.language})}"
+                        style="width:100%; height:100%; border:none;"></iframe>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-modal-close" data-bs-dismiss="modal"
+                        th:text="#{register.modal.close}">닫기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="modal fade" id="termsModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content" style="height: 80vh;">
@@ -365,6 +396,7 @@
             pwStrong: /*[[#{register.js.pw.strong}]]*/ '강함',
             pwcMismatch: /*[[#{register.js.pwc.mismatch}]]*/ '비밀번호가 일치하지 않습니다.',
             termsReq: /*[[#{register.js.terms.req}]]*/ '개인정보 수집 이용에 동의해주세요.',
+            tosReq: /*[[#{validation.terms.required}]]*/ '이용약관에 동의해주세요.',
             emailReqCheck: /*[[#{register.js.email.reqcheck}]]*/ '이메일 중복확인을 완료해주세요.',
             pwMinLen: /*[[#{register.js.pw.minlen}]]*/ '비밀번호는 최소 8자 이상이어야 합니다.',
             btnProcessing: /*[[#{register.js.btn.processing}]]*/ '처리 중...',
@@ -695,6 +727,12 @@
                 }
 
                 // 9. 약관 동의 (최하단)
+                if (!$('#agreedTos').is(':checked')) {
+                    alert(msg.tosReq);
+                    setHint('hint-terms', msg.tosReq, 'err');
+                    $('#agreedTos').focus();
+                    return;
+                }
                 if (!$('#agreedTerms').is(':checked')) {
                     alert(msg.termsReq);
                     setHint('hint-terms', msg.termsReq, 'err');

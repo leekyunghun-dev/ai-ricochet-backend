@@ -1,5 +1,6 @@
 package com.cakecafe.dto;
 
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -48,7 +49,12 @@ public class MemberRegisterRequest {
     @Size(max = 100, message = "{validation.artist.size}")
     private String favoriteArtist;
 
+    /** 서비스 이용약관 동의 (필수) */
+    @AssertTrue(message = "{validation.terms.required}")
+    private Boolean agreedTos;
+
     /** 개인정보 수집 동의 (필수) */
+    @AssertTrue(message = "{validation.terms.required}")
     private Boolean agreedTerms;
 
     /** 마케팅 수신 동의 (선택) */
@@ -132,6 +138,14 @@ public class MemberRegisterRequest {
 
     public void setFavoriteArtist(String favoriteArtist) {
         this.favoriteArtist = favoriteArtist;
+    }
+
+    public Boolean getAgreedTos() {
+        return agreedTos;
+    }
+
+    public void setAgreedTos(Boolean agreedTos) {
+        this.agreedTos = agreedTos;
     }
 
     public Boolean getAgreedTerms() {

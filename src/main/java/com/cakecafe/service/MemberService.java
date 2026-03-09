@@ -57,6 +57,7 @@ public class MemberService {
         member.setPhone(request.getPhone());
         member.setNationality(request.getNationality());
         member.setFavoriteArtist(request.getFavoriteArtist());
+        member.setAgreedTos(request.getAgreedTos() != null ? request.getAgreedTos() : false);
         member.setAgreedTerms(request.getAgreedTerms() != null ? request.getAgreedTerms() : false);
         member.setAgreedMarketing(request.getAgreedMarketing() != null ? request.getAgreedMarketing() : false);
         member.setEmailVerified(false); // 이메일 인증 전: 미활성화

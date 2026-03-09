@@ -73,11 +73,11 @@
 
         .section-label {
             font-family: 'Bebas Neue', sans-serif;
-            font-size: 0.85rem;
+            font-size: 1rem;
             letter-spacing: 0.5em;
             color: #FF1493;
             text-transform: uppercase;
-            margin-bottom: 2rem;
+            margin-bottom: 2.5rem;
             font-weight: 400;
             display: flex;
             align-items: center;
@@ -93,39 +93,47 @@
 
         .section-heading {
             font-family: 'Bebas Neue', sans-serif;
-            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            font-size: clamp(2.5rem, 5vw, 4rem);
             font-weight: 400;
             color: #1A0A00;
-            margin-bottom: 2.5rem;
+            margin-bottom: 3rem;
             letter-spacing: 0.06em;
         }
 
         .story-box {
             background: #FFFFFF;
-            padding: 4rem;
-            border-radius: 24px;
+            padding: 5rem 6vw;
+            border-radius: 32px;
             box-shadow: 0 15px 50px rgba(255, 20, 147, 0.06);
             border: 1px solid rgba(255, 0, 255, 0.2);
+            max-width: 100%;
+        }
+
+        /* 텍스트 컨테이너 중앙 정렬 및 가독성을 위한 최대 너비 설정 */
+        .story-text-container {
+            max-width: 900px;
+            margin: 0 auto;
         }
 
         .section-text {
             font-family: 'Noto Sans KR', sans-serif;
-            font-size: 1.1rem;
+            font-size: 1.25rem;
             color: #4A2A18;
-            line-height: 2.1;
+            line-height: 2.3;
             word-break: keep-all;
             white-space: pre-wrap;
+            letter-spacing: -0.01em;
         }
 
         .highlight-quote {
             font-family: 'Bebas Neue', sans-serif;
-            font-size: 1.8rem;
+            font-size: 2.2rem;
             color: #FF1493;
             font-weight: 400;
-            margin-bottom: 2.5rem;
+            margin-bottom: 3rem;
             display: block;
-            border-left: 4px solid #FF00FF;
-            padding-left: 1.5rem;
+            border-left: 5px solid #FF00FF;
+            padding-left: 2rem;
             letter-spacing: 0.05em;
         }
 
@@ -136,11 +144,11 @@
             }
 
             .story-box {
-                padding: 2.5rem 1.5rem;
+                padding: 3rem 2rem;
             }
 
             .section-text {
-                font-size: 1.05rem;
+                font-size: 1.15rem;
             }
         }
     </style>
@@ -158,14 +166,16 @@
     </section>
 
     <!-- Main Content -->
-    <main class="container mb-5">
+    <main class="container-fluid px-4 px-md-5 mb-5">
         <!-- Section 1: BRAND STORY 01 -->
         <section class="content-section">
             <div class="section-label">BRAND STORY 01</div>
             <div class="story-box">
-                <h2 class="section-heading" th:text="${section1Title}">CAKE 소개</h2>
-                <div class="section-text" th:text="${section1Content}">
-                    <!-- Content from Controller -->
+                <div class="story-text-container">
+                    <h2 class="section-heading" th:text="${section1Title}">CAKE 소개</h2>
+                    <div class="section-text" th:text="${section1Content}">
+                        <!-- Content from Controller -->
+                    </div>
                 </div>
             </div>
         </section>
@@ -174,10 +184,12 @@
         <section class="content-section">
             <div class="section-label">BRAND STORY 02</div>
             <div class="story-box">
-                <!-- "CAKE CAFE 소개" 문구 제외 및 01과 동일한 스타일 적용 -->
-                <span class="highlight-quote">“Experience. Connect. Belong.”</span>
-                <div class="section-text" th:text="${section2Content}">
-                    <!-- Content from Controller -->
+                <div class="story-text-container">
+                    <!-- "CAKE CAFE 소개" 문구 제외 및 01과 동일한 스타일 적용 -->
+                    <span class="highlight-quote">“Experience. Connect. Belong.”</span>
+                    <div class="section-text" th:text="${section2Content}">
+                        <!-- Content from Controller -->
+                    </div>
                 </div>
             </div>
         </section>

@@ -618,3 +618,10 @@ p {
 @media (max-width: 768px) {
     /* 768px 이하에서 추가 조정이 필요한 경우 여기에 작성 (현재는 991px로 통합) */
 }
+
+/* 일본어 어절 단위 줄바꿈 해제 (레이아웃 깨짐 방지) */
+html:lang(ja) body,
+html:lang(ja) *:not(i) {
+    word-break: normal;
+    overflow-wrap: break-word;
+}

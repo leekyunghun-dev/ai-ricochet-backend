@@ -607,6 +607,12 @@ select.form-control {
     word-break: keep-all;
 }
 
+/* 일본어 환경에서 줄바꿈 처리 (레이아웃 깨짐 방지) */
+html:lang(ja) .agreement-text {
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
 
 /* ─── Agreement View Button ─── */
 .btn-terms-view {

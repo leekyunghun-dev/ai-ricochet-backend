@@ -121,10 +121,13 @@
     <!-- ============================================================ -->
     <footer class="footer">
         <div class="container text-center">
-            <div class="footer-links mb-2">
-                <a th:href="@{/privacy}" th:text="#{nav.privacy}" class="footer-link">개인정보처리방침</a>
-                <span class="mx-2 text-muted">|</span>
-                <a th:href="@{/marketing}" th:text="#{nav.marketing.policy}" class="footer-link">마케팅 동의 안내</a>
+            <div class="row mb-3" style="font-size:0.9rem;">
+                <div class="col-6" style="border-right: 1px solid #FFE4E1;">
+                    <a th:href="@{/terms}" th:text="#{register.terms.title}">이용약관</a>
+                </div>
+                <div class="col-6">
+                    <a th:href="@{/privacy}" th:text="#{policy.privacy.title}">개인정보 처리방침</a>
+                </div>
             </div>
             <p class="mb-0 text-muted small">
                 &copy; 2026 CakeCafe. All rights reserved. 우아한 환대를 전합니다.

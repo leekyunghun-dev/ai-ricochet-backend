@@ -198,8 +198,18 @@
     <!-- Footer -->
     <footer class="footer-minimal">
         <div class="container text-center py-5" style="border-top: 1px solid #FFE4E1;">
-            <p style="color:#8B5A2B; font-size: 0.85rem;" th:text="#{footer.copyright}">© 2026 CakeCafe. All rights
-                reserved.</p>
+            <div class="row justify-content-center mb-3" style="font-size:0.9rem;">
+                <div class="col-6" style="border-right: 1px solid #FFE4E1;">
+                    <a th:href="@{/terms}" style="color:#6B4A3B; text-decoration:none;"
+                        th:text="#{register.terms.title}">이용약관</a>
+                </div>
+                <div class="col-6">
+                    <a th:href="@{/privacy}" style="color:#6B4A3B; text-decoration:none; font-weight:600;"
+                        th:text="#{policy.privacy.title}">개인정보 처리방침</a>
+                </div>
+            </div>
+            <p style="color:#8B5A2B; font-size: 0.85rem; margin-bottom: 0;" th:text="#{footer.copyright}">© 2026
+                CakeCafe. All rights reserved.</p>
         </div>
     </footer>
 

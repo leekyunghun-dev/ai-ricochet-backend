@@ -900,19 +900,24 @@
                     </div>
                 </div>
             </div>
-            <div class="mt-5 pt-4 d-flex flex-column flex-md-row justify-content-between align-items-center"
-                style="border-top:1px solid #FFE4E1; font-size:0.8rem;">
-                <div class="d-flex gap-3 mb-2 mb-md-0">
-                    <span style="color:#8B5A2B;" th:text="#{footer.copyright}">© 2026 CakeCafe. All rights
-                        reserved.</span>
-                    <span style="color:#ddd;">|</span>
-                    <a th:href="@{/terms}" style="color:#6B4A3B; text-decoration:none;"
-                        th:text="#{register.terms.title}">이용약관</a>
-                    <a th:href="@{/privacy}" style="color:#6B4A3B; text-decoration:none; font-weight:600;"
-                        th:text="#{policy.privacy.title}">개인정보 처리방침</a>
+            <div class="mt-5 pt-4" style="border-top:1px solid #FFE4E1; font-size:0.8rem;">
+                <div class="row text-center mb-3">
+                    <div class="col-6" style="border-right: 1px solid #FFE4E1;">
+                        <a th:href="@{/terms}" style="color:#6B4A3B; text-decoration:none;"
+                            th:text="#{register.terms.title}">이용약관</a>
+                    </div>
+                    <div class="col-6">
+                        <a th:href="@{/privacy}" style="color:#6B4A3B; text-decoration:none;"
+                            th:text="#{policy.privacy.title}">개인정보 처리방침</a>
+                    </div>
                 </div>
-                <span style="color:#FF1493; font-size:0.75rem; letter-spacing:0.3em; font-weight:700;">SEOUL ·
-                    KOREA</span>
+                <div class="text-center">
+                    <div style="color:#8B5A2B; margin-bottom:0.3rem;" th:text="#{footer.copyright}">© 2026 CakeCafe. All
+                        rights
+                        reserved.</div>
+                    <div style="color:#FF1493; font-size:0.75rem; letter-spacing:0.3em; font-weight:700;">SEOUL ·
+                        KOREA</div>
+                </div>
             </div>
         </div>
     </footer>

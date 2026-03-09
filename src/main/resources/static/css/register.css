@@ -1,22 +1,27 @@
-/* ─── Register 페이지 전용 Navbar 고정 스타일 ─── */
+﻿/* ─── Register 페이지 전용 Navbar 고정 스타일 ─── */
 /* 회원가입 페이지는 항상 navbar 배경이 보여야 함 */
 .navbar-main {
-    background: rgba(251, 246, 236, 0.96) !important;
+    background: rgba(255, 240, 245, 0.96) !important;
     backdrop-filter: blur(20px) !important;
-    border-bottom: 1px solid rgba(214, 43, 43, 0.15) !important;
-    box-shadow: 0 2px 20px rgba(214, 43, 43, 0.08) !important;
+    border-bottom: 1px solid rgba(255, 20, 147, 0.15) !important;
+    box-shadow: 0 2px 20px rgba(255, 20, 147, 0.08) !important;
+}
+
+/* 회원가입 페이지 초기 상태(밝은 배경)에서 흰색 로고 가독성 확보 */
+.navbar-main:not(.scrolled) .brand-logo {
+    filter: drop-shadow(0 0 1px rgba(0,0,0,0.1)) drop-shadow(0 0 3px rgba(255, 20, 147, 0.1));
 }
 
 /* scrolled 상태 (스크롤 내렸을 때) */
 .navbar-main.scrolled {
-    background: rgba(214, 43, 43, 0.95) !important;
+    background: rgba(255, 20, 147, 0.95) !important;
     backdrop-filter: blur(20px) !important;
-    border-bottom: 1px solid rgba(245, 197, 24, 0.2) !important;
-    box-shadow: 0 4px 30px rgba(214, 43, 43, 0.35) !important;
+    border-bottom: 1px solid rgba(255, 0, 255, 0.2) !important;
+    box-shadow: 0 4px 30px rgba(255, 20, 147, 0.35) !important;
 }
 
 body {
-    background: #FFF9F0;
+    background: #FFF0F5;
     min-height: 100vh;
     padding-top: 80px;
     color: var(--text-primary, #1A0A00);
@@ -51,7 +56,7 @@ body {
     font-size: 1rem;
     background: #FFFFFF;
     color: #8B5A2B;
-    border: 1.5px solid #F5C518;
+    border: 1.5px solid #FF00FF;
     transition: all 0.3s;
 }
 
@@ -65,7 +70,7 @@ body {
 .step-line {
     width: 60px;
     height: 2px;
-    background: #F2E6D5;
+    background: #FFE4E1;
     margin: 0 0.75rem 1.5rem;
     border-radius: 2px;
 }
@@ -82,14 +87,14 @@ body {
 }
 
 .step-item:has(.active) .step-circle {
-    background: linear-gradient(135deg, #E8241A, #A81E1E);
-    color: #FFF9F0;
+    background: linear-gradient(135deg, #FF1493, #C71585);
+    color: #FFF0F5;
     border-color: transparent;
-    box-shadow: 0 4px 15px rgba(214, 43, 43, 0.35);
+    box-shadow: 0 4px 15px rgba(255, 20, 147, 0.35);
 }
 
 .step-item:has(.active) .step-label {
-    color: #E8241A;
+    color: #FF1493;
     font-weight: 500;
 }
 
@@ -102,12 +107,12 @@ body {
 }
 
 .register-card {
-    background: rgba(251, 246, 236, 0.96);
-    border: 1px solid rgba(214, 43, 43, 0.12);
+    background: rgba(255, 240, 245, 0.96);
+    border: 1px solid rgba(255, 20, 147, 0.12);
     padding: 4rem 3.5rem;
     width: 100%;
     max-width: 700px;
-    box-shadow: 0 20px 60px rgba(214, 43, 43, 0.1);
+    box-shadow: 0 20px 60px rgba(255, 20, 147, 0.1);
     backdrop-filter: blur(10px);
     border-radius: 16px;
 }
@@ -183,7 +188,7 @@ body {
     min-width: 90px;
     flex-shrink: 0;
     border: none !important;
-    border-bottom: 1.5px solid #F5C518 !important;
+    border-bottom: 1.5px solid #FF00FF !important;
     background-color: transparent !important;
     font-size: 0.82rem;
     height: 2.4rem !important;
@@ -196,7 +201,7 @@ body {
 }
 
 .input-group-custom .form-select-code:focus {
-    border-bottom-color: #E8241A !important;
+    border-bottom-color: #FF1493 !important;
     outline: none;
     box-shadow: none;
 }
@@ -239,7 +244,7 @@ body {
     border-radius: 0 !important;
     background-color: transparent !important;
     border: none !important;
-    border-bottom: 1.5px solid #F5C518 !important;
+    border-bottom: 1.5px solid #FF00FF !important;
     color: #1A0A00 !important;
     box-shadow: none !important;
     font-size: 0.85rem !important;
@@ -260,7 +265,7 @@ select.form-control {
 
 .form-control:focus,
 .form-select:focus {
-    border-bottom-color: #E8241A !important;
+    border-bottom-color: #FF1493 !important;
     box-shadow: none !important;
 }
 
@@ -341,7 +346,7 @@ select.form-control {
 
 .pw-strength-bar {
     height: 3px;
-    background: #F2E6D5;
+    background: #FFE4E1;
     position: relative;
     overflow: hidden;
     border-radius: 2px;
@@ -363,9 +368,9 @@ select.form-control {
 /* ─── Email Check Button ─── */
 .btn-check-custom {
     background: transparent;
-    color: #E8241A;
+    color: #FF1493;
     border: none;
-    border-bottom: 1.5px solid #E8241A;
+    border-bottom: 1.5px solid #FF1493;
     font-size: 0.85rem;
     padding: 0 0.5rem;
     border-radius: 0;
@@ -376,8 +381,8 @@ select.form-control {
 }
 
 .btn-check-custom:hover {
-    color: #A81E1E;
-    border-bottom-color: #A81E1E;
+    color: #C71585;
+    border-bottom-color: #C71585;
 }
 
 .btn-check-custom:disabled {
@@ -399,15 +404,15 @@ select.form-control {
     content: '';
     flex: 1;
     height: 1px;
-    background: #F2E6D5;
+    background: #FFE4E1;
     margin-left: 1.5rem;
 }
 
 
 /* ─── Agreement Section ─── */
 .agreement-block {
-    background: rgba(214, 43, 43, 0.04);
-    border: 1px solid rgba(214, 43, 43, 0.15);
+    background: rgba(255, 20, 147, 0.04);
+    border: 1px solid rgba(255, 20, 147, 0.15);
     padding: 0 1.25rem;
     margin-bottom: 2rem;
     border-radius: 8px;
@@ -417,8 +422,8 @@ select.form-control {
 .badge-req {
     font-size: 0.7rem;
     padding: 0.2em 0.5em;
-    background: linear-gradient(135deg, #E8241A, #A81E1E);
-    color: #FFF9F0;
+    background: linear-gradient(135deg, #FF1493, #C71585);
+    color: #FFF0F5;
     margin-right: 0.5rem;
     border-radius: 3px;
 }
@@ -426,7 +431,7 @@ select.form-control {
 .badge-opt {
     font-size: 0.7rem;
     padding: 0.2em 0.5em;
-    background: rgba(214, 43, 43, 0.1);
+    background: rgba(255, 20, 147, 0.1);
     color: #4A2A18;
     margin-right: 0.5rem;
     border-radius: 3px;
@@ -435,9 +440,9 @@ select.form-control {
 
 /* ─── Magic Link Info ─── */
 .magic-info {
-    background: rgba(214, 43, 43, 0.04);
-    border: 1px solid rgba(214, 43, 43, 0.15);
-    border-left: 3px solid #E8241A;
+    background: rgba(255, 20, 147, 0.04);
+    border: 1px solid rgba(255, 20, 147, 0.15);
+    border-left: 3px solid #FF1493;
     padding: 1rem 1.25rem;
     margin-bottom: 2rem;
     font-size: 0.85rem;
@@ -465,12 +470,12 @@ select.form-control {
 
 .confirm-box {
     background: #FFFFFF;
-    border: 1px solid rgba(214, 43, 43, 0.2);
+    border: 1px solid rgba(255, 20, 147, 0.2);
     padding: 3rem 2.5rem;
     max-width: 450px;
     width: 90%;
     text-align: center;
-    box-shadow: 0 20px 60px rgba(214, 43, 43, 0.15);
+    box-shadow: 0 20px 60px rgba(255, 20, 147, 0.15);
     border-radius: 16px;
 }
 
@@ -489,8 +494,8 @@ select.form-control {
 }
 
 .confirm-summary {
-    border-top: 1px solid #F2E6D5;
-    border-bottom: 1px solid #F2E6D5;
+    border-top: 1px solid #FFE4E1;
+    border-bottom: 1px solid #FFE4E1;
     padding: 1.5rem 0;
     margin-bottom: 2rem;
     text-align: left;
@@ -528,24 +533,24 @@ select.form-control {
 }
 
 .btn-confirm-cancel {
-    background: #FFF9F0;
+    background: #FFF0F5;
     color: #4A2A18;
-    border: 1px solid #F2E6D5 !important;
+    border: 1px solid #FFE4E1 !important;
 }
 
 .btn-confirm-cancel:hover {
-    background: #F2E6D5;
+    background: #FFE4E1;
 }
 
 .btn-confirm-ok {
-    background: linear-gradient(135deg, #E8241A, #A81E1E);
-    color: #FFF9F0;
+    background: linear-gradient(135deg, #FF1493, #C71585);
+    color: #FFF0F5;
     border: none;
 }
 
 .btn-confirm-ok:hover {
     opacity: 0.9;
-    box-shadow: 0 4px 20px rgba(214, 43, 43, 0.4);
+    box-shadow: 0 4px 20px rgba(255, 20, 147, 0.4);
 }
 
 
@@ -559,7 +564,7 @@ select.form-control {
 }
 
 .agreement-item:not(:last-child) {
-    border-bottom: 1px solid rgba(214, 43, 43, 0.1);
+    border-bottom: 1px solid rgba(255, 20, 147, 0.1);
 }
 
 
@@ -575,21 +580,21 @@ select.form-control {
     flex-shrink: 0;
     width: 1.1rem;
     height: 1.1rem;
-    border: 1.5px solid #F5C518;
+    border: 1.5px solid #FF00FF;
     border-radius: 3px;
     background-color: #FFFFFF;
     cursor: pointer;
     transition: all 0.2s;
-    accent-color: #E8241A;
+    accent-color: #FF1493;
 }
 
 .agreement-item input[type="checkbox"]:checked {
-    border-color: #E8241A;
-    background-color: #E8241A;
+    border-color: #FF1493;
+    background-color: #FF1493;
 }
 
 .agreement-item input[type="checkbox"]:focus {
-    box-shadow: 0 0 0 3px rgba(214, 43, 43, 0.2);
+    box-shadow: 0 0 0 3px rgba(255, 20, 147, 0.2);
     outline: none;
 }
 
@@ -618,7 +623,7 @@ select.form-control {
 }
 
 .btn-terms-view:hover {
-    color: #E8241A;
+    color: #FF1493;
 }
 
 
@@ -626,8 +631,8 @@ select.form-control {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    background: rgba(214, 43, 43, 0.08);
-    border: 1px solid rgba(214, 43, 43, 0.2);
+    background: rgba(255, 20, 147, 0.08);
+    border: 1px solid rgba(255, 20, 147, 0.2);
     padding: 0.25rem 0.75rem;
     font-size: 0.78rem;
     color: #4A2A18;
@@ -638,17 +643,17 @@ select.form-control {
 /* ─── Modal ─── */
 .modal-content {
     background: #FFFFFF;
-    border: 1px solid rgba(214, 43, 43, 0.15);
+    border: 1px solid rgba(255, 20, 147, 0.15);
     color: #1A0A00;
     border-radius: 12px;
 }
 
 .modal-header {
-    border-bottom: 1px solid #F2E6D5;
+    border-bottom: 1px solid #FFE4E1;
 }
 
 .modal-footer {
-    border-top: 1px solid #F2E6D5;
+    border-top: 1px solid #FFE4E1;
 }
 
 .btn-close {
@@ -656,8 +661,8 @@ select.form-control {
 }
 
 .btn-modal-close {
-    background: #FFF9F0;
-    border: 1px solid #F2E6D5;
+    background: #FFF0F5;
+    border: 1px solid #FFE4E1;
     color: #4A2A18;
     padding: 0.5rem 1.5rem;
     cursor: pointer;
@@ -666,20 +671,20 @@ select.form-control {
 }
 
 .btn-modal-close:hover {
-    background: #F2E6D5;
+    background: #FFE4E1;
     color: #1A0A00;
 }
 
 /* ─── btn-accent for light theme ─── */
 .btn-accent {
-    border-color: #E8241A !important;
-    color: #E8241A !important;
-    background-image: linear-gradient(to right, transparent 50%, #E8241A 50%) !important;
+    border-color: #FF1493 !important;
+    color: #FF1493 !important;
+    background-image: linear-gradient(to right, transparent 50%, #FF1493 50%) !important;
 }
 
 .btn-accent:hover {
-    color: #FFF9F0 !important;
-    box-shadow: 0 4px 20px rgba(214, 43, 43, 0.3);
+    color: #FFF0F5 !important;
+    box-shadow: 0 4px 20px rgba(255, 20, 147, 0.3);
 }
 
 /* ─── ambient bg soft glow ─── */

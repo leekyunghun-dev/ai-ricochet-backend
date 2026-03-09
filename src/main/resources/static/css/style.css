@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    CakeCafe 2025 — BTS Recipe Book Theme
    Inspired by: Vivid Red + Cream / Culinary Editorial Aesthetic
    ============================================================ */
@@ -8,10 +8,10 @@
 
 /* ─── Design Tokens ─── */
 :root {
-    /* Color Palette — Recipe Book Red + Cream */
-    --bg-base: #FFF9F0;
+    /* Color Palette — Hot Pink + Magenta */
+    --bg-base: #FFF0F5;
     --bg-surface: #FFFFFF;
-    --bg-panel: rgba(255, 249, 240, 0.95);
+    --bg-panel: rgba(255, 240, 245, 0.95);
 
     --text-primary: #1A0A00;
     /* 진한 초콜릿 블랙 */
@@ -20,39 +20,39 @@
     --text-hint: #8B5A2B;
     /* 연한 카멜 */
 
-    --border-light: #F2E6D5;
-    --border-mid: #F5C518;
-    --border-dark: #D62B2B;
+    --border-light: #FFE4E1;
+    --border-mid: #FF00FF;
+    --border-dark: #FF1493;
 
-    /* Recipe Book 파레트 */
-    --red: #E8241A;
+    /* Hot Pink 파레트 */
+    --red: #FF1493;
     /* 메인 레드 - cake.png 스타일 */
-    --red-deep: #C41818;
+    --red-deep: #C71585;
     /* 조금 진한 레드 */
-    --cream: #FFF9F0;
+    --cream: #FFF0F5;
     /* 크림 */
-    --cream-dark: #F2E6D5;
+    --cream-dark: #FFE4E1;
     /* 진한 크림 */
-    --gold: #F5C518;
+    --gold: #FF00FF;
     /* 골드 */
     --brown: #4A2A18;
     /* 브라운 */
     --warm-white: #FFFFFF;
     /* 따뜻한 화이트 */
 
-    --teal: #E8241A;
+    --teal: #FF1493;
     /* accent → 밝은 레드로 통일 */
     --teal-light: #F04040;
     /* 밝은 레드 */
-    --yellow: #F5C518;
+    --yellow: #FF00FF;
     /* 노랑 → 골드로 */
-    --mint: #E8241A;
+    --mint: #FF1493;
     /* 민트 → 레드로 */
     --pink: #F2A7C3;
     --lavender: #C9B1F7;
     --sky: #87CEDC;
 
-    --accent-color: #E8241A;
+    --accent-color: #FF1493;
     /* 메인 포인트 = 밝은 레드 */
 
     /* Typography */
@@ -187,10 +187,10 @@ p {
 }
 
 .navbar-main.scrolled {
-    background: rgba(232, 36, 26, 0.95);
+    background: rgba(255, 20, 147, 0.95);
     backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(255, 249, 240, 0.2);
-    box-shadow: 0 4px 30px rgba(232, 36, 26, 0.4);
+    border-bottom: 1px solid rgba(255, 240, 245, 0.2);
+    box-shadow: 0 4px 30px rgba(255, 20, 147, 0.4);
 }
 
 .navbar-inner {
@@ -213,11 +213,15 @@ p {
     height: 48px;
     width: auto;
     object-fit: contain;
-    mix-blend-mode: multiply;
-    /* 이미지의 흰색 배경을 투명하게 처리 */
+    /* mix-blend-mode: multiply; 제거 - 흰색 로고가 배경색과 합성되어 사라지는 문제 해결 */
     background-color: transparent !important;
-    transition: transform 0.3s ease;
+    transition: all 0.3s ease;
     display: block;
+}
+
+.navbar-main.scrolled .brand-logo {
+    /* 스크롤 시 분홍색 배경 위에서 흰색 로고가 더 잘 보이도록 밝기 조정 (이미지가 완전한 흰색이 아닐 경우 대비) */
+    filter: brightness(1.2);
 }
 
 .brand-logo:hover {
@@ -325,7 +329,7 @@ p {
 .btn-minimal:hover {
     color: var(--cream) !important;
     background-position: -100% 0;
-    box-shadow: 0 4px 20px rgba(232, 36, 26, 0.4);
+    box-shadow: 0 4px 20px rgba(255, 20, 147, 0.4);
 }
 
 .btn-accent {
@@ -336,14 +340,14 @@ p {
 
 .btn-accent:hover {
     color: var(--text-primary) !important;
-    box-shadow: 0 4px 20px rgba(245, 197, 24, 0.4);
+    box-shadow: 0 4px 20px rgba(255, 0, 255, 0.4);
 }
 
 /* ─── Dropdown ─── */
 .dropdown-menu {
     border: 1px solid var(--border-light) !important;
     border-radius: 8px !important;
-    box-shadow: 0 10px 30px rgba(214, 43, 43, 0.1) !important;
+    box-shadow: 0 10px 30px rgba(255, 20, 147, 0.1) !important;
     padding: 1rem !important;
     z-index: 1060 !important;
     background: var(--warm-white) !important;
@@ -424,7 +428,7 @@ p {
     padding: 2.5rem;
     border-top: 3px solid var(--red);
     border-radius: 0 0 12px 12px;
-    box-shadow: 0 8px 30px rgba(232, 36, 26, 0.07);
+    box-shadow: 0 8px 30px rgba(255, 20, 147, 0.07);
     transition: all 0.4s var(--ease-out);
     position: relative;
 }
@@ -432,7 +436,7 @@ p {
 .modern-card:hover {
     border-top-color: var(--gold);
     transform: translateY(-6px);
-    box-shadow: 0 16px 40px rgba(232, 36, 26, 0.14);
+    box-shadow: 0 16px 40px rgba(255, 20, 147, 0.14);
 }
 
 .modern-card-num {
@@ -521,7 +525,7 @@ p {
         left: 0;
         width: 100vw;
         height: 100vh;
-        background: rgba(200, 24, 16, 0.98);
+        background: rgba(199, 21, 133, 0.98);
         backdrop-filter: blur(15px);
         flex-direction: column;
         align-items: center;
@@ -548,7 +552,7 @@ p {
         font-size: 1.8rem;
         padding: 0.5rem 1rem;
         border-bottom: none;
-        color: rgba(255, 249, 240, 0.9) !important;
+        color: rgba(255, 240, 245, 0.9) !important;
         font-family: var(--font-display);
     }
 

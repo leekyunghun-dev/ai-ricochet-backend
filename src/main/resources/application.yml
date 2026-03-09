@@ -13,8 +13,8 @@ server:
 # ============================================================
 spring:
   datasource:
-    #url: jdbc:mariadb://127.0.0.1:3306/cakecafe?serverTimezone=UTC&useUnicode=true&characterEncoding=UTF-8
-    url: jdbc:mariadb://1.201.125.173:3306/cakecafe?serverTimezone=UTC&useUnicode=true&characterEncoding=UTF-8
+    url: jdbc:mariadb://127.0.0.1:3306/cakecafe?serverTimezone=UTC&useUnicode=true&characterEncoding=UTF-8
+    #url: jdbc:mariadb://1.201.125.173:3306/cakecafe?serverTimezone=UTC&useUnicode=true&characterEncoding=UTF-8
     username: cakecafe_user
     password: "1q2w3e4r!"
     driver-class-name: org.mariadb.jdbc.Driver

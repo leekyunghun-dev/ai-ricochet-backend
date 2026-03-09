@@ -304,6 +304,12 @@ p {
     border-radius: 2px;
 }
 
+@media (max-width: 991px) {
+    .navbar-toggle {
+        display: flex;
+    }
+}
+
 /* ─── Buttons ─── */
 .btn-minimal {
     background: transparent;
@@ -500,7 +506,7 @@ p {
 }
 
 /* ─── Responsive ─── */
-@media (max-width: 768px) {
+@media (max-width: 991px) {
     .navbar-toggle {
         display: flex;
         align-items: center;
@@ -607,4 +613,8 @@ p {
     .heading-display {
         font-size: clamp(2.5rem, 10vw, 4rem);
     }
+}
+
+@media (max-width: 768px) {
+    /* 768px 이하에서 추가 조정이 필요한 경우 여기에 작성 (현재는 991px로 통합) */
 }

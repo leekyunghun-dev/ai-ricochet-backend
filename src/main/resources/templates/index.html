@@ -282,9 +282,11 @@
 
             /* ── Navbar Scroll ── */
             var $nav = $('.navbar-main');
-            $(window).on('scroll', function () {
+            function handleScroll() {
                 $nav.toggleClass('scrolled', $(window).scrollTop() > 50);
-            });
+            }
+            $(window).on('scroll', handleScroll);
+            handleScroll(); // 초기 로드 시점에도 체크
 
             /* ── Scroll Reveal ── */
             const observer = new IntersectionObserver(entries => {

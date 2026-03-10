@@ -283,11 +283,14 @@
                                 th:field="*{agreedMarketing}">
                             <label class="agreement-text" for="agreedMarketing">
                                 <span class="badge-opt" th:text="#{register.optional}">선택</span>
-                                <span th:text="#{register.marketing.agree}">마케팅 정보 수신 및 활용 동의</span>
+                                <span th:text="#{register.marketing.agree}">마케팅 정보 수신 동의</span>
                             </label>
                         </div>
                         <button type="button" class="btn-terms-view" data-bs-toggle="modal"
                             data-bs-target="#marketingModal" th:text="#{register.terms.view}">보기</button>
+                    </div>
+                    <div class="field-hint info mt-1" style="padding-left: 2.2rem; line-height: 1.5; font-size: 0.8rem; color: var(--text-hint);" th:text="#{register.marketing.agree.info}">
+                        마케팅 상세 안내 문구
                     </div>
                     <div class="field-hint err" id="hint-terms" style="margin-top:0.5rem; padding-left:2.2rem;"></div>
                 </div>

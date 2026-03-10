@@ -15,7 +15,7 @@
 <body class="about-page">
     <th:block th:replace="~{fragments/navbar :: navbar('about')}"></th:block>
 
-    <!-- Hero Section -->
+    <!-- Hero Section: Compact size applied via CSS -->
     <section class="about-hero">
         <div class="container">
             <h1 class="about-title" th:text="#{nav.about}">About CAKE</h1>
@@ -62,24 +62,17 @@
                                         <stop offset="0%" style="stop-color:#FF1493" />
                                         <stop offset="100%" style="stop-color:#C71585" />
                                     </linearGradient>
-                                    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-                                        <stop offset="0%" style="stop-color:#FF1493" />
-                                        <feDropShadow dx="0" dy="10" stdDeviation="15" flood-opacity="0.1"/>
-                                    </filter>
+                                    <feDropShadow id="shadow1" dx="0" dy="8" stdDeviation="12" flood-opacity="0.08"/>
                                 </defs>
-                                <!-- Book Stacks -->
-                                <rect x="80" y="120" width="200" height="240" rx="12" fill="url(#bookGrad)" filter="url(#shadow)" opacity="0.9"/>
+                                <rect x="80" y="120" width="200" height="240" rx="12" fill="url(#bookGrad)" filter="url(#shadow1)" opacity="0.9"/>
                                 <rect x="110" y="90" width="200" height="240" rx="12" fill="white" stroke="#FF1493" stroke-width="2"/>
                                 <rect x="110" y="120" width="200" height="2" fill="#FF1493" opacity="0.2"/>
                                 <rect x="110" y="150" width="200" height="2" fill="#FF1493" opacity="0.2"/>
-                                <!-- Book Spines / Titles -->
                                 <text x="130" y="130" font-family="Bebas Neue" font-size="24" fill="#FF1493">LEARN! KOREAN</text>
                                 <text x="130" y="165" font-family="Bebas Neue" font-size="18" fill="#FF1493" opacity="0.6">WITH BTS</text>
-                                <!-- Musical Notes & Sparkles -->
                                 <circle cx="320" cy="80" r="15" fill="#FF00FF" opacity="0.4"/>
                                 <path d="M340 150 L360 130 M340 130 L360 150" stroke="#FF1493" stroke-width="3" stroke-linecap="round"/>
-                                <path d="M50 250 Q 100 200 150 250 T 250 250" stroke="url(#bookGrad)" stroke-width="4" fill="none" opacity="0.3"/>
-                                <!-- Floating Hearts -->
+                                <path d="M50 250 Q 100 200 150 250 T 250 250" stroke="#FF1493" stroke-width="4" fill="none" opacity="0.3"/>
                                 <path d="M350 280 C350 275 340 275 340 285 C340 295 350 300 350 305 C350 300 360 295 360 285 C360 275 350 275 350 280" fill="#FF1493" opacity="0.6"/>
                             </svg>
                         </div>
@@ -95,7 +88,7 @@
                 <div class="row align-items-center flex-column-reverse flex-lg-row">
                     <div class="col-lg-5">
                         <div class="img-contain-wrap">
-                            <img th:src="@{/img/cake.png}" alt="CAKE CAFE Space">
+                            <img th:src="@{/img/cake.png}" alt="CAKE CAFE Space" style="max-height: 450px; width: auto; border-radius: 24px;">
                         </div>
                     </div>
                     <div class="col-lg-7">
@@ -148,9 +141,16 @@
     <script>
         $(document).ready(function () {
             var $nav = $('.navbar-main');
-            $(window).on('scroll', function () {
-                $nav.toggleClass('scrolled', $(window).scrollTop() > 50);
-            });
+            function updateNavbar() {
+                if ($(window).scrollTop() > 50) {
+                    $nav.addClass('scrolled');
+                } else {
+                    $nav.removeClass('scrolled');
+                }
+            }
+            
+            $(window).on('scroll', updateNavbar);
+            updateNavbar(); // 페이지 로드 시 즉시 실행
         });
     </script>
 </body>

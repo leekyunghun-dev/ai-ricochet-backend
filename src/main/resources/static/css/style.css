@@ -470,6 +470,21 @@ p {
     color: var(--text-secondary);
 }
 
+.footer {
+    padding: 3rem 0;
+    background: var(--warm-white);
+    border-top: 1px solid var(--border-light);
+}
+
+.footer-links-row {
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.footer-link-col {
+    border-right: 1px solid var(--border-light);
+}
+
 .footer-link {
     color: var(--text-secondary) !important;
     text-decoration: none;
@@ -479,6 +494,55 @@ p {
 
 .footer-link:hover {
     color: var(--red) !important;
+}
+
+/* ─── Common UI Components ─── */
+.footer-copyright {
+    color: var(--text-hint);
+    margin-bottom: 0.3rem;
+}
+
+.footer-brand-location {
+    color: var(--red);
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    font-weight: 700;
+}
+
+.footer-desc {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.alert-custom-error {
+    background: #fff5f5;
+    border: 1px solid #ffcccc;
+    border-radius: 0;
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    color: var(--text-primary);
+}
+
+.required-star {
+    color: var(--red);
+    margin-left: 2px;
+    font-weight: bold;
+}
+
+.modal-content-lg {
+    height: 80vh;
+}
+
+.iframe-full {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.d-none-important {
+    display: none !important;
 }
 
 /* ─── Animations ─── */

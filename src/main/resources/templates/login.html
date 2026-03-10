@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
@@ -8,248 +8,10 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/css/style.css(v=4)}">
-
-    <style>
-        body {
-            background: linear-gradient(160deg, #D6F5F8 0%, #EAF9F7 40%, #F7FAFC 100%);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* ─── Ambient Glow ─── */
-        body::before {
-            content: '';
-            position: fixed;
-            top: -20%;
-            right: -10%;
-            width: 60vw;
-            height: 60vh;
-            background: radial-gradient(ellipse, rgba(28, 181, 200, 0.08) 0%, transparent 60%);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        body::after {
-            content: '';
-            position: fixed;
-            bottom: -10%;
-            left: -10%;
-            width: 50vw;
-            height: 50vh;
-            background: radial-gradient(ellipse, rgba(245, 213, 71, 0.07) 0%, transparent 60%);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        /* ─── Layout ─── */
-        .login-wrapper {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 100px 1.5rem 3rem;
-            position: relative;
-            overflow: hidden;
-            z-index: 1;
-        }
-
-        .login-box {
-            background: rgba(255, 255, 255, 0.9);
-            border: 1px solid rgba(28, 181, 200, 0.12);
-            padding: 4rem 3rem;
-            width: 100%;
-            max-width: 480px;
-            position: relative;
-            z-index: 2;
-            box-shadow: 0 20px 60px rgba(28, 181, 200, 0.1);
-            backdrop-filter: blur(12px);
-            border-radius: 20px;
-        }
-
-        /* ─── Glow top border ─── */
-        .login-box::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, #1CB5C8, #F5D547, transparent);
-            border-radius: 20px 20px 0 0;
-        }
-
-        .form-header {
-            margin-bottom: 3rem;
-            text-align: center;
-        }
-
-        .form-title {
-            font-family: 'Bebas Neue', var(--font-serif), sans-serif;
-            font-size: 2.5rem;
-            font-weight: 400;
-            color: #1E3A4A;
-            letter-spacing: 0.08em;
-            margin-bottom: 0.5rem;
-        }
-
-        .form-subtitle {
-            font-family: var(--font-sans);
-            color: #4A6C7A;
-            font-size: 0.85rem;
-            letter-spacing: 0.05em;
-        }
-
-        /* ─── Form Controls Light ─── */
-        .form-control {
-            background: transparent !important;
-            border: none !important;
-            border-bottom: 1.5px solid #A8D4DC !important;
-            border-radius: 0 !important;
-            color: #1E3A4A !important;
-            box-shadow: none !important;
-            padding: 0.8rem 0 !important;
-        }
-
-        .form-control:focus {
-            border-bottom-color: #1CB5C8 !important;
-            box-shadow: none !important;
-        }
-
-        .form-control::placeholder {
-            color: #8AACB8 !important;
-        }
-
-        .form-label {
-            font-size: 0.78rem;
-            color: #4A6C7A;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            margin-bottom: 0.4rem;
-            font-weight: 600;
-        }
-
-        /* ─── Login Button ─── */
-        .btn-login {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.6rem;
-            width: 100%;
-            padding: 1.1rem;
-            background: linear-gradient(135deg, #1CB5C8, #4EC9B0);
-            color: #ffffff !important;
-            border: none;
-            font-family: var(--font-sans);
-            font-weight: 700;
-            font-size: 0.85rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all 0.4s ease;
-            box-shadow: 0 10px 25px rgba(28, 181, 200, 0.3);
-            text-decoration: none;
-            border-radius: 8px;
-        }
-
-        .btn-login:hover {
-            box-shadow: 0 15px 35px rgba(28, 181, 200, 0.45);
-            transform: translateY(-2px);
-            opacity: 0.9;
-        }
-
-        .btn-link-custom {
-            color: #8AACB8;
-            text-decoration: none;
-            font-size: 0.82rem;
-            transition: color 0.3s;
-            font-weight: 500;
-        }
-
-        .btn-link-custom:hover {
-            color: #1CB5C8;
-        }
-
-        /* ─── Divider ─── */
-        .divider {
-            display: flex;
-            align-items: center;
-            margin: 2.5rem 0;
-            color: #8AACB8;
-            font-size: 0.75rem;
-            letter-spacing: 0.2em;
-            font-weight: 600;
-        }
-
-        .divider::before,
-        .divider::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: #D5EBF0;
-            margin: 0 1rem;
-        }
-
-        /* ─── OAuth Btn ─── */
-        .oauth-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.8rem;
-            width: 100%;
-            padding: 1rem;
-            border: 1.5px solid #D5EBF0;
-            background: #ffffff;
-            color: #4A6C7A;
-            font-size: 0.85rem;
-            text-decoration: none;
-            transition: all 0.3s;
-            border-radius: 8px;
-        }
-
-        .oauth-btn:hover {
-            background: #F0F7FA;
-            color: #1E3A4A;
-            border-color: #1CB5C8;
-        }
-
-        /* ─── Alerts ─── */
-        .alert-custom {
-            border-radius: 8px;
-            border: 1px solid rgba(28, 181, 200, 0.15);
-            background: rgba(28, 181, 200, 0.05);
-            color: #4A6C7A;
-            font-size: 0.85rem;
-        }
-
-        /* ─── Checkbox light ─── */
-        input[type="checkbox"] {
-            accent-color: #1CB5C8;
-        }
-
-        /* ─── Stamp light ─── */
-        .stamp {
-            background: linear-gradient(135deg, #1CB5C8, #4EC9B0);
-            opacity: 1;
-            border-radius: 4px;
-            color: #ffffff;
-        }
-
-        /* highlight links */
-        a[href="/register"] {
-            color: #1CB5C8 !important;
-            font-weight: 600;
-        }
-
-        a[href="/register"]:hover {
-            color: #148EA0 !important;
-            text-decoration: underline !important;
-        }
-    </style>
-
+    <link rel="stylesheet" th:href="@{/css/login.css}">
 </head>
 
-<body>
+<body class="login-page">
     <!-- Top Navigation (공통 fragment) -->
     <th:block th:replace="~{fragments/navbar :: navbar('login')}"></th:block>
 
@@ -264,13 +26,12 @@
 
             <div sec:authorize="!isAuthenticated()">
                 <div class="form-header">
-                    <div class="stamp" style="margin: 0 auto 1.5rem;" th:text="#{stamp.enter}">入</div>
+                    <div class="stamp mb-4 mx-auto" th:text="#{stamp.enter}">入</div>
                     <h2 class="form-title kr-serif" th:text="#{login.form.title}">로그인</h2>
                     <p class="form-subtitle" th:text="#{login.form.subtitle}">시스템 접속을 위해 인증해주세요</p>
                 </div>
 
-                <div th:if="${param.error != null and param.error[0] == 'email_not_verified'}" class="alert"
-                    style="border-radius:0; font-size:0.85rem; background:#fff8e1; border:1px solid #ffe082; color:#795548; margin-bottom:1rem;">
+                <div th:if="${param.error != null and param.error[0] == 'email_not_verified'}" class="alert alert-email-unverified">
                     <i class="bi bi-envelope-exclamation me-2"></i>
                     <strong th:text="#{login.error.email.unverified}">이메일 인증이 필요합니다.</strong><br>
                     <span th:with="hereText=#{login.error.email.unverified.here}, link='<a href=\'/register/pending\' style=\'color:#795548; font-weight:600;\'>' + ${hereText} + '</a>'"
@@ -278,17 +39,15 @@
                         가입 시 발송된 인증 링크를 클릭해주세요. 링크가 만료된 경우 여기에서 재발송 받을 수 있습니다.
                     </span>
                 </div>
-                <div th:if="${param.error != null and param.error[0] == 'true'}" class="alert alert-danger"
-                    style="border-radius:0; font-size:0.85rem;">
+                <div th:if="${param.error != null and param.error[0] == 'true'}" class="alert alert-danger alert-login-danger">
                     <span th:text="#{login.error.msg}">이메일 또는 비밀번호가 잘못되었습니다.</span>
                 </div>
                 <!-- fallback: 파라미터 없이 error=true 로 오는 경우 -->
                 <div th:if="${param.error != null and !(param.error[0] == 'email_not_verified') and !(param.error[0] == 'true')}"
-                    class="alert alert-danger" style="border-radius:0; font-size:0.85rem;">
+                    class="alert alert-danger alert-login-danger">
                     <span th:text="#{login.error.msg}">이메일 또는 비밀번호가 잘못되었습니다.</span>
                 </div>
-                <div th:if="${param.logout}" class="alert alert-success"
-                    style="border-radius:0; font-size:0.85rem; background-color:#f8fff8; color:#1a5d1a; border-color:#d0ecd0;">
+                <div th:if="${param.logout}" class="alert alert-logout-success">
                     <span th:text="#{login.logout.msg}">안전하게 로그아웃 되었습니다.</span>
                 </div>
 
@@ -309,8 +68,7 @@
                     </div>
 
                     <div class="mb-5 d-flex align-items-center gap-2">
-                        <input type="checkbox" id="rememberMe" name="remember-me"
-                            style="accent-color: var(--text-primary);">
+                        <input type="checkbox" id="rememberMe" name="remember-me">
                         <label for="rememberMe" style="font-size:0.85rem; color:var(--text-secondary);"
                             th:text="#{login.remember}">상태 유지</label>
                     </div>

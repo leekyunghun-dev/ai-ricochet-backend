@@ -20,7 +20,7 @@
     <!-- Confirm Modal -->
     <div class="confirm-overlay" id="confirmOverlay">
         <div class="confirm-box">
-            <div class="stamp" style="margin: 0 auto 1rem;">確</div>
+            <div class="stamp mb-3 mx-auto">確</div>
             <h3 class="confirm-title kr-serif" th:text="#{register.confirm.title}">입력 내용 확인</h3>
             <p class="confirm-desc" th:utext="#{register.confirm.desc_html}">아래 내용으로 회원가입하시겠습니까?<br>가입 후 이메일로 인증 링크가
                 발송됩니다.</p>
@@ -80,9 +80,8 @@
             <form th:action="@{/register}" th:object="${memberRegisterRequest}" method="post" id="registerForm"
                 novalidate>
 
-                <!-- 서버 검증 오류 메시지 (form 내부로 이동됨) -->
-                <div th:if="${#fields.hasErrors('*')}" class="alert"
-                    style="background:#fff5f5; border:1px solid #ffcccc; border-radius:0; font-size:0.85rem; margin-bottom:1.5rem;"
+                <!-- 서버 검증 오류 메시지 -->
+                <div th:if="${#fields.hasErrors('*')}" class="alert-custom-error"
                     th:text="#{validation.check.again}">
                     입력하신 정보를 다시 확인해주세요.
                 </div>
@@ -91,7 +90,7 @@
                 <div class="field-group">
                     <label class="field-label" for="name">
                         <span th:text="#{register.name}">이름</span>
-                        <span class="text-danger" style="margin-left:2px; font-weight:bold;">*</span>
+                        <span class="required-star">*</span>
                     </label>
                     <div class="input-wrap">
                         <i class="bi bi-person input-icon"></i>
@@ -108,7 +107,7 @@
                 <div class="field-group">
                     <label class="field-label" for="email">
                         <span th:text="#{register.email}">이메일</span>
-                        <span class="text-danger" style="margin-left:2px; font-weight:bold;">*</span>
+                        <span class="required-star">*</span>
                     </label>
                     <div class="d-flex align-items-end">
                         <div class="input-wrap flex-grow-1">
@@ -130,7 +129,7 @@
                     <div class="field-group">
                         <label class="field-label" for="password">
                             <span th:text="#{register.password}">비밀번호</span>
-                            <span class="text-danger" style="margin-left:2px; font-weight:bold;">*</span>
+                            <span class="required-star">*</span>
                         </label>
                         <div class="input-wrap">
                             <i class="bi bi-lock input-icon"></i>
@@ -140,7 +139,7 @@
                             <span class="validate-icon" id="vi-pw"></span>
                         </div>
                         <!-- 비밀번호 강도 표시 -->
-                        <div class="pw-strength-wrap" id="pwStrengthWrap" style="display:none;">
+                        <div class="pw-strength-wrap d-none-important" id="pwStrengthWrap">
                             <div class="pw-strength-bar">
                                 <div class="pw-strength-fill" id="pwStrengthFill"></div>
                             </div>
@@ -152,7 +151,7 @@
                     <div class="field-group">
                         <label class="field-label" for="passwordConfirm">
                             <span th:text="#{register.password.confirm}">비밀번호 확인</span>
-                            <span class="text-danger" style="margin-left:2px; font-weight:bold;">*</span>
+                            <span class="required-star">*</span>
                         </label>
                         <div class="input-wrap">
                             <i class="bi bi-lock-fill input-icon"></i>
@@ -179,9 +178,9 @@
                                     th:text="|${c.code} (${c.dialCode})|"></option>
                                 <option value="custom" th:text="#{register.nationality.other}">기타</option>
                             </select>
-                            <!-- 기타 국가코드 입력 (숨김) -->
-                            <input type="text" class="form-control" id="customCountryCode"
-                                style="display:none; width:80px; padding-left:0.5rem !important;" maxlength="10"
+                            <!-- 기타 국가코드 입력 -->
+                            <input type="text" class="form-control d-none-important flex-grow-0" id="customCountryCode"
+                                style="width:80px;" maxlength="10"
                                 th:placeholder="#{register.placeholder.custom.dialcode}">
 
                             <input type="hidden" th:field="*{countryCode}" id="finalCountryCode">
@@ -197,7 +196,7 @@
                     <div class="field-group">
                         <label class="field-label" for="nationality">
                             <span th:text="#{register.nationality}">국적</span>
-                            <span class="text-danger" style="margin-left:2px; font-weight:bold;">*</span>
+                            <span class="required-star">*</span>
                         </label>
                         <div class="input-wrap">
                             <i class="bi bi-globe input-icon"></i>
@@ -207,8 +206,8 @@
                                 <option th:each="c : ${countries}" th:value="${c.code}" th:text="#{${c.nameKey}}">
                                 </option>
                             </select>
-                            <!-- 기타 국적 입력 (숨김) -->
-                            <input type="text" class="form-control mt-2" id="customNationality" style="display:none;"
+                            <!-- 기타 국적 입력 -->
+                            <input type="text" class="form-control mt-2 d-none-important" id="customNationality"
                                 maxlength="50" th:placeholder="#{register.placeholder.custom.nationality}">
 
                             <input type="hidden" th:field="*{nationality}" id="finalNationality">
@@ -220,7 +219,7 @@
                 <div class="field-group">
                     <label class="field-label" for="favoriteArtist">
                         <span th:text="#{register.artist}">좋아하는 K-pop 가수</span>
-                        <span class="text-danger" style="margin-left:2px; font-weight:bold;">*</span>
+                        <span class="required-star">*</span>
                     </label>
                     <div class="input-wrap">
                         <i class="bi bi-music-note-beamed input-icon"></i>
@@ -236,8 +235,8 @@
                             <option value="TWICE">TWICE</option>
                             <option value="OTHER" th:text="#{register.nationality.other}">기타</option>
                         </select>
-                        <!-- 기타 가수 입력 (숨김) -->
-                        <input type="text" class="form-control mt-2" id="customArtist" style="display:none;"
+                        <!-- 기타 가수 입력 -->
+                        <input type="text" class="form-control mt-2 d-none-important" id="customArtist"
                             maxlength="100" th:placeholder="#{register.artist.placeholder}">
 
                         <input type="hidden" th:field="*{favoriteArtist}" id="finalArtist">
@@ -321,14 +320,13 @@
     <!-- Terms Modals -->
     <div class="modal fade" id="tosModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content" style="height: 80vh;">
+            <div class="modal-content modal-content-lg">
                 <div class="modal-header">
                     <h5 class="modal-title" th:text="#{register.terms.title}">이용약관 상세</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body p-0">
-                    <iframe th:src="@{/terms(lang=${#locale.language})}"
-                        style="width:100%; height:100%; border:none;"></iframe>
+                    <iframe th:src="@{/terms(lang=${#locale.language})}" class="iframe-full"></iframe>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn-modal-close" data-bs-dismiss="modal"
@@ -340,14 +338,13 @@
 
     <div class="modal fade" id="termsModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content" style="height: 80vh;">
+            <div class="modal-content modal-content-lg">
                 <div class="modal-header">
                     <h5 class="modal-title" th:text="#{register.modal.terms.title}">약관 상세</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body p-0">
-                    <iframe th:src="@{/privacy(lang=${#locale.language})}"
-                        style="width:100%; height:100%; border:none;"></iframe>
+                    <iframe th:src="@{/privacy(lang=${#locale.language})}" class="iframe-full"></iframe>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn-modal-close" data-bs-dismiss="modal"
@@ -359,14 +356,13 @@
 
     <div class="modal fade" id="marketingModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content" style="height: 80vh;">
+            <div class="modal-content modal-content-lg">
                 <div class="modal-header">
                     <h5 class="modal-title" th:text="#{register.modal.marketing.title}">마케팅 정보 상세</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body p-0">
-                    <iframe th:src="@{/marketing-policy(lang=${#locale.language})}"
-                        style="width:100%; height:100%; border:none;"></iframe>
+                    <iframe th:src="@{/marketing-policy(lang=${#locale.language})}" class="iframe-full"></iframe>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn-modal-close" data-bs-dismiss="modal"

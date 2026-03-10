@@ -101,6 +101,17 @@
         $(document).ready(function () {
             setTimeout(() => { $('.fade-up').addClass('visible'); }, 100);
 
+            /* ── Navbar scroll 고정 (로그인 페이지는 항상 solid) ── */
+            (function () {
+                var nav = document.querySelector('.navbar-main');
+                if (!nav) return;
+                function applyScroll() {
+                    nav.classList.add('scrolled');
+                }
+                applyScroll();
+                window.addEventListener('scroll', applyScroll, { passive: true });
+            })();
+
             /* ── Hamburger Toggle ── navbarScript fragment에서 처리됨 */
         });
     </script>

@@ -1,0 +1,111 @@
+:root {
+    --primary-pink: #FF1493;
+    --bg-soft: #FCF9F9;
+    --text-main: #2D2D2D;
+    --text-sub: #555555;
+    --border-light: #EFEFEF;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background-color: var(--bg-soft);
+    color: var(--text-main);
+    line-height: 1.8;
+    padding: 3rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+header {
+    margin-bottom: 3rem;
+    border-bottom: 1px solid var(--border-light);
+    padding-bottom: 1.5rem;
+}
+
+h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+h1::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 24px;
+    background-color: var(--primary-pink);
+    border-radius: 2px;
+}
+
+.policy-container {
+    background: #FFFFFF;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+.section-content {
+    font-size: 0.95rem;
+    color: var(--text-main);
+    margin-bottom: 2.5rem;
+    text-align: left;
+}
+
+.contact-section {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px dashed var(--border-light);
+}
+
+h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--primary-pink);
+}
+
+.contact-info {
+    list-style: none;
+    background: var(--bg-soft);
+    padding: 1.25rem;
+    border-radius: 8px;
+}
+
+.contact-info li {
+    font-size: 0.9rem;
+    color: var(--text-sub);
+    display: flex;
+    margin-bottom: 0.5rem;
+}
+
+.contact-info li strong {
+    width: 120px;
+    color: var(--text-main);
+}
+
+/* marketing-policy specific */
+.notice-card {
+    background: rgba(255, 20, 147, 0.05);
+    border-left: 4px solid var(--primary-pink);
+    padding: 1.5rem;
+    border-radius: 4px 12px 12px 4px;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    margin-bottom: 2rem;
+}
+
+@media (max-width: 600px) {
+    body { padding: 1.5rem 1rem; }
+    .policy-container { padding: 1.5rem; }
+    h1 { font-size: 1.4rem; }
+}

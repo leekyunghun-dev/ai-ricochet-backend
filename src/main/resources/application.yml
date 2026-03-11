@@ -74,7 +74,7 @@ spring.mail:
     host: smtp.resend.com
     port: 465
     username: "resend"
-    password: "re_ehQMP1bH_BW1W6LUXYF7ikT9Jn7DrfAYo"
+    password: "re_QLq3ZxEP_LyAt7CNPfYwEJcMbCwFjcd2X"
     properties:
       mail.smtp.auth: true
       mail.smtp.ssl.enable: true

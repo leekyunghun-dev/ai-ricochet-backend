@@ -153,7 +153,7 @@ public class EmailService {
         try {
             MimeMessage message = mailSender.createMimeMessage();
             MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
-            helper.setFrom(new InternetAddress("info@cakecafe.space", "cakecafe", "UTF-8"));
+            helper.setFrom(new InternetAddress("no-reply@cakecafe.space", "cakecafe", "UTF-8"));
             helper.setTo(toEmail);
 
             // 다국어 메시지 키를 통해 제목 설정

@@ -42,21 +42,18 @@
         $(document).ready(function () {
             setTimeout(() => { $('.fade-up').addClass('visible'); }, 100);
 
-            /* ── Hamburger Toggle (jQuery) ── */
-            const $navToggle = $('#navToggle');
-            const $navList = $('#navList');
-            if ($navToggle.length && $navList.length) {
-                $navToggle.on('click', function () {
-                    $navList.toggleClass('open');
-                    $(this).html($navList.hasClass('open') ? '<i class="bi bi-x-lg"></i>' : '<i class="bi bi-list"></i>');
-                });
+            /* ── Navbar scroll 고정 (결제 페이지는 항상 solid) ── */
+            (function () {
+                var nav = document.querySelector('.navbar-main');
+                if (!nav) return;
+                function applyScroll() {
+                    nav.classList.add('scrolled');
+                }
+                applyScroll();
+                window.addEventListener('scroll', applyScroll, { passive: true });
+            })();
 
-                // Close menu when a link inside is clicked (except dropdown toggles)
-                $navList.find('a:not(.dropdown-toggle)').on('click', function () {
-                    $navList.removeClass('open');
-                    $navToggle.html('<i class="bi bi-list"></i>');
-                });
-            }
+            /* ── Hamburger Toggle ── navbarScript fragment에서 처리됨 */
         });
 
         // 토스페이먼츠 객체 초기화 (ClientKey)

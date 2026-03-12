@@ -49,7 +49,7 @@ fi
 
 # nohup으로 백그라운드 실행 (로그는 Logback 설정에 따라 파일로 기록됨)
 echo "Starting application... logs will be handled by Logback."
-nohup java -jar "$JAR_PATH" > /dev/null 2>&1 &
+nohup java -Xms256m -Xmx1g -jar "$JAR_PATH" > /dev/null 2>&1 &
 
 echo "Deployment Successful!"
 echo "Check Application logs: tail -f $LOG_DIR/application.log"

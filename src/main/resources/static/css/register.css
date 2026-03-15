@@ -1,4 +1,4 @@
-﻿/* ─── Register 페이지 전용 Navbar 고정 스타일 ─── */
+/* ─── Register 페이지 전용 Navbar 고정 스타일 ─── */
 /* 회원가입 페이지는 항상 navbar 배경이 보여야 함 */
 .navbar-main {
     background: rgba(255, 240, 245, 0.96) !important;
@@ -232,6 +232,27 @@ body {
     color: #8AACB8;
     font-size: 1.1rem;
     pointer-events: none;
+    z-index: 5;
+}
+
+/* ─── Password Toggle ─── */
+.password-toggle {
+    position: absolute;
+    right: 32px; /* Before the validate icon if it exists */
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8B5A2B;
+    font-size: 1rem;
+    cursor: pointer;
+    z-index: 6;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+    padding: 0.25rem;
+}
+
+.password-toggle:hover {
+    opacity: 1;
+    color: #FF1493;
 }
 
 /* form-control/select override for light bg */
@@ -305,6 +326,7 @@ select.form-control {
     opacity: 0;
     transition: 0.2s;
     pointer-events: none;
+    z-index: 5;
 }
 
 .validate-icon.show {
@@ -336,6 +358,13 @@ select.form-control {
 }
 
 .field-hint.info {
+    color: #8B5A2B;
+}
+
+.field-hint-inline {
+    padding-left: 2.2rem;
+    line-height: 1.5;
+    font-size: 0.8rem;
     color: #8B5A2B;
 }
 
@@ -703,4 +732,33 @@ html:lang(ja) .agreement-text {
 .register-container>* {
     position: relative;
     z-index: 1;
+}
+
+/* ─── Smooth Transition for Custom Inputs ─── */
+.custom-input-transition {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: top;
+}
+
+.custom-input-transition.d-none {
+    display: none !important;
+}
+
+.custom-input-transition:not(.d-none) {
+    animation: slideDownFade 0.3s forwards;
+}
+
+@keyframes slideDownFade {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#customCountryCode {
+    width: 80px;
 }

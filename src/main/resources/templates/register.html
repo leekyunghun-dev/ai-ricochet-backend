@@ -96,7 +96,7 @@
                         <i class="bi bi-person input-icon"></i>
                         <input type="text" class="form-control" id="name" th:field="*{name}"
                             th:placeholder="#{register.name.placeholder}" required maxlength="100"
-                            th:classappend="${#fields.hasErrors('name')} ? 'is-invalid' : ''">
+                            th:classappend="${#fields.hasErrors('name')} ? 'is-invalid' : ''" autofocus>
                         <span class="validate-icon" id="vi-name"></span>
                     </div>
                     <div class="field-hint err" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
@@ -136,6 +136,7 @@
                             <input type="password" class="form-control" id="password" th:field="*{password}"
                                 th:placeholder="#{register.password.placeholder}" required maxlength="100"
                                 th:classappend="${#fields.hasErrors('password')} ? 'is-invalid' : ''">
+                            <i class="bi bi-eye password-toggle" id="togglePassword"></i>
                             <span class="validate-icon" id="vi-pw"></span>
                         </div>
                         <!-- 비밀번호 강도 표시 -->
@@ -159,6 +160,7 @@
                                 th:field="*{passwordConfirm}" th:placeholder="#{register.password.confirm.placeholder}"
                                 required maxlength="100"
                                 th:classappend="${#fields.hasErrors('passwordConfirm')} ? 'is-invalid' : ''">
+                            <i class="bi bi-eye password-toggle" id="togglePasswordConfirm"></i>
                             <span class="validate-icon" id="vi-pwc"></span>
                         </div>
                         <div class="field-hint" id="hint-pwc">
@@ -179,8 +181,8 @@
                                 <option value="custom" th:text="#{register.nationality.other}">기타</option>
                             </select>
                             <!-- 기타 국가코드 입력 -->
-                            <input type="text" class="form-control d-none flex-grow-0" id="customCountryCode"
-                                style="width:80px;" maxlength="10"
+                            <input type="text" class="form-control d-none flex-grow-0 custom-input-transition" id="customCountryCode"
+                                maxlength="10"
                                 th:placeholder="#{register.placeholder.custom.dialcode}">
 
                             <input type="hidden" th:field="*{countryCode}" id="finalCountryCode">
@@ -206,7 +208,7 @@
                                 </option>
                             </select>
                             <!-- 기타 국적 입력 -->
-                            <input type="text" class="form-control mt-2 d-none" id="customNationality"
+                            <input type="text" class="form-control mt-2 d-none custom-input-transition" id="customNationality"
                                 maxlength="50" th:placeholder="#{register.placeholder.custom.nationality}">
 
                             <input type="hidden" th:field="*{nationality}" id="finalNationality">
@@ -235,7 +237,7 @@
                             <option value="OTHER" th:text="#{register.nationality.other}">기타</option>
                         </select>
                         <!-- 기타 가수 입력 -->
-                        <input type="text" class="form-control mt-2 d-none" id="customArtist"
+                        <input type="text" class="form-control mt-2 d-none custom-input-transition" id="customArtist"
                             maxlength="100" th:placeholder="#{register.artist.placeholder}">
 
                         <input type="hidden" th:field="*{favoriteArtist}" id="finalArtist">
@@ -276,8 +278,7 @@
                         <button type="button" class="btn-terms-view" data-bs-toggle="modal" data-bs-target="#termsModal"
                             th:text="#{register.terms.view}">보기</button>
                     </div>
-                    <div class="field-hint info mt-1"
-                        style="padding-left: 2.2rem; line-height: 1.5; font-size: 0.8rem; color: var(--text-hint);"
+                    <div class="field-hint info mt-1 field-hint-inline"
                         th:text="#{register.terms.agree.info}">
                         개인정보 수집 및 이용 안내 문구
                     </div>
@@ -295,8 +296,7 @@
                         <button type="button" class="btn-terms-view" data-bs-toggle="modal"
                             data-bs-target="#marketingModal" th:text="#{register.terms.view}">보기</button>
                     </div>
-                    <div class="field-hint info mt-1"
-                        style="padding-left: 2.2rem; line-height: 1.5; font-size: 0.8rem; color: var(--text-hint);"
+                    <div class="field-hint info mt-1 field-hint-inline"
                         th:text="#{register.marketing.agree.info}">
                         마케팅 상세 안내 문구
                     </div>
@@ -438,6 +438,19 @@
             const $naSelect = $('#nationalitySelect'), $naCustom = $('#customNationality'), $naFinal = $('#finalNationality');
             const $arSelect = $('#artistSelect'), $arCustom = $('#customArtist'), $arFinal = $('#finalArtist');
 
+            /* ── Generic "Other" Selection Handler ── */
+            function toggleOtherField($select, $custom, $final, otherValue = 'OTHER') {
+                const val = $select.val();
+                if (val === otherValue) {
+                    $custom.removeClass('d-none').show();
+                    $final.val($custom.val());
+                } else {
+                    $custom.addClass('d-none').hide();
+                    $final.val(val);
+                }
+            }
+
+            // [Refactored] updateCountryCode is slightly special because of phoneVal check
             function updateCountryCode() {
                 const val = $ccSelect.val();
                 const phoneVal = $.trim($('#phone').val());
@@ -451,25 +464,11 @@
             }
 
             function updateNationality() {
-                const val = $naSelect.val();
-                if (val === 'OTHER') {
-                    $naCustom.removeClass('d-none').show().prop('required', true);
-                    $naFinal.val($naCustom.val());
-                } else {
-                    $naCustom.addClass('d-none').hide().prop('required', false);
-                    $naFinal.val(val);
-                }
+                toggleOtherField($naSelect, $naCustom, $naFinal, 'OTHER');
             }
 
             function updateArtist() {
-                const val = $arSelect.val();
-                if (val === 'OTHER') {
-                    $arCustom.removeClass('d-none').show().prop('required', true);
-                    $arFinal.val($arCustom.val());
-                } else {
-                    $arCustom.addClass('d-none').hide().prop('required', false);
-                    $arFinal.val(val);
-                }
+                toggleOtherField($arSelect, $arCustom, $arFinal, 'OTHER');
             }
 
             $ccSelect.on('change', updateCountryCode);
@@ -573,13 +572,16 @@
 
             $('#email').on('input', function () {
                 emailChecked = false;
-                $('#checkEmailBtn').prop('disabled', false).text(msg.btnCheck);
                 const val = $.trim($(this).val());
+                const isValidFormat = emailReg.test(val);
+                
+                $('#checkEmailBtn').prop('disabled', !isValidFormat).text(msg.btnCheck);
+                
                 if (val.length === 0) {
                     $('#emailCheckResult').html('');
                     return;
                 }
-                if (!emailReg.test(val)) {
+                if (!isValidFormat) {
                     setHint('emailCheckResult', msg.emailInvalid, 'err');
                 } else {
                     setHint('emailCheckResult', msg.emailPrompt, 'info');
@@ -666,8 +668,29 @@
 
             $('#passwordConfirm').on('input', checkPwMatch);
 
-            /* ── 제출 트리거 (상단부터 순차 검증) ── */
+            /* ── Password Visibility Toggle ── */
+            function setupPwToggle(toggleId, inputId) {
+                $('#' + toggleId).on('click', function() {
+                    const $input = $('#' + inputId);
+                    const type = $input.attr('type') === 'password' ? 'text' : 'password';
+                    $input.attr('type', type);
+                    $(this).toggleClass('bi-eye bi-eye-slash');
+                });
+            }
+            setupPwToggle('togglePassword', 'password');
+            setupPwToggle('togglePasswordConfirm', 'passwordConfirm');
+
             const $form = $('#registerForm');
+
+            /* ── Enter Key Submission ── */
+            $form.find('input').on('keypress', function(e) {
+                if (e.which === 13) {
+                    e.preventDefault();
+                    $('#submitTrigger').click();
+                }
+            });
+
+            /* ── 제출 트리거 (상단부터 순차 검증) ── */
 
             $('#submitTrigger').on('click', function () {
                 // 1. 이름

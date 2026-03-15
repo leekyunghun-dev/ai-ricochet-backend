@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
@@ -179,7 +179,7 @@
                                 <option value="custom" th:text="#{register.nationality.other}">기타</option>
                             </select>
                             <!-- 기타 국가코드 입력 -->
-                            <input type="text" class="form-control d-none-important flex-grow-0" id="customCountryCode"
+                            <input type="text" class="form-control d-none flex-grow-0" id="customCountryCode"
                                 style="width:80px;" maxlength="10"
                                 th:placeholder="#{register.placeholder.custom.dialcode}">
 
@@ -188,8 +188,7 @@
                             <div class="input-wrap flex-grow-1">
                                 <i class="bi bi-telephone input-icon"></i>
                                 <input type="tel" class="form-control" id="phone" th:field="*{phone}"
-                                    th:placeholder="#{register.phone.placeholder}" inputmode="numeric" pattern="[0-9]*"
-                                    maxlength="20" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                                    th:placeholder="#{register.phone.placeholder}" maxlength="20">
                             </div>
                         </div>
                     </div>
@@ -207,7 +206,7 @@
                                 </option>
                             </select>
                             <!-- 기타 국적 입력 -->
-                            <input type="text" class="form-control mt-2 d-none-important" id="customNationality"
+                            <input type="text" class="form-control mt-2 d-none" id="customNationality"
                                 maxlength="50" th:placeholder="#{register.placeholder.custom.nationality}">
 
                             <input type="hidden" th:field="*{nationality}" id="finalNationality">
@@ -236,7 +235,7 @@
                             <option value="OTHER" th:text="#{register.nationality.other}">기타</option>
                         </select>
                         <!-- 기타 가수 입력 -->
-                        <input type="text" class="form-control mt-2 d-none-important" id="customArtist"
+                        <input type="text" class="form-control mt-2 d-none" id="customArtist"
                             maxlength="100" th:placeholder="#{register.artist.placeholder}">
 
                         <input type="hidden" th:field="*{favoriteArtist}" id="finalArtist">
@@ -443,10 +442,10 @@
                 const val = $ccSelect.val();
                 const phoneVal = $.trim($('#phone').val());
                 if (val === 'custom') {
-                    $ccCustom.show().prop('required', true);
+                    $ccCustom.removeClass('d-none').show().prop('required', true);
                     $ccFinal.val(phoneVal ? $ccCustom.val() : '');
                 } else {
-                    $ccCustom.hide().prop('required', false);
+                    $ccCustom.addClass('d-none').hide().prop('required', false);
                     $ccFinal.val(phoneVal ? val : '');
                 }
             }
@@ -454,10 +453,10 @@
             function updateNationality() {
                 const val = $naSelect.val();
                 if (val === 'OTHER') {
-                    $naCustom.show().prop('required', true);
+                    $naCustom.removeClass('d-none').show().prop('required', true);
                     $naFinal.val($naCustom.val());
                 } else {
-                    $naCustom.hide().prop('required', false);
+                    $naCustom.addClass('d-none').hide().prop('required', false);
                     $naFinal.val(val);
                 }
             }
@@ -465,21 +464,27 @@
             function updateArtist() {
                 const val = $arSelect.val();
                 if (val === 'OTHER') {
-                    $arCustom.show().prop('required', true);
+                    $arCustom.removeClass('d-none').show().prop('required', true);
                     $arFinal.val($arCustom.val());
                 } else {
-                    $arCustom.hide().prop('required', false);
+                    $arCustom.addClass('d-none').hide().prop('required', false);
                     $arFinal.val(val);
                 }
             }
 
             $ccSelect.on('change', updateCountryCode);
-            $ccCustom.on('input', updateCountryCode);
+            $ccCustom.on('input', function() {
+                $ccFinal.val($(this).val());
+            });
             $('#phone').on('input', updateCountryCode);
             $naSelect.on('change', updateNationality);
-            $naCustom.on('input', updateNationality);
+            $naCustom.on('input', function() {
+                $naFinal.val($(this).val());
+            });
             $arSelect.on('change', updateArtist);
-            $arCustom.on('input', updateArtist);
+            $arCustom.on('input', function() {
+                $arFinal.val($(this).val());
+            });
 
             // [초기화 로직 보완] 서버에서 넘어온 값이 리스트에 없는 경우 '기타'로 처리
             function initSelections() {

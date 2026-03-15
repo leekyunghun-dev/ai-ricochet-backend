@@ -54,7 +54,21 @@ public class MemberService {
         member.setName(request.getName());
         member.setEmail(request.getEmail());
         member.setPassword(passwordEncoder.encode(request.getPassword()));
-        member.setPhone(request.getPhone());
+        
+        // 전화번호 + 국가코드 결합
+        String countryCode = request.getCountryCode() != null ? request.getCountryCode().trim() : "";
+        String phoneNumber = request.getPhone() != null ? request.getPhone().trim() : "";
+        if (!countryCode.isEmpty()) {
+            // 국가코드가 있으면 결합 (중복 + 방지)
+            if (phoneNumber.startsWith("+")) {
+                member.setPhone(phoneNumber);
+            } else {
+                member.setPhone(countryCode + phoneNumber);
+            }
+        } else {
+            member.setPhone(phoneNumber);
+        }
+
         member.setNationality(request.getNationality());
         member.setFavoriteArtist(request.getFavoriteArtist());
         member.setAgreedTos(request.getAgreedTos() != null ? request.getAgreedTos() : false);

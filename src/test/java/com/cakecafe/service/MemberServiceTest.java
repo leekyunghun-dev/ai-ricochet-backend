@@ -78,4 +78,27 @@ class MemberServiceTest {
             "+821012345678".equals(member.getPhone())
         ));
     }
+
+    @Test
+    @DisplayName("전화번호가 비어있는 경우 null로 저장되는지 테스트")
+    void registerOptionalPhoneTest() {
+        // given
+        MemberRegisterRequest request = new MemberRegisterRequest();
+        request.setName("Test User");
+        request.setEmail("test3@example.com");
+        request.setPassword("password123");
+        request.setCountryCode("+82");
+        request.setPhone(""); // 빈 값
+
+        when(memberRepository.existsByEmail(anyString())).thenReturn(false);
+        when(passwordEncoder.encode(anyString())).thenReturn("encodedPassword");
+
+        // when
+        memberService.register(request);
+
+        // then
+        verify(memberRepository).insertMember(argThat(member -> 
+            member.getPhone() == null
+        ));
+    }
 }

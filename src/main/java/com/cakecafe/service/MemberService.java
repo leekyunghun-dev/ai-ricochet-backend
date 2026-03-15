@@ -55,18 +55,18 @@ public class MemberService {
         member.setEmail(request.getEmail());
         member.setPassword(passwordEncoder.encode(request.getPassword()));
         
-        // 전화번호 + 국가코드 결합
+        // 전화번호 + 국가코드 결합 (전화번호가 있을 때만 결합)
         String countryCode = request.getCountryCode() != null ? request.getCountryCode().trim() : "";
         String phoneNumber = request.getPhone() != null ? request.getPhone().trim() : "";
-        if (!countryCode.isEmpty()) {
-            // 국가코드가 있으면 결합 (중복 + 방지)
-            if (phoneNumber.startsWith("+")) {
+        
+        if (!phoneNumber.isEmpty()) {
+            if (phoneNumber.startsWith("+") || countryCode.isEmpty()) {
                 member.setPhone(phoneNumber);
             } else {
                 member.setPhone(countryCode + phoneNumber);
             }
         } else {
-            member.setPhone(phoneNumber);
+            member.setPhone(null); // 또는 "" (DB 설정에 따라)
         }
 
         member.setNationality(request.getNationality());

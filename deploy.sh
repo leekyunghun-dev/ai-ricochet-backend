@@ -1,45 +1,53 @@
 #!/bin/bash
 
 # ============================================================
-# CakeCafe Spring Boot Deployment Script
+# CakeCafe Spring Boot Optimized Deployment Script
 # ============================================================
 
 APP_NAME="cakecafe"
 JAR_NAME="cakecafe-0.0.1-SNAPSHOT.jar"
 LOG_DIR="./logs"
-APP_DIR="/root/app" # 운영 환경에 맞춰 수정 가능
+HEALTH_CHECK_URL="http://localhost:8089/register" # 포트를 프로젝트 설정에 맞춰 수정
 
-echo ">>> [1/4] Checking Log Directory..."
+echo "[$(date +'%Y-%m-%d %H:%M:%S')] >>> [1/5] Checking environment..."
 mkdir -p "$LOG_DIR" 2>/dev/null
+chmod +x ./gradlew
+
+echo "[$(date +'%Y-%m-%d %H:%M:%S')] >>> [2/5] Building Application (Before stopping current one)..."
+./gradlew clean build -x test
+
 if [ $? -ne 0 ]; then
-    echo "Warning: Could not create $LOG_DIR. Permission denied?"
-    echo "Please ensure the current user has permission to this path or run with sudo."
-else
-    echo "Log directory ready: $LOG_DIR"
-    chmod 755 "$LOG_DIR" 2>/dev/null
+    echo "Build Failed! Current application is still running. Aborting deployment."
+    exit 1
 fi
 
-echo ">>> [2/4] Stopping existing process..."
+echo "[$(date +'%Y-%m-%d %H:%M:%S')] >>> [3/5] Gracefully stopping existing process..."
 CURRENT_PID=$(ps -ef | grep "$JAR_NAME" | grep -v grep | awk '{print $2}')
 
 if [ -z "$CURRENT_PID" ]; then
     echo "No running process found."
 else
-    echo "Killing process $CURRENT_PID..."
-    kill -9 "$CURRENT_PID"
-    sleep 2
+    echo "Sending SIGTERM to process $CURRENT_PID..."
+    kill -15 "$CURRENT_PID"
+    
+    # 종료될 때까지 최대 10초 대기
+    for i in {1..10}; do
+        if ! ps -p "$CURRENT_PID" > /dev/null; then
+            echo "Process stopped gracefully."
+            break
+        fi
+        echo "Waiting for process to exit... ($i/10)"
+        sleep 1
+    done
+
+    # 여전히 살아있으면 강제 종료
+    if ps -p "$CURRENT_PID" > /dev/null; then
+        echo "Process still running. Force killing (SIGKILL)..."
+        kill -9 "$CURRENT_PID"
+    fi
 fi
 
-echo ">>> [3/4] Building Application..."
-chmod +x ./gradlew
-./gradlew clean build -x test
-
-if [ $? -ne 0 ]; then
-    echo "Build Failed! Please check the errors."
-    exit 1
-fi
-
-echo ">>> [4/4] Starting Application..."
+echo "[$(date +'%Y-%m-%d %H:%M:%S')] >>> [4/5] Starting New Application version..."
 JAR_PATH="./build/libs/$JAR_NAME"
 
 if [ ! -f "$JAR_PATH" ]; then
@@ -47,9 +55,22 @@ if [ ! -f "$JAR_PATH" ]; then
     exit 1
 fi
 
-# nohup으로 백그라운드 실행 (로그는 Logback 설정에 따라 파일로 기록됨)
-echo "Starting application... logs will be handled by Logback."
 nohup java -Xms256m -Xmx1g -jar "$JAR_PATH" > /dev/null 2>&1 &
+echo "Application startup initiated."
 
-echo "Deployment Successful!"
-echo "Check Application logs: tail -f $LOG_DIR/application.log"
+echo "[$(date +'%Y-%m-%d %H:%M:%S')] >>> [5/5] Health Checking..."
+# 최대 30초 동안 앱이 떴는지 확인
+for i in {1..30}; do
+    STATUS_CODE=$(curl -s -o /dev/null -w "%{http_code}" "$HEALTH_CHECK_URL")
+    if [ "$STATUS_CODE" -eq 200 ] || [ "$STATUS_CODE" -eq 302 ]; then
+        echo "Health Check Success! (HTTP $STATUS_CODE)"
+        echo "Deployment Successful at $(date +'%Y-%m-%d %H:%M:%S')"
+        exit 0
+    fi
+    echo "Waiting for application startup... ($i/30)"
+    sleep 2
+done
+
+echo "Deployment Warning: Application started but Health Check failed (Timeout)."
+echo "Please check the logs: tail -f $LOG_DIR/application.log"
+exit 1

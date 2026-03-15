@@ -65,6 +65,7 @@ for i in {1..30}; do
     if [ "$STATUS_CODE" -eq 200 ] || [ "$STATUS_CODE" -eq 302 ]; then
         echo "Health Check Success! (HTTP $STATUS_CODE)"
         echo "Deployment Successful at $(date +'%Y-%m-%d %H:%M:%S')"
+        echo "Please check the logs: tail -f $LOG_DIR/application.log"
         exit 0
     fi
     echo "Waiting for application startup... ($i/30)"

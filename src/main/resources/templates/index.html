@@ -155,10 +155,10 @@
     ═══════════════════════════════════════════ -->
     <section class="cta-band fade-up">
         <div class="container" style="position:relative; z-index:1;">
-            <p class="cta-band-title">“Experience. Connect. Belong.”</p>
-            <p class="cta-band-sub">지금 바로 여정을 시작하세요</p>
+            <p class="cta-band-title" th:text="#{index.cta.title}">“Experience. Connect. Belong.”</p>
+            <p class="cta-band-sub" th:text="#{index.cta.sub}">지금 바로 여정을 시작하세요</p>
             <a th:href="@{/register}" class="btn-pastel-primary" sec:authorize="!isAuthenticated()">
-                JOIN NOW — FREE <i class="bi bi-arrow-right-circle-fill"></i>
+                <span th:text="#{index.cta.btn}">JOIN NOW — FREE</span> <i class="bi bi-arrow-right-circle-fill"></i>
             </a>
         </div>
     </section>

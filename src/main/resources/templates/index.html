@@ -41,7 +41,7 @@
         <!-- Korean Watermark -->
         <div class="hero-bg-ko">서울</div>
 
-      
+
 
         <!-- Main Content -->
         <div class="hero-content">
@@ -141,8 +141,8 @@
                 <div class="glow-card glow-card-3">
                     <span class="card-num">03</span>
                     <i class="bi bi-stars card-icon"></i>
-                    <h3 class="card-title">Exclusive Access</h3>
-                    <p class="card-desc">
+                    <h3 class="card-title" th:text="#{index.feature3.title}">Exclusive Access</h3>
+                    <p class="card-desc" th:text="#{index.feature3.desc}">
                         한국의 가장 빛나는 순간들을 가장 가까이에서. 한정 패스로 특별한 경험을 누리세요.
                     </p>
                 </div>
@@ -191,16 +191,15 @@
             <div class="mt-5 pt-4 border-top border-light-subtle">
                 <div class="row text-center mb-3 footer-links-row">
                     <div class="col-6 footer-link-col">
-                        <a th:href="@{/terms}" class="footer-link"
-                            th:text="#{register.terms.title}">이용약관</a>
+                        <a th:href="@{/terms}" class="footer-link" th:text="#{register.terms.title}">이용약관</a>
                     </div>
                     <div class="col-6">
-                        <a th:href="@{/privacy}" class="footer-link"
-                            th:text="#{policy.privacy.title}">개인정보 처리방침</a>
+                        <a th:href="@{/privacy}" class="footer-link" th:text="#{policy.privacy.title}">개인정보 처리방침</a>
                     </div>
                 </div>
                 <div class="text-center">
-                    <div class="footer-copyright" th:text="#{footer.copyright}">© 2026 CakeCafe. All rights reserved.</div>
+                    <div class="footer-copyright" th:text="#{footer.copyright}">© 2026 CakeCafe. All rights reserved.
+                    </div>
                     <div class="footer-brand-location">SEOUL · KOREA</div>
                 </div>
             </div>

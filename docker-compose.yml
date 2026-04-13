@@ -1,0 +1,32 @@
+services:
+  db:
+    image: mariadb:10.6
+    container_name: cakecafe-db
+    restart: always
+    environment:
+      MARIADB_DATABASE: cakecafe
+      MARIADB_USER: cakecafe_user
+      MARIADB_PASSWORD: "Cakecafe0320!"
+      MARIADB_ROOT_PASSWORD: "root_password"
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./src/main/resources/schema.sql:/docker-entrypoint-initdb.d/1-schema.sql
+      - ./src/main/resources/data.sql:/docker-entrypoint-initdb.d/2-data.sql
+      - mariadb_data:/var/lib/mysql
+
+  app:
+    build: .
+    container_name: cakecafe-app
+    restart: on-failure
+    depends_on:
+      - db
+    ports:
+      - "8089:8089"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mariadb://db:3306/cakecafe?serverTimezone=UTC&useUnicode=true&characterEncoding=UTF-8
+      SPRING_DATASOURCE_USERNAME: cakecafe_user
+      SPRING_DATASOURCE_PASSWORD: "Cakecafe0320!"
+
+volumes:
+  mariadb_data:

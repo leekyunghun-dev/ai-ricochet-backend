@@ -10,57 +10,47 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/css/style.css(v=5)}">
-    <link rel="stylesheet" th:href="@{/css/index.css}">
+    <link rel="stylesheet" th:href="@{/css/index.css(v=2)}">
 </head>
 
 <body>
     <th:block th:replace="~{fragments/navbar :: navbar('home')}"></th:block>
 
     <!-- ═══════════════════════════════════════════
-         HERO — Seoul Night Live
+         HERO — Ricochet Atelier
     ═══════════════════════════════════════════ -->
     <section class="hero" id="hero">
 
         <!-- Canvas Particle Layer -->
         <canvas id="particleCanvas"></canvas>
 
-        <!-- Aurora Glow -->
+        <!-- Warm Glow -->
         <div class="aurora aurora-1"></div>
         <div class="aurora aurora-2"></div>
-        <div class="aurora aurora-3"></div>
-
-        <!-- Light Beams -->
-        <div class="beam-layer">
-            <div class="beam beam-1"></div>
-            <div class="beam beam-2"></div>
-            <div class="beam beam-3"></div>
-            <div class="beam beam-4"></div>
-            <div class="beam beam-5"></div>
-        </div>
 
         <!-- Korean Watermark -->
-        <div class="hero-bg-ko">서울</div>
+        <div class="hero-bg-ko">공방</div>
 
 
 
         <!-- Main Content -->
         <div class="hero-content">
-            <div class="hero-eyebrow fade-up"></div>
+            <div class="hero-eyebrow fade-up">RICOCHET ATELIER</div>
 
             <h1 class="hero-title fade-up delay-1">
-                Live what you<br>
-                <span class="hero-highlight">love—together</span>
+                Crafting Your<br>
+                <span class="hero-highlight">Own Story</span>
             </h1>
-            <span class="hero-title-ko fade-up delay-2">좋아하는 것을, 함께 해보다</span>
+            <span class="hero-title-ko fade-up delay-2">손끝으로 빚어내는 나만의 시간, 리코셰</span>
 
             <p class="hero-sub fade-up delay-2" th:text="#{hero.subtitle}">
-                Dive into the electric energy of Korea's capital city. From monumental public festivities
-                to hidden cultural gems — your most unforgettable journey starts here.
+                바쁜 일상에서 벗어나 정성 어린 손길로 따뜻한 온기를 채웁니다.
+                리코셰 공방에서 당신만의 특별한 작품을 만들어보세요.
             </p>
 
             <div class="hero-cta fade-up delay-3">
                 <a th:href="@{/register}" class="btn-pastel-primary">
-                    START YOUR JOURNEY <i class="bi bi-arrow-right"></i>
+                    JOIN CLASS <i class="bi bi-arrow-right"></i>
                 </a>
                 <a href="#about-section" class="btn-pastel-outline">
                     DISCOVER MORE <i class="bi bi-chevron-down"></i>
@@ -74,46 +64,42 @@
         <!-- Ticker -->
         <div class="hero-ticker">
             <div class="ticker-track">
-                <span class="ticker-item"><span class="ticker-dot"></span> Book Cafe</span>
-                <span class="ticker-item"><span class="ticker-dot"></span> Education</span>
-                <span class="ticker-item"><span class="ticker-dot"></span> Book</span>
-                <span class="ticker-item"><span class="ticker-dot"></span> Community</span>
-                <span class="ticker-item"><span class="ticker-dot"></span> Kpop</span>
-                <span class="ticker-item"><span class="ticker-dot"></span> K-Culture</span>
-                <span class="ticker-item"><span class="ticker-dot"></span> K-Style</span>
-                <span class="ticker-item"><span class="ticker-dot"></span> K-Dance</span>
-                <span class="ticker-item"><span class="ticker-dot"></span> K-Beauty</span>
+                <span class="ticker-item"><span class="ticker-dot"></span> Leather Craft</span>
+                <span class="ticker-item"><span class="ticker-dot"></span> Wood Work</span>
+                <span class="ticker-item"><span class="ticker-dot"></span> Ceramic Art</span>
+                <span class="ticker-item"><span class="ticker-dot"></span> Workshop</span>
+                <span class="ticker-item"><span class="ticker-dot"></span> Hand Made</span>
+                <span class="ticker-item"><span class="ticker-dot"></span> Ricochet Style</span>
+                <span class="ticker-item"><span class="ticker-dot"></span> Craftsmanship</span>
                 <!-- 반복 (무한 스크롤용) -->
-                <span class="ticker-item"><span class="ticker-dot"></span> Book Cafe</span>
-                <span class="ticker-item"><span class="ticker-dot"></span> Education</span>
-                <span class="ticker-item"><span class="ticker-dot"></span> Book</span>
-                <span class="ticker-item"><span class="ticker-dot"></span> Community</span>
-                <span class="ticker-item"><span class="ticker-dot"></span> Kpop</span>
-                <span class="ticker-item"><span class="ticker-dot"></span> K-Culture</span>
-                <span class="ticker-item"><span class="ticker-dot"></span> K-Style</span>
-                <span class="ticker-item"><span class="ticker-dot"></span> K-Dance</span>
-                <span class="ticker-item"><span class="ticker-dot"></span> K-Beauty</span>
+                <span class="ticker-item"><span class="ticker-dot"></span> Leather Craft</span>
+                <span class="ticker-item"><span class="ticker-dot"></span> Wood Work</span>
+                <span class="ticker-item"><span class="ticker-dot"></span> Ceramic Art</span>
+                <span class="ticker-item"><span class="ticker-dot"></span> Workshop</span>
+                <span class="ticker-item"><span class="ticker-dot"></span> Hand Made</span>
+                <span class="ticker-item"><span class="ticker-dot"></span> Ricochet Style</span>
+                <span class="ticker-item"><span class="ticker-dot"></span> Craftsmanship</span>
             </div>
         </div>
     </section>
 
     <!-- ═══════════════════════════════════════════
-         FEATURES — Stage Dark
+         FEATURES — Workshop Info
     ═══════════════════════════════════════════ -->
     <section class="section-stage" id="about-section">
         <div class="container">
             <div class="row align-items-end mb-2">
                 <div class="col-lg-7 fade-up">
-                    <p class="stage-section-label">CAKECAFE GLOBAL PASS</p>
-                    <h2 class="stage-heading" th:utext="#{features.title}">
-                        서비스 안내
+                    <p class="stage-section-label">RICOCHET ATELIER EXPERIENCE</p>
+                    <h2 class="stage-heading">
+                        공방 서비스 안내
                     </h2>
                 </div>
                 <div class="col-lg-5 fade-up delay-1">
-                    <p class="stage-desc" th:utext="#{features.about_html}">
+                    <p class="stage-desc">
                         바쁜 현대사회 속에서 잠시 벗어나,<br>
-                        가장 한국적인 편안함을 제안합니다.<br>
-                        정제된 경험과 신뢰할 수 있는 시스템으로 모십니다.
+                        따뜻한 나무 향기와 정성스러운 손길을 제안합니다.<br>
+                        당신만을 위한 고유한 경험을 디자인합니다.
                     </p>
                 </div>
             </div>
@@ -122,28 +108,28 @@
                 <!-- Card 1 -->
                 <div class="glow-card glow-card-1">
                     <span class="card-num">01</span>
-                    <i class="bi bi-music-note-beamed card-icon"></i>
-                    <h3 class="card-title" th:text="#{index.feature1.title}">K-POP 투어</h3>
-                    <p class="card-desc" th:text="#{index.feature1.desc}">
-                        가장 트렌디한 한국의 팝 문화를 체험할 수 있는 특별한 패키지를 제공합니다.
+                    <i class="bi bi-hammer card-icon"></i>
+                    <h3 class="card-title">One-Day Class</h3>
+                    <p class="card-desc">
+                        초보자도 쉽게 배울 수 있는 원데이 클래스로 나만의 작품을 완성해보세요.
                     </p>
                 </div>
                 <!-- Card 2 -->
                 <div class="glow-card glow-card-2">
                     <span class="card-num">02</span>
-                    <i class="bi bi-globe2 card-icon"></i>
-                    <h3 class="card-title" th:text="#{index.feature2.title}">다국어 지원</h3>
-                    <p class="card-desc" th:text="#{index.feature2.desc}">
-                        누구나 편안하게 이용할 수 있도록 다양한 언어를 지원합니다.
+                    <i class="bi bi-box-seam card-icon"></i>
+                    <h3 class="card-title">Handmade Kit</h3>
+                    <p class="card-desc">
+                        집에서도 공방의 감성을 느낄 수 있는 정성스러운 핸드메이드 키트를 제공합니다.
                     </p>
                 </div>
                 <!-- Card 3 -->
                 <div class="glow-card glow-card-3">
                     <span class="card-num">03</span>
-                    <i class="bi bi-stars card-icon"></i>
-                    <h3 class="card-title" th:utext="#{index.feature3.title}">Exclusive Access</h3>
-                    <p class="card-desc" th:text="#{index.feature3.desc}">
-                        한국의 가장 빛나는 순간들을 가장 가까이에서. 한정 패스로 특별한 경험을 누리세요.
+                    <i class="bi bi-patch-check card-icon"></i>
+                    <h3 class="card-title">Custom Order</h3>
+                    <p class="card-desc">
+                        전문 작가의 손길로 제작되는 세상에 단 하나뿐인 커스텀 오더 메이드.
                     </p>
                 </div>
             </div>
@@ -155,10 +141,10 @@
     ═══════════════════════════════════════════ -->
     <section class="cta-band fade-up">
         <div class="container" style="position:relative; z-index:1;">
-            <p class="cta-band-title" th:text="#{index.cta.title}">“Experience. Connect. Belong.”</p>
-            <p class="cta-band-sub" th:text="#{index.cta.sub}">지금 바로 여정을 시작하세요</p>
+            <p class="cta-band-title">“Craft. Connect. Belong.”</p>
+            <p class="cta-band-sub">리코셰 공방에서 당신의 이야기를 시작하세요</p>
             <a th:href="@{/register}" class="btn-pastel-primary" sec:authorize="!isAuthenticated()">
-                <span th:text="#{index.cta.btn}">JOIN NOW — FREE</span> <i class="bi bi-arrow-right-circle-fill"></i>
+                <span>GET STARTED</span> <i class="bi bi-arrow-right-circle-fill"></i>
             </a>
         </div>
     </section>
@@ -171,12 +157,12 @@
             <div class="row">
                 <div class="col-lg-6 mb-4">
                     <div class="brand-text">
-                        <img th:src="@{/img/cake_cafe_logo.png(v=1)}" alt="CAKECAFE" class="brand-logo"
+                        <img th:src="@{/img/ricochet_logo.jpg(v=1)}" alt="RICOCHET" class="brand-logo"
                             style="height: 60px; filter: drop-shadow(0 0 1px rgba(0,0,0,0.1));" />
                     </div>
-                    <p class="footer-desc" th:utext="#{footer.desc_html}">
-                        서울의 트렌디한 감성을 새롭게 정의하다.<br>
-                        K-컬처의 활기찬 에너지를 담은 프리미엄 서비스.
+                    <p class="footer-desc">
+                        시간이 흘러도 변하지 않는 가치를 만듭니다.<br>
+                        리코셰 공방의 따뜻한 감성을 일상에 더해보세요.
                     </p>
                 </div>
                 <div class="col-lg-6 d-flex gap-5 justify-content-lg-end">
